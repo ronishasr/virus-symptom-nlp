@@ -1,6 +1,9 @@
 cff-version: 1.2.0
-title: Identifying reported symptoms of viral infection in scientific literature
+title: >-
+  Development of a Machine Learning Pipeline for Identifying Potential Disease
+  Symptoms of Virus Infections from Scientific Literature
 message: Code and results from an MSc thesis at the University of Veterinary Medicine Hannover.
+type: software
 authors:
   - family-names: Shankar Rao
     given-names: Ronisha

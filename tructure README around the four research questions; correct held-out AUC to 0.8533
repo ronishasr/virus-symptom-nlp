@@ -1,0 +1,393 @@
+[1mdiff --git a/CITATION.cff b/CITATION.cff[m
+[1mindex 6b89409..6a78512 100644[m
+[1m--- a/CITATION.cff[m
+[1m+++ b/CITATION.cff[m
+[36m@@ -1,6 +1,9 @@[m
+ cff-version: 1.2.0[m
+[31m-title: Identifying reported symptoms of viral infection in scientific literature[m
+[32m+[m[32mtitle: >-[m
+[32m+[m[32m  Development of a Machine Learning Pipeline for Identifying Potential Disease[m
+[32m+[m[32m  Symptoms of Virus Infections from Scientific Literature[m
+ message: Code and results from an MSc thesis at the University of Veterinary Medicine Hannover.[m
+[32m+[m[32mtype: software[m
+ authors:[m
+   - family-names: Shankar Rao[m
+     given-names: Ronisha[m
+[1mdiff --git a/README.md b/README.md[m
+[1mindex 1e546f7..351b469 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -1,58 +1,91 @@[m
+ # Identifying reported symptoms of viral infection in scientific literature[m
+ [m
+ Can a machine-learning model read a paper's **abstract** and tell you whether[m
+[31m-fever is reported as a clinical finding in its **full text** — and is that[m
+[31m-better than simply searching the full text for the word "fever"?[m
+[32m+[m[32mfever is reported in its **full text** — and is that better than simply[m
+[32m+[m[32msearching the full text for the word "fever"?[m
+ [m
+[31m-Short answer: at the level of a whole document, no. The keyword rule wins.[m
+[31m-This repository contains the pipeline, the evaluation that establishes that,[m
+[31m-and the cross-virus experiments that show where a trained model does help.[m
+[32m+[m[32mFor a whole document, no: the keyword rule wins. This repository holds the[m
+[32m+[m[32mpipeline, the evaluation that establishes that, and the cross-virus experiments[m
+[32m+[m[32mthat show where a trained model does earn its place.[m
+ [m
+[31m-MSc thesis, Institute for Animal Genomics, University of Veterinary Medicine[m
+[31m-Hannover (TiHo), 2026. R and Python.[m
+[32m+[m[32mMSc thesis, *Development of a Machine Learning Pipeline for Identifying[m
+[32m+[m[32mPotential Disease Symptoms of Virus Infections from Scientific Literature*.[m
+[32m+[m[32mInstitute of Animal Genomics, University of Veterinary Medicine Hannover[m
+[32m+[m[32m(TiHo), 2026. R and Python.[m
+ [m
+ ---[m
+ [m
+[31m-## The problem[m
+[31m-[m
+[31m-During an emerging outbreak, symptom information appears first in free-text[m
+[31m-literature, in volumes too large to curate by hand. The usual automated[m
+[31m-shortcut is keyword matching, which cannot distinguish a symptom that is[m
+[31m-*mentioned* from one that is *reported as a finding in this study's patients*.[m
+[31m-A paper may name fever while listing exclusion criteria, while citing someone[m
+[31m-else's cohort, or while stating that fever was **absent**.[m
+[31m-[m
+[31m-A model trained on keyword-derived labels inherits every one of those mistakes.[m
+[31m-The question this thesis asks is how much that actually costs, and the answer[m
+[31m-required building the keyword-free comparison that nobody had built.[m
+[31m-[m
+[31m-## What was done[m
+[31m-[m
+[31m-**Phase 1 — can the abstract predict the full text?**[m
+[31m-2,067 SARS-CoV-2 papers retrieved from PubMed; 1,692 with a PMC full-text link;[m
+[31m-1,591 successfully labelled by a regular expression applied to the full text.[m
+[31m-Of those, 987 (62.0%) mention fever in the main text. Three shallow[m
+[31m-architectures were compared under matched 5-fold cross-validation with a[m
+[31m-leakage-safe per-fold tokeniser, then the winner was tuned over a 16-point grid.[m
+[31m-[m
+[31m-**Phase 2 — were the labels the problem?**[m
+[31m-600 of those papers were read and annotated by hand for whether fever is[m
+[31m-reported as a clinical finding. A CNN and the domain-specific transformer[m
+[31m-BiomedBERT were each trained on the manual labels and on the keyword labels —[m
+[31m-four conditions — inside one shared nested cross-validation scaffold where[m
+[31m-model selection and final scoring always use the manual labels, whatever the[m
+[31m-model was trained on. This isolates the effect of label quality from the effect[m
+[31m-of model capacity.[m
+[31m-[m
+[31m-**Cross-virus transfer.** The frozen Phase 1 model was applied to MERS-CoV and[m
+[31m-HCoV-HKU1 papers it had never seen, then compared against a model trained on[m
+[31m-several coronaviruses and tested on the identical held-out papers.[m
+[32m+[m[32m## Why this is harder than it looks[m
+[32m+[m
+[32m+[m[32mDuring an outbreak, symptom information appears first in free-text literature,[m
+[32m+[m[32min volumes beyond manual curation. The usual shortcut is keyword matching,[m
+[32m+[m[32mwhich cannot tell a symptom that is *mentioned* from one that is *reported as a[m
+[32m+[m[32mfinding in this study's patients*. A paper may name fever in its exclusion[m
+[32m+[m[32mcriteria, while citing someone else's cohort, or while stating that fever was[m
+[32m+[m[32m**absent**. A model trained on keyword-derived labels inherits every one of[m
+[32m+[m[32mthose errors.[m
+[32m+[m
+[32m+[m[32mThe task also cannot be solved by reading abstracts alone. In **405 of 1,591[m
+[32m+[m[32mpapers — one in four** — fever appears only in the full text and never in the[m
+[32m+[m[32mabstract. There is no word to match, so the model has to infer it from context.[m
+[32m+[m
+[32m+[m[32mTwo kinds of label run through this work, and the distinction is the heart of it:[m
+[32m+[m
+[32m+[m[32m| | Question asked | How produced |[m
+[32m+[m[32m|:---|:---|:---|[m
+[32m+[m[32m| **Presence-based** | Does the word *fever* appear in the full text? | Regular expression, 1,591 papers |[m
+[32m+[m[32m| **Relevance-based** | Is fever a real finding in this study? | Read by hand, 600 papers |[m
+[32m+[m
+[32m+[m[32m## Four questions[m
+[32m+[m
+[32m+[m[32m**RQ1 — Can fever in the full text be predicted from the abstract alone?**[m
+[32m+[m[32m1,591 SARS-CoV-2 papers retrieved from PubMed by MeSH and symptom terms, labelled[m
+[32m+[m[32mby regular expression on the full text. Three architectures compared under[m
+[32m+[m[32mmatched 5-fold cross-validation with a leakage-safe per-fold tokeniser, then the[m
+[32m+[m[32mwinner tuned over a 16-point grid.[m
+[32m+[m
+[32m+[m[32m**RQ2 — Does it transfer to other coronaviruses?**[m
+[32m+[m[32mThe frozen model applied to MERS-CoV and HCoV-HKU1 papers it had never seen,[m
+[32m+[m[32mthen compared against a model trained on several coronaviruses and tested on the[m
+[32m+[m[32midentical held-out papers.[m
+[32m+[m
+[32m+[m[32m**RQ3 — Are cheap regex labels as good as hand-read ones?**[m
+[32m+[m[32m600 papers read and annotated by hand. A CNN and BiomedBERT each trained on the[m
+[32m+[m[32mmanual labels and on the keyword labels — four conditions — inside one nested[m
+[32m+[m[32mcross-validation scaffold where selection and scoring always use the manual[m
+[32m+[m[32mlabels, whatever the model was trained on. This separates label quality from[m
+[32m+[m[32mmodel capacity.[m
+[32m+[m
+[32m+[m[32m**RQ4 — Does a larger pretrained model help?**[m
+[32m+[m[32mSame 2 × 2 design: the lightweight CNN against domain-pretrained BiomedBERT.[m
+ [m
+ ---[m
+ [m
+ ## Results[m
+ [m
+[31m-### Nothing beat the keyword rule[m
+[32m+[m[32m### RQ1 — yes, well enough to screen the literature[m
+[32m+[m
+[32m+[m[32m| | Manually annotated corpus | Auto-labelled PMC corpus |[m
+[32m+[m[32m|:---|---:|---:|[m
+[32m+[m[32m| Papers | 1,010 | 1,591 |[m
+[32m+[m[32m| Positive rate | 76.4% | 62.0% |[m
+[32m+[m[32m| Best architecture | Conv1D | Conv1D |[m
+[32m+[m[32m| Cross-validated F1 | 0.9074 ± 0.0152 | 0.8153 ± 0.0169 |[m
+[32m+[m[32m| Selected threshold | 0.44 | 0.39 |[m
+[32m+[m[32m| Held-out F1 | 0.8940 | **0.8345** |[m
+[32m+[m[32m| Held-out AUC | 0.9059 | **0.8533** |[m
+[32m+[m
+[32m+[m[32mOn the 317 held-out papers: precision 0.79, recall 0.88, specificity 0.62. The[m
+[32m+[m[32mmodel finds nearly nine in ten fever papers but correctly rejects only six in[m
+[32m+[m[32mten of the rest. Good for screening a literature, not for a final decision.[m
+[32m+[m
+[32m+[m[32mConv1D beat global average pooling by 0.0043 F1 and BiLSTM by 0.0156 on the PMC[m
+[32m+[m[32mcorpus — both smaller than the fold-to-fold standard deviation, so the[m
+[32m+[m[32marchitecture was chosen on cost and stability, not on a real difference. The[m
+[32m+[m[32m16-point grid spanned 0.8924 to 0.9118, another narrow band. A sequence length[m
+[32m+[m[32mof 400 tokens covers 93.3% of abstracts without truncation.[m
+[32m+[m
+[32m+[m[32m### RQ3 and RQ4 — nothing beat the keyword rule[m
+ [m
+ ![Pooled F1 of the four trained conditions against the untrained keyword rule](figures/phase2_f1_vs_baseline.png)[m
+ [m
+[36m@@ -66,46 +99,35 @@[m [mseveral coronaviruses and tested on the identical held-out papers.[m
+ | *Majority class* | 0.668 | 1.000 | 0.000 | *0.801* |[m
+ [m
+ All five pre-specified contrasts had bootstrap confidence intervals spanning[m
+[31m-zero, and no comparison survived Holm correction. Neither architecture nor[m
+[31m-label source nor their interaction made a detectable difference. Note the[m
+[31m-specificity column: every trained model says "fever" more readily than the[m
+[31m-keyword rule does, and that is where the F1 goes.[m
+[31m-[m
+[31m-**The honest reading.** When the task collapses to "does this term appear in[m
+[31m-this document", a transparent rule is hard to beat, and 480 training papers are[m
+[31m-not enough to learn anything the rule does not already encode. Reporting that[m
+[31m-clearly was the point of the nested design — it was built so that a null result[m
+[31m-would be interpretable rather than ambiguous.[m
+[31m-[m
+[31m-### Where a trained model does earn its place[m
+[32m+[m[32mzero, and none survived Holm correction. Best minus worst is 0.014. Neither[m
+[32m+[m[32marchitecture nor label source nor their interaction made a detectable[m
+[32m+[m[32mdifference, so the answer to RQ4 is no — a small CNN matched a domain-pretrained[m
+[32m+[m[32mtransformer.[m
+[32m+[m
+[32m+[m[32m**Read that table with the last row in mind.** Predicting "fever" for every[m
+[32m+[m[32mpaper scores 0.801, because two thirds of the corpus is positive. An F1 of 0.84[m
+[32m+[m[32mis therefore a smaller achievement than it appears, and this prevalence[m
+[32m+[m[32mdependence is the main reason the four conditions are so hard to separate.[m
+[32m+[m
+[32m+[m[32m**But the labels did change something.** Look at the specificity column rather[m
+[32m+[m[32mthan F1. Trained on hand-read labels, BiomedBERT rejected 44% of non-fever[m
+[32m+[m[32mpapers instead of 30%; the CNN went from 36% to 41%. Both became more cautious,[m
+[32m+[m[32mand both lost a little recall doing it. The two effects cancel in F1. So the[m
+[32m+[m[32mmanual labels changed *how the models behave*, not *how well they score* — which[m
+[32m+[m[32mmatters, because for screening work a user cares about the false-alarm rate, not[m
+[32m+[m[32mabout F1.[m
+[32m+[m
+[32m+[m[32m### RQ2 — breadth of training data is what helps[m
+ [m
+ ![Zero-shot versus multi-virus training on identical held-out papers](figures/cross_virus_transfer.png)[m
+ [m
+[31m-Applied cold to two unseen coronaviruses, the Phase 1 model collapsed to[m
+[31m-F1 0.511 — it kept recall at 0.958 but specificity fell to 0.189, meaning it[m
+[31m-called almost everything positive. Training on several coronaviruses and[m
+[31m-testing on the *same* held-out papers raised F1 to 0.632, and specificity from[m
+[31m-0.189 to 0.698, at a cost of 19 points of recall. Breadth of training data[m
+[31m-helped where extra model capacity and cleaner labels did not.[m
+[32m+[m[32mApplied cold to two unseen coronaviruses the model collapsed to F1 0.511: recall[m
+[32m+[m[32mstayed at 0.958 but specificity fell to 0.189, meaning it called almost[m
+[32m+[m[32meverything positive. Training on several coronaviruses and testing on the *same*[m
+[32m+[m[32mpapers raised F1 to 0.632 and specificity to 0.698, costing 19 points of recall.[m
+ [m
+[31m-### Phase 1 details[m
+[31m-[m
+[31m-| | Manually labelled corpus | Auto-labelled PMC corpus |[m
+[31m-|:---|---:|---:|[m
+[31m-| Papers | 1,010 | 1,591 |[m
+[31m-| Positive rate | 76.4% | 62.0% |[m
+[31m-| Best architecture | Conv1D | Conv1D |[m
+[31m-| Cross-validated F1 | 0.9074 ± 0.0152 | 0.8153 ± 0.0169 |[m
+[31m-| Cross-validated AUC | 0.9097 ± 0.0218 | 0.8305 ± 0.0179 |[m
+[31m-| Selected threshold | 0.44 | 0.39 |[m
+[31m-| Held-out F1 | 0.8940 | 0.8345 |[m
+[31m-| Held-out AUC | 0.9059 | 0.8537 |[m
+[31m-[m
+[31m-Conv1D beat global average pooling by 0.0043 F1 and BiLSTM by 0.0156 on the[m
+[31m-PMC corpus — margins smaller than the fold-to-fold standard deviation, so the[m
+[31m-architecture was chosen on cost and stability rather than on a real difference.[m
+[31m-The 16-point grid spanned 0.8924 to 0.9118, again a narrow band. A sequence[m
+[31m-length of 400 tokens covers 93.3% of abstracts without truncation.[m
+[32m+[m[32mOf everything tried, broadening the training data is the only change that moved[m
+[32m+[m[32mperformance. Extra model capacity did not, and cleaner labels did not.[m
+ [m
+ ---[m
+ [m
+[36m@@ -126,12 +148,12 @@[m [mpip install transformers torch datasets scikit-learn pandas numpy[m
+ ```[m
+ [m
+ Set an NCBI API key in `.Renviron` as `NCBI_API_KEY=...` before any fetching[m
+[31m-step. It is optional, and raises the rate limit from 3 to 10 requests/second.[m
+[32m+[m[32mstep. Optional; it raises the rate limit from 3 to 10 requests/second.[m
+ [m
+[31m-### Phase 1[m
+[32m+[m[32m### Phase 1 — RQ1 and RQ2[m
+ [m
+ ```r[m
+[31m-source("R/fetch_label_sars.R")                  # PubMed + PMC retrieval and keyword labelling[m
+[32m+[m[32msource("R/fetch_label_sars.R")                  # PubMed + PMC retrieval, keyword labelling[m
+ source("R/text_preprocessing_corrected.R")      # cleaning; tokenisation deferred to each fold[m
+ source("R/experiments/architecture_comparison.R")[m
+ source("R/experiments/hyperparameter_search.R")[m
+[36m@@ -142,13 +164,12 @@[m [msource("R/cross_virus/train_combined_final.R")[m
+ ```[m
+ [m
+ `docs/automated_lit_retrieval_walkthrough.Rmd` and[m
+[31m-`docs/model_pipeline_walkthrough.Rmd` narrate the retrieval and modelling[m
+[31m-pipelines step by step.[m
+[32m+[m[32m`docs/model_pipeline_walkthrough.Rmd` narrate retrieval and modelling step by step.[m
+ [m
+[31m-### Phase 2[m
+[32m+[m[32m### Phase 2 — RQ3 and RQ4[m
+ [m
+ ```r[m
+[31m-source("R/rehydrate_abstracts.R")       # re-downloads the abstract text — run this first[m
+[32m+[m[32msource("R/rehydrate_abstracts.R")       # re-downloads abstract text — run this first[m
+ source("R/build_regex_dataset.R")[m
+ source("R/build_nested_cv_assignment.R")[m
+ source("R/run_cnn_cv.R")                # 20 CNN fits, CPU, a few minutes[m
+[36m@@ -167,78 +188,86 @@[m [msource("R/generate_report.R")[m
+ [m
+ ### Figures[m
+ [m
+[31m-`R/figures/` holds the thesis figures. The two figures in this README are[m
+[31m-regenerated independently, straight from the committed result files, by[m
+[31m-`python3 figures/make_readme_figures.py` — it recomputes every value from the[m
+[31m-stored per-paper predictions rather than reading any summary table.[m
+[32m+[m[32m`R/figures/` holds the thesis figures. The two in this README are regenerated[m
+[32m+[m[32mindependently from the committed result files by[m
+[32m+[m[32m`python3 figures/make_readme_figures.py`, which recomputes every value from the[m
+[32m+[m[32mstored per-paper predictions rather than reading a summary table.[m
+ [m
+ ---[m
+ [m
+ ## A note on the data[m
+ [m
+[31m-The annotations, the labels, the fold assignments and every result file here[m
+[31m-are original work and are included in full.[m
+[32m+[m[32mThe annotations, labels, fold assignments and result files here are original[m
+[32m+[m[32mwork and are included in full.[m
+ [m
+[31m-**The abstract text is not.** Those abstracts belong to their publishers and[m
+[31m-are not mine to redistribute, so `data/CoV_Fever_GoldenLabels_notext.csv`[m
+[31m-ships the PubMed IDs, both labels and the disagreement codes, and[m
+[31m-`R/rehydrate_abstracts.R` re-downloads the text from PubMed in about a minute.[m
+[31m-PubMed records are revised over time, so a small number of differences from the[m
+[31m-original run are expected. Full-text articles and the cached PMC XML are not in[m
+[31m-this repository for the same reason.[m
+[32m+[m[32m**The abstract text is not.** Those abstracts belong to their publishers, so[m
+[32m+[m[32m`data/CoV_Fever_GoldenLabels_notext.csv` ships the PubMed IDs, both labels and[m
+[32m+[m[32mthe disagreement codes, and `R/rehydrate_abstracts.R` re-downloads the text in[m
+[32m+[m[32mabout a minute. PubMed records are revised over time, so small differences from[m
+[32m+[m[32mthe original run are expected. Full-text articles and cached PMC XML are not[m
+[32m+[m[32mhere for the same reason.[m
+ [m
+[31m-`data/fever_nested_cv_assignment.csv` fixes the fold membership, so a rerun[m
+[31m-reproduces the published splits exactly rather than redrawing them.[m
+[32m+[m[32m`data/fever_nested_cv_assignment.csv` fixes fold membership, so a rerun[m
+[32m+[m[32mreproduces the published splits rather than redrawing them.[m
+ [m
+ ### The 600 annotated papers[m
+ [m
+[31m-Gold: 401 positive, 199 negative. Keyword rule: 478 positive, 122 negative.[m
+[31m-The two agree on 475 papers (79.2%) and disagree on 125 — 101 where the rule[m
+[31m-over-calls fever and 24 where it misses. Where the rule over-called, the reason[m
+[31m-was recorded: 49 incidental mentions, 26 contradictions, 14 explicit negations,[m
+[31m-and 105 papers in which the full text simply did not report fever as a finding.[m
+[31m-Papers span 2020 to 2026. Single annotator, so there is no inter-annotator[m
+[31m-agreement statistic — see the limitations below.[m
+[32m+[m[32mGold: 401 positive, 199 negative. Keyword rule: 478 positive, 122 negative. They[m
+[32m+[m[32magree on 475 papers and **disagree on 21%** — 101 where the rule over-calls fever[m
+[32m+[m[32mand 24 where it misses. Where it over-called, the reason was recorded: 49[m
+[32m+[m[32mincidental mentions, 26 contradictions, 14 explicit negations, and 105 papers[m
+[32m+[m[32mwhose full text simply did not report fever as a finding. Papers span 2020–2026.[m
+ [m
+ ---[m
+ [m
+ ## Limitations[m
+ [m
+[31m-These are the things I would raise myself before a reviewer did.[m
+[31m-[m
+[31m-- **One annotator.** All 600 gold labels are mine. There is no second reader[m
+[31m-  and therefore no agreement statistic, so the label noise is unquantified.[m
+[31m-  This is the single biggest weakness in the Phase 2 design.[m
+[32m+[m[32m- **One annotator.** All 600 gold labels are mine, so there is no[m
+[32m+[m[32m  inter-annotator agreement statistic and the label noise is unquantified. This[m
+[32m+[m[32m  is the largest single weakness in the Phase 2 design.[m
+[32m+[m[32m- **F1 depends on prevalence.** At 67% positives, the majority-class baseline[m
+[32m+[m[32m  already reaches 0.801. Scores here are not comparable to F1 figures from[m
+[32m+[m[32m  datasets with a different balance.[m
+[32m+[m[32m- **One seed per condition** in the primary run, so between-run variation was[m
+[32m+[m[32m  not measured. `R/run_cnn_cv_seedcheck.R` and `bert/run_bert_cv_optimization.py`[m
+[32m+[m[32m  are exploratory multi-seed and learning-rate sweeps run afterwards to test[m
+[32m+[m[32m  whether the primary result was an artefact of the recipe; they are secondary.[m
+[32m+[m[32m- **Narrow scope.** One symptom, one virus family, 600 hand-labelled papers.[m
+ - **A null result is not proof of absence.** With 480 training papers per fold[m
+[31m-  and 125 disagreement cases, the study can rule out a large effect of label[m
+[31m-  quality but not a small one. The confidence intervals are the honest summary.[m
+[31m-- **One seed per condition in the primary run.** `R/run_cnn_cv_seedcheck.R` and[m
+[31m-  `bert/run_bert_cv_optimization.py` are exploratory multi-seed and[m
+[31m-  learning-rate sweeps run afterwards to test whether the primary result was an[m
+[31m-  artefact of the recipe; they are secondary analyses, not the headline.[m
+[32m+[m[32m  and 125 disagreement cases, a large effect of label quality can be ruled out,[m
+[32m+[m[32m  a small one cannot. The confidence intervals are the honest summary.[m
+ - **Truncation.** 80 of 600 abstracts (13.3%) exceed BiomedBERT's 512-token[m
+[31m-  window. `bert/truncated_fever_position_audit.py` checks whether the relevant[m
+[31m-  text fell outside the window.[m
+[31m-- **The transformer arm ran on borrowed hardware.** No local GPU was available,[m
+[31m-  so CNN folds ran on CPU and transformer folds on a separate CUDA machine.[m
+[31m-  Both arms share the same fold assignment file, so the comparison holds, but[m
+[31m-  the two arms were not run in one environment.[m
+[31m-- **Phase 1 and Phase 2 use overlapping papers.** The 600 annotated papers are[m
+[31m-  drawn from the Phase 1 corpus, so the two phases are not independent samples.[m
+[32m+[m[32m  window; `bert/truncated_fever_position_audit.py` checks whether the relevant[m
+[32m+[m[32m  text fell outside it.[m
+[32m+[m[32m- **Two machines.** No local GPU was available, so CNN folds ran on CPU and[m
+[32m+[m[32m  transformer folds on a separate CUDA machine. Both arms share the same fold[m
+[32m+[m[32m  assignment file, so the comparison holds, but they were not run in one[m
+[32m+[m[32m  environment.[m
+[32m+[m[32m- **The phases overlap.** The 600 annotated papers are drawn from the Phase 1[m
+[32m+[m[32m  corpus, so the two phases are not independent samples.[m
+[32m+[m
+[32m+[m[32m## Where this would go next[m
+[32m+[m
+[32m+[m[32mA second annotator, to measure how reliable the gold labels are.[m
+[32m+[m[32mPrevalence-independent metrics, so results compare across datasets. Several[m
+[32m+[m[32mseeds per fold, to show stability. More symptoms and more virus families. And[m
+[32m+[m[32mbeyond document classification, a model that reads each individual fever[m
+[32m+[m[32mmention rather than the whole abstract, which is the level at which a real[m
+[32m+[m[32mfinding can be told from a negation.[m
+ [m
+ ## Environment[m
+ [m
+ Phase 1 and the CNN arm: R 4.5.1, Keras 2.16.1, TensorFlow 2.20.0, CPU.[m
+ Transformer arm: `microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract`,[m
+[31m-transformers 4.57.6, torch 2.12.1+cu126, datasets 5.0.0, CUDA.[m
+[31m-Exact settings and seeds are in `phase2_gold_vs_regex/output/*_run_metadata.json`.[m
+[32m+[m[32mtransformers 4.57.6, torch 2.12.1+cu126, datasets 5.0.0, CUDA. Exact settings[m
+[32m+[m[32mand seeds are in `phase2_gold_vs_regex/output/*_run_metadata.json`.[m
+ [m
+ ## Licence[m
+ [m
+ Code is MIT. The manual annotations and derived result files are CC BY 4.0.[m
+[31m-Article text and full-text XML are not included and remain with their[m
+[31m-publishers.[m
+[32m+[m[32mArticle text and full-text XML are not included and remain with their publishers.[m
+ [m
+[31m-Supervised by Prof. Dr. Klaus Jung, Institute for Animal Genomics, TiHo[m
+[31m-Hannover. Second examiner PD Dr. Verena Jung-Schroers. Thanks to Dr. Michael[m
+[31m-Selle and Whitney Tam for discussion during the work.[m
+[32m+[m[32mFirst examiner Prof. Dr. rer. nat. Klaus Jung, Institute for Animal Genomics.[m
+[32m+[m[32mSecond examiner PD Dr. Verena Jung-Schroers, Department of Fish Diseases and[m
+[32m+[m[32mFish Farming. Both University of Veterinary Medicine Hannover, Foundation.[m
+[32m+[m[32mThanks to Dr. Michael Selle and Whitney Tam for discussion during the work.[m
