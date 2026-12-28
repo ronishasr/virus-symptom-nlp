@@ -1,0 +1,25 @@
+{
+  "r_version": "4.5.1",
+  "keras_version": "2.16.1",
+  "tensorflow_version": "2.20.0",
+  "tf_backend_version": "2.13",
+  "device": "CPU",
+  "seeds_selection": {
+    "gold": [1101, 1102, 1103, 1104, 1105],
+    "regex": [1201, 1202, 1203, 1204, 1205]
+  },
+  "seeds_refit": {
+    "gold": [1301, 1302, 1303, 1304, 1305],
+    "regex": [1401, 1402, 1403, 1404, 1405]
+  },
+  "vocab_size": 5000,
+  "max_len": 400,
+  "batch_size": 16,
+  "selection_max_epochs_ceiling": 30,
+  "early_stopping_patience": 3,
+  "min_epoch_floor": 8,
+  "k_outer_folds": 5,
+  "threshold_selection_rule": "argmax F1 over unique inner_val probabilities + 0.5, ties -> closest to 0.5",
+  "refit_rule": "fresh model, trained on full 480-paper outer_train_pool for exactly selection_best_epoch epochs, no early stopping",
+  "run_timestamp": "2026-08-14 15:25:51.75422"
+}

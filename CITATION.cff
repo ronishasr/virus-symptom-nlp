@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: Identifying reported symptoms of viral infection in scientific literature
+message: Code and results from an MSc thesis at the University of Veterinary Medicine Hannover.
+authors:
+  - family-names: Shankar Rao
+    given-names: Ronisha
+year: 2026
+license: MIT

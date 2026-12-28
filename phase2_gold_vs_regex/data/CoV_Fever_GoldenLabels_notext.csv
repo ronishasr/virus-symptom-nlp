@@ -1,0 +1,601 @@
+pmid,pmcid,virus,year,title,Fever_MainText_Regex,Fever_MainText_Gold,error_type,round
+41928883,13038500,SARS-CoV-2,2026,Post-vaccination SARS-CoV-2 infections and antibody responses after BNT162b2 in patients with severe obesity: a retrospective cohort study.,1,1,-- N/A --,1
+34424943,8412324,SARS-CoV-2,2021,Seroconversion and fever are dose-dependent in a nonhuman primate model of inhalational COVID-19.,1,1,-- N/A --,1
+40688484,12268010,SARS-CoV-2,2025,A comparative analysis of clinical characteristics between primary and recurrent COVID-19 infections in China.,1,1,-- N/A --,1
+40842707,12367373,SARS-CoV-2,2025,Characteristics of Tinnitus in Patients Affected by COVID-19: A Systematic Review.,1,1,-- N/A --,1
+33418018,7837233,SARS-CoV-2,2021,Self-reported symptoms in healthy young adults to predict potential coronavirus disease 2019.,1,1,-- N/A --,1
+34604574,8451365,SARS-CoV-2,2021,Age-related risk factors and severity of SARS-CoV-2 infection: a systematic review and meta-analysis.,1,1,-- N/A --,1
+38490824,11182488,SARS-CoV-2,2024,The effect of SARS-COV-2 variant on non-respiratory features and mortality among vaccinated and non-fully vaccinated patients.,1,1,-- N/A --,1
+41922988,13047799,SARS-CoV-2,2026,Rapid pulmonary calcification within 10 days in a COVID-19 patient: a case report.,1,1,-- N/A --,1
+41073932,12512682,SARS-CoV-2,2025,Impact of vaccination on SARS-CoV-2 infections and long COVID symptoms: a cross-sectional study in China.,1,1,-- N/A --,1
+32508069,7279948,SARS-CoV-2,2020,Therapeutic Temperature Modulation for a Critically Ill Patient with COVID-19.,1,1,-- N/A --,1
+40830806,12366011,SARS-CoV-2,2025,"Randomized adaptive assessment of post COVID syndrome treatments (RAPID): a study protocol for a multicenter, randomized, controlled adaptive platform trial of treatment options for Post Covid Syndrome (PCS) on patients physical function including the first intervention specific appendix RAPID_REVIVE (reducing inflammatory activity in patients with PCS).",0,0,none,1
+40869608,12387047,SARS-CoV-2,2025,"Long COVID in Healthcare Workers from a Pediatric Hospital in Romania: A Cross-Sectional Study of Prevalence, Symptom Burden, and the Role of Vaccination and Reinfection.",0,1,-- N/A --,1
+41027413,13127766,SARS-CoV-2,2025,"FluTracking: Weekly online community-based surveillance of respiratory illness in Australia, 2023 Report.",1,0,none,1
+40554463,12117493,SARS-CoV-2,2025,Characterizing Long COVID Symptoms During Early Childhood.,0,1,-- N/A --,1
+40885518,12938500,SARS-CoV-2,2025,Classic pathway persistent complement activation is associated with specific symptoms in individuals with post-COVID-19 condition: A case-control study.,0,1,-- N/A --,1
+32618260,7410412,SARS-CoV-2,2020,"Review of Burden, Clinical Definitions, and Management of COVID-19 Cases.",1,1,-- N/A --,1
+41484677,12866491,SARS-CoV-2,2026,Excess primary healthcare consultations in Norway in 2024 compared to pre-COVID-19-pandemic baseline trends.,0,0,none,1
+40868989,12386475,SARS-CoV-2,2025,Cardio-Pulmonary Features of Long COVID: From Molecular and Histopathological Characteristics to Clinical Implications.,0,0,none,1
+40547035,12179141,SARS-CoV-2,2025,Dysregulated monocyte compartment in PACS patients.,0,0,none,1
+37401478,10368952,SARS-CoV-2,2023,Superspreading of SARS-CoV-2 Omicron BA.2.23 among vaccinated Finnish adults: symptomatic COVID-19 only contracted by those without recent infection.,1,1,-- N/A --,1
+41377215,12689116,SARS-CoV-2,2025,Pulmonary mucormycosis and Achromobacter xylosoxidans co-infection in an immunocompromised host: a case report.,0,0,none,1
+33686051,7959101,SARS-CoV-2,2021,COVID-19 in a Patient with Liver Cirrhosis.,1,0,incidental,1
+37399831,10615696,SARS-CoV-2,2023,"Associations of COVID-19 symptoms with omicron subvariants BA.2 and BA.5, host status, and clinical outcomes in Japan: a registry-based observational study.",1,1,-- N/A --,1
+33739987,7979149,SARS-CoV-2,2021,"Understanding the clinical and demographic characteristics of second coronavirus spike in 192 patients in Tehran, Iran: A retrospective study.",1,1,-- N/A --,1
+39300098,11413185,SARS-CoV-2,2024,Shared neutrophil and T cell dysfunction is accompanied by a distinct interferon signature during severe febrile illnesses in children.,1,0,negation,1
+40723800,12292560,SARS-CoV-2,2025,Immune Signatures in Post-Acute Sequelae of COVID-19 (PASC) and Myalgia/Chronic Fatigue Syndrome (ME/CFS): Insights from the Fecal Microbiome and Serum Cytokine Profiles.,1,0,contradiction,1
+41377796,12688527,SARS-CoV-2,2025,Acute Viral-Induced Myopathy Following Covid-19.,0,0,none,1
+34223786,8279024,SARS-CoV-2,2021,"Prevalence of COVID-19 in 10,000 samples from 7853 patients in Eastern Turkey by positive real-time PCR.",1,1,-- N/A --,1
+33463127,12195739,SARS-CoV-2,2020,COVID-19 Associated Multisystem Inflammatory Syndrome: A Systematic Review and Meta-analysis.,1,1,-- N/A --,1
+32424503,7232928,SARS-CoV-2,2020,Potential neurological impact of coronaviruses: implications for the novel SARS-CoV-2.,1,0,incidental,1
+38836458,11155355,SARS-CoV-2,2024,Pre-pandemic antibodies screening against SARS-CoV-2 and virus detection among children diagnosed with eruptive fevers.,1,1,-- N/A --,1
+40703157,12283578,SARS-CoV-2,2025,Clinical and epidemiological characteristics of influenza and SARS-CoV-2 virus among patients with acute febrile illness in selected sites of Ethiopia 2021-2022.,1,1,-- N/A --,1
+38869108,11177737,SARS-CoV-2,2024,Record Setting Temperatures in the Setting of SARS-CoV-2 Suggests Dexmedetomidine Drug-Induced Fever: A Case Report.,1,1,-- N/A --,1
+41634598,12874760,SARS-CoV-2,2026,The impact of COVID-19 non-pharmaceutical interventions on notifiable infectious diseases in Poland: a comprehensive analysis from 2014-2022.,1,0,contradiction,1
+37357433,10294725,SARS-CoV-2,2023,Comparison of self-reported symptoms in COVID-19 patients who had or had not previously received COVID-19 mRNA vaccination.,1,1,-- N/A --,1
+33599835,7890544,SARS-CoV-2,2021,Multisystem inflammatory syndrome in children related to COVID-19: a systematic review.,1,1,-- N/A --,1
+41729896,12928408,SARS-CoV-2,2026,How to cope with Long COVID - A qualitative interview study on stressors and coping strategies of people affected by long-term consequences of COVID-19.,1,0,incidental,1
+40864116,12390043,SARS-CoV-2,2025,COVID-19 Clinical Predictors in Patients Treated via a Telemedicine Platform in 2022.,1,1,-- N/A --,1
+41816409,12972885,SARS-CoV-2,2026,A narrative review of SARS-CoV-2 variants and long COVID.,0,0,none,1
+40787540,12333816,SARS-CoV-2,2025,Critical biomarkers in the battle against COVID-19: unveiling thrombotic risks and predictive indicators in Syrian hospitals.,0,0,none,1
+34103248,9760725,SARS-CoV-2,2021,Regarding pandemics: Ibn Jatima from Almería anticipates the physiopathological concept of multi-organ failure in the 14th century.,1,0,incidental,1
+40808967,12346096,SARS-CoV-2,2025,Effects of therapeutic interventions on long COVID: a meta-analysis of randomized controlled trials.,0,0,-- N/A --,1
+33741488,7962557,SARS-CoV-2,2021,Clinical features and risk factors associated with morbidity and mortality among patients with COVID-19 in northern Ethiopia.,1,1,-- N/A --,1
+41727776,12920662,SARS-CoV-2,2026,Causes and Seasonality of Upper Respiratory Infections in Adults in Lesotho (2021-2022) (CORIAL).,0,0,negation,1
+41715140,13020272,SARS-CoV-2,2026,The RECLAIM adaptive platform trial for the evaluation of treatments for post-COVID condition in the Netherlands: core protocol.,0,0,-- N/A --,1
+41074231,12512488,SARS-CoV-2,2025,Long-term symptoms after SARS-CoV-2 infection in a cohort of healthcare workers in Qatar.,1,0,incidental,1
+33617927,7895698,SARS-CoV-2,2021,An unusual cause of fever and jaundice.,1,1,-- N/A --,1
+37676491,10640430,SARS-CoV-2,2023,Multisystem inflammatory syndrome in children (MIS-C) and sepsis differentiation by a clinical and analytical score: MISSEP score.,1,1,-- N/A --,1
+36848869,10045678,SARS-CoV-2,2023,"Monitoring Temporal Changes in SARS-CoV-2 Spike Antibody Levels and Variant-Specific Risk for Infection, Dominican Republic, March 2021-August 2022.",1,0,incidental,1
+32400362,7219028,SARS-CoV-2,2020,"Multicentre Italian study of SARS-CoV-2 infection in children and adolescents, preliminary data as at 10 April 2020.",1,1,-- N/A --,1
+41884445,13010956,SARS-CoV-2,2026,Study on the correlation between molecular characteristics of SARS-CoV-2 and its epidemiology and clinical manifestations in Lu'an city.,1,1,-- N/A --,1
+40741582,12309424,SARS-CoV-2,2025,A Randomized Controlled Trial on the Management of Post-COVID-19 Olfactory Dysfunction in a Pediatric Population.,0,0,-- N/A --,1
+34288632,10764668,SARS-CoV-2,2021,Ischemic Lesions in the Brain of a Neonate With SARS-CoV-2 Infection.,1,1,-- N/A --,1
+32858315,7439825,SARS-CoV-2,2020,First report of manic-like symptoms in a COVID-19 patient with no previous history of a psychiatric disorder.,1,1,-- N/A --,1
+41690938,12909961,SARS-CoV-2,2026,"Longitudinal modeling of Post-COVID-19 condition over three years: A machine learning approach using clinical, neuropsychological, and fluid markers.",0,0,-- N/A --,1
+34305035,8297994,SARS-CoV-2,2021,"Anosmia, ageusia, and other COVID-19-like symptoms in association with a positive SARS-CoV-2 test, across six national digital surveillance platforms: an observational study.",1,1,-- N/A --,1
+38443922,10913635,SARS-CoV-2,2024,COVID 19 vaccination as a trigger of acute genital ulcers in an immunocompromised adolescent-case study and literature review.,1,1,-- N/A --,1
+41228073,12610754,SARS-CoV-2,2025,Clinical and Symptom Profiles of Long-COVID Patients in Italy: A Cross-Sectional Analysis.,0,0,none,1
+35550635,9098020,SARS-CoV-2,2022,"Prevalence and epidemiological characteristics of COVID-19 after one year of pandemic in Jakarta and neighbouring areas, Indonesia: A single center study.",1,1,-- N/A --,1
+32088847,7080035,SARS-CoV-2,2020,18F-FDG PET/CT findings of COVID-19: a series of four highly suspected cases.,1,1,-- N/A --,1
+32658097,12097444,SARS-CoV-2,2020,Intrauterine Transmission of SARS-COV-2 Infection in a Preterm Infant.,1,1,-- N/A --,1
+34582457,8478234,SARS-CoV-2,2021,Predictive symptoms for COVID-19 in the community: REACT-1 study of over 1 million people.,1,1,-- N/A --,1
+41561654,12813729,SARS-CoV-2,2026,Neurological Complications Associated With COVID-19 Compared to Other Viral Infections: A Systematic Review of Current Evidence.,1,0,contradiction,1
+32761481,7406700,SARS-CoV-2,2020,Update on recommendations for the diagnosis and treatment of SARS-CoV-2 infection in children.,1,1,-- N/A --,1
+41272665,12639690,SARS-CoV-2,2025,Pre-pandemic lifestyle patterns and mental health outcomes among people reporting post-acute sequelae of COVID-19: evidence from a Slovenian population-based sample.,0,0,-- N/A --,1
+32151335,7159281,SARS-CoV-2,2020,Clinical characteristics and intrauterine vertical transmission potential of COVID-19 infection in nine pregnant women: a retrospective review of medical records.,1,1,-- N/A --,1
+40969624,12440861,SARS-CoV-2,2025,Self-testing for 5 respiratory viruses in adult VACCELERATE volunteers in Germany-a pilot study on multi-pathogen rapid antigen testing to monitor community-acquired acute respiratory infections.,1,0,incidental,1
+37041550,10088183,SARS-CoV-2,2023,"Etiology of acute febrile illness in the peruvian amazon as determined by modular formatted quantitative PCR: a protocol for RIVERA, a health facility-based case-control study.",1,0,incidental,1
+40702518,12288244,SARS-CoV-2,2025,Elevated risk of new-onset chronic fatigue syndrome/myalgic encephalomyelitis up to four years after SARS-CoV-2 infection.,0,0,-- N/A --,1
+40575205,12198478,SARS-CoV-2,2025,A Case of Graves' Disease Exacerbation Triggered by BNT162b2 Vaccination.,0,0,none,1
+32283980,12864909,SARS-CoV-2,2020,Clinical Presentation of COVID-19: A Systematic Review Focusing on Upper Airway Symptoms.,0,1,-- N/A --,1
+41145523,12559301,SARS-CoV-2,2025,Co-occurrence of memory impairment and fatigue distinguishes post COVID from pandemic-related health effects in the 4-year CON-VINCE cohort study.,0,0,none,1
+40892700,12404247,SARS-CoV-2,2025,Long COVID and chronic fatigue syndrome/myalgic encephalitis share similar pathophysiologic mechanisms of exercise limitation.,0,0,none,1
+34031110,8149264,SARS-CoV-2,2021,Symptom presentation of SARS-CoV-2-positive and negative patients: a nested case-control study among patients calling the emergency medical service and medical helpline.,1,1,-- N/A --,1
+41832317,13079843,SARS-CoV-2,2026,Characterizing persistent Post-COVID-19 vaccination symptoms using MedDRA system organ class and preferred term classifications.,0,0,none,1
+40979863,12447766,SARS-CoV-2,2025,Prevalence and predictors of post-COVID-19-related symptoms: an extended follow-up among employees in health and welfare services in Germany: a short report.,0,0,none,1
+33187475,7662018,SARS-CoV-2,2020,"Clinical and radiographic characteristics, management and short-term outcomes of patients with COVID-19 in Wenzhou, China.",1,1,-- N/A --,1
+41637346,12858173,SARS-CoV-2,2026,SARS-CoV-2 lineage-specific disease symptoms and disease severity in a city in southeastern Brazil.,1,1,-- N/A --,1
+40700321,12286140,SARS-CoV-2,2025,Impact of COVID-19 Vaccination on Hospitalization and Mortality: A Comparative Analysis of Clinical Outcomes During the Early Phase of the Pandemic.,1,1,-- N/A --,1
+32873230,7461154,SARS-CoV-2,2020,Clinical and imaging findings of discharged patients with SARS-CoV-2 positive anal swab samples: a descriptive study.,1,1,-- N/A --,1
+33141845,7608883,SARS-CoV-2,2020,Low-dose chest CT for diagnosing and assessing the extent of lung involvement of SARS-CoV-2 pneumonia using a semi quantitative score.,1,0,none,1
+33463708,10311229,SARS-CoV-2,2021,Prevalence and Clinical Characteristics of Coronavirus Disease 2019 Seen at a Testing Centre in Lagos Nigeria.,0,1,-- N/A --,1
+32540370,7292004,SARS-CoV-2,2021,"Meta-analysis investigating the relationship between clinical features, outcomes, and severity of severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) pneumonia.",1,1,-- N/A --,1
+41300187,12650069,SARS-CoV-2,2025,"Physical Symptoms and Neurocognitive Complaints in Long COVID: Associations with Gender, Age, Education, and Clinical Factors.",1,1,-- N/A --,1
+32294503,7152867,SARS-CoV-2,2020,Clinical features and outcomes of pregnant women suspected of coronavirus disease 2019.,1,1,-- N/A --,1
+40788441,12339813,SARS-CoV-2,2025,Assessing participants' experiences with the COVID-19 symptom diary in a clinical trial.,1,1,-- N/A --,1
+36444543,9760890,SARS-CoV-2,2022,Reactogenicity and Immunogenicity of the ChAdOx1 nCOV-19 Coronavirus Disease 2019 Vaccine in South Korean Healthcare Workers.,1,1,-- N/A --,1
+40805812,12346432,SARS-CoV-2,2025,Demographic and Clinical Profile of Patients with Osteogenesis Imperfecta Hospitalized Due to Coronavirus Disease (COVID)-19: A Case Series of 13 Patients from Brazil.,1,1,-- N/A --,1
+40702550,12285044,SARS-CoV-2,2025,Mandatory preventive vaccines for infectious diseases expressing T-cell epitopes for cancer prevention.,0,0,none,1
+41924744,13035521,SARS-CoV-2,2026,Effects of exercise programs on cardiopulmonary function and signs and symptoms in patients with post-COVID-19 condition: a systematic review and meta-analysis.,0,0,none,1
+32251791,7195378,SARS-CoV-2,2020,A first case of meningitis/encephalitis associated with SARS-Coronavirus-2.,1,0,incidental,1
+41751924,12940979,SARS-CoV-2,2026,Prevalence of Circulating Autoantibodies Against G-Protein-Coupled Receptors as Potential Biomarkers for Long COVID: Preliminary Investigations.,0,0,none,1
+41080362,12510798,SARS-CoV-2,2025,Persistent Respiratory Symptoms Post-COVID-19 in a Non-Hodgkin Lymphoma Patient: A Case Report.,1,1,-- N/A --,1
+32578826,7297525,SARS-CoV-2,2020,Imaging findings in COVID-19 pneumonia.,0,0,none,1
+32734857,7393852,SARS-CoV-2,2020,"Legionella pneumonia: increased risk after COVID-19 lockdown? Italy, May to June 2020.",1,0,incidental,1
+41723756,12926238,SARS-CoV-2,2026,Evaluation of a multidisciplinary neurological rehabilitation program for the post-COVID-19 condition.,0,0,-- N/A --,1
+41737426,12927929,SARS-CoV-2,2026,The Impact of COVID-19 on Obstructive Pulmonary Diseases: A Narrative Review of Long-Term Consequences and Vaccination Strategies.,0,0,none,1
+38481221,10936036,SARS-CoV-2,2024,"Multisystem inflammatory syndrome in children (MIS-C) post-COVID-19 in Iran: clinical profile, cardiac features, and outcomes.",1,1,-- N/A --,1
+34180347,12991104,SARS-CoV-2,2021,COVID-19 vaccines: concerns beyond protective efficacy and safety.,0,0,none,1
+34511219,7723419,SARS-CoV-2,2021,"Biology of COVID-19 and related viruses: Epidemiology, signs, symptoms, diagnosis, and treatment.",1,1,-- N/A --,1
+36028877,9412777,SARS-CoV-2,2022,Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) antigen detection in the Emergency Department: data from a pediatric cohort during the fourth COVID-19 wave in Italy.,1,1,-- N/A --,1
+36193973,9874474,SARS-CoV-2,2023,Incidence of symptomatic Covid-19 infections in patients with mastocytosis and chronic myeloid leukemia: A comparison with the general Austrian population.,1,1,-- N/A --,1
+41971576,13069650,SARS-CoV-2,2026,Retrospective cohort study on Shufeng Jiedu granules for SARS-CoV-2 infection: Real-world evidence from multicenter outpatient clinics in a predominantly caucasian population.,1,1,-- N/A --,1
+32475804,7247978,SARS-CoV-2,2020,Spontaneous pneumothorax and subcutaneous emphysema in COVID-19 patient: Case report.,1,0,incidental,1
+36203358,9548509,SARS-CoV-2,2022,COVID-19 diversity: A case of multisystem inflammatory syndrome in children masquerading as juvenile systemic lupus erythematosus.,1,1,-- N/A --,1
+41798405,12967101,SARS-CoV-2,2026,Comparison of Antipsychotics in the Treatment of COVID-19-Induced First-Episode Psychosis: A Review of Case Studies.,0,0,none,1
+32762696,7408975,SARS-CoV-2,2020,Epidemiological and clinical features of pediatric COVID-19.,1,1,-- N/A --,1
+39665781,11656991,SARS-CoV-2,2024,Elevated Ambient Temperature Associated With Reduced Infectious Disease Test Positivity Rates: Retrospective Observational Analysis of Statewide COVID-19 Testing and Weather Across California Counties.,1,1,-- N/A --,1
+35704726,11738783,SARS-CoV-2,2022,Clinical Course and Factors Associated with Viral RNA Shedding and Radiologic Resolution in Patients with COVID-19: a Retrospective Study.,0,0,none,1
+37659165,11806207,SARS-CoV-2,2023,Association between preoperative respiratory symptoms and perioperative respiratory adverse events in pediatric patients with positive viral testing.,1,1,-- N/A --,1
+36856142,12161341,SARS-CoV-2,2023,"The diversity in the clinical features of children hospitalized with COVID-19 during the nonvariant, Alpha (B.1.1.7), Delta (B.1.617.2), and Omicron (B.1.1.529) variant periods of SARS CoV-2: Caution for neurological symptoms in Omicron variant.",1,1,-- N/A --,1
+33004305,7505603,SARS-CoV-2,2020,Clinical characteristics of non-intensive care unit COVID-19 patients in Saudi Arabia: A descriptive cross-sectional study.,1,1,-- N/A --,1
+37644389,10463935,SARS-CoV-2,2023,Diagnostic accuracy of Panbio™ rapid antigen test for SARS-CoV-2 in paediatric population.,1,1,-- N/A --,1
+40926274,12421758,SARS-CoV-2,2025,"Genomic and clinical epidemiology of SARS-CoV-2 in coastal Kenya: insights into variant circulation, reinfection, and multiple lineage importations during a post-pandemic wave.",1,1,-- N/A --,1
+40657629,12248245,SARS-CoV-2,2025,Obliteration of oral and maxillofacial region by SARS-CoV-2 infection.,0,0,incidental,1
+40986849,12456870,SARS-CoV-2,2025,Surveillance of Twitter Data on COVID-19 Symptoms During the Omicron Variant Period: A Sentiment Analysis.,1,1,-- N/A --,1
+34158795,8188090,SARS-CoV-2,2021,Clinical Manifestations and Characterization of COVID-19 in Liver Transplant Recipients: A Systematic Review of Case Reports and Case Series.,1,1,-- N/A --,1
+41883830,13008914,SARS-CoV-2,2026,"Analysis of Long COVID characteristics and risk factors in individuals infected with COVID-19: a follow-up study based on a cohort of 2,792 participants.",1,0,incidental,1
+41834897,12981547,SARS-CoV-2,2026,"Epidemiology of HMPV and Other Respiratory Viral Infections Among Outpatients, 2016-2022.",1,1,-- N/A --,1
+40635493,12257013,SARS-CoV-2,2025,Cytokine profiles associated with persisting symptoms of post-acute sequelae of COVID-19.,0,0,none,1
+41751338,12938500,SARS-CoV-2,2026,Complement System Dysregulation in the Immunopathogenesis of Long COVID: Systematic Evidence Synthesis.,0,1,-- N/A --,1
+40810942,12355292,SARS-CoV-2,2025,Digital Biometric Measures in Long COVID: A Secondary Analysis of the STOP-PASC Randomized Clinical Trial.,0,0,none,1
+34193945,8245528,SARS-CoV-2,2021,Symptom-based early-stage differentiation between SARS-CoV-2 versus other respiratory tract infections-Upper Silesia pilot study.,1,1,-- N/A --,1
+33571300,7877635,SARS-CoV-2,2021,Clinical presentation and outcomes of the first patients with COVID-19 in Argentina: Results of 207079 cases from a national database.,1,1,-- N/A --,1
+36761740,9905148,SARS-CoV-2,2023,Safety of SARS-CoV2 vaccination and COVID-19 short-term outcome in pediatric acquired demyelinating disorders of central nervous system: A single center experience.,1,1,-- N/A --,1
+40599251,12210290,SARS-CoV-2,2025,"COVID-19 related symptoms and the second infection status of SARS-CoV-2 in patients with lung cancer: A single-center, six-month longitudinal observational study.",1,1,-- N/A --,1
+36502419,9745219,SARS-CoV-2,2022,"Incorporating COVID-19 into Acute Febrile Illness Surveillance Systems, Belize, Kenya, Ethiopia, Peru, and Liberia, 2020-2021.",1,1,-- N/A --,1
+33725951,7982230,SARS-CoV-2,2021,"Clinical features and viral RNA shedding of imported and local cases with COVID-19 in Wenzhou, China.",1,1,-- N/A --,1
+34035353,8149409,SARS-CoV-2,2021,Positive Epstein-Barr virus detection in coronavirus disease 2019 (COVID-19) patients.,1,1,-- N/A --,1
+41775811,13065842,SARS-CoV-2,2026,"Long-COVID: assessment of circulating markers suggests no cerebral neuronal damage, neuroinflammation or systemic inflammation-a controlled study.",0,0,none,1
+41282756,12637793,SARS-CoV-2,2025,Long COVID Longitudinal Symptoms Burden Clusters Within A National Community-Based Cohort.,1,0,incidental,1
+33906746,8041235,SARS-CoV-2,2022,Development of infectious mononucleosis as an unusual manifestation of COVID-19.,1,1,-- N/A --,1
+37039445,11325733,SARS-CoV-2,2023,Severe Acute Respiratory Syndrome Coronavirus 2 in Infants Younger Than 90 Days Presenting to the Pediatric Emergency Department: Clinical Characteristics and Risk of Serious Bacterial Infection.,1,0,none,1
+41096176,12525268,SARS-CoV-2,2025,The Way of SARS-CoV-2 Pneumonia-An Early-Pandemic Review of the Key Manifestations and Severity.,1,1,-- N/A --,1
+41025094,12476816,SARS-CoV-2,2025,Real-life practice of Kelleni's protocol in treatment and post exposure prophylaxis of SARS-CoV-2 HV.1 and JN.1 subvariants.,1,0,incidental,1
+34389291,8352848,SARS-CoV-2,2022,COVID-19 vaccination during pregnancy: coverage and safety.,1,1,-- N/A --,1
+35748304,11404035,SARS-CoV-2,2022,Neonates with SARS-CoV-2 infection: spectrum of disease from a prospective nationwide observational cohort study.,1,1,-- N/A --,1
+41127487,12538035,SARS-CoV-2,2025,"Real-world evidence on long COVID-19 in Greece: A multicenter, cross-sectional study (LONCOV2).",1,1,-- N/A --,1
+41429127,13065407,SARS-CoV-2,2026,Non-pharmacological Management of Fibrosing Interstitial Lung Diseases.,0,0,none,1
+41200018,12587097,SARS-CoV-2,2025,"Pulmonary manifestations of long COVID in Johannesburg, South Africa.",0,0,none,1
+32411310,7221391,SARS-CoV-2,2020,Optimizing screening strategies for coronavirus disease 2019: A study from Middle China.,1,1,-- N/A --,1
+32208917,7103724,SARS-CoV-2,2020,The different clinical characteristics of corona virus disease cases between children and their families in China - the character of children with COVID-19.,1,1,-- N/A --,1
+32543722,7323176,SARS-CoV-2,2020,A cross-sectional community-based observational study of asymptomatic SARS-CoV-2 prevalence in the greater Indianapolis area.,1,1,-- N/A --,1
+41064607,12500405,SARS-CoV-2,2025,Chronic Pulmonary Aspergillosis Secondary Infection: A Case Report of Achromobacter spp. Lung Infection.,0,0,none,1
+39465327,11514266,SARS-CoV-2,2024,Performance of the Flash10 COVID-19 point-of-care molecular test.,1,1,-- N/A --,1
+40821254,12356526,SARS-CoV-2,2025,Neurological and Immunological Insights Into Post-COVID-19 Syndrome: A Single-Center Retrospective Study.,1,1,-- N/A --,1
+41730552,12931553,SARS-CoV-2,2026,"Systematic review and meta-analysis assessing longitudinal changes in symptom prevalence, severity and health-related quality of life in post-COVID-19 syndrome: a protocol.",0,0,none,1
+33426604,7797355,SARS-CoV-2,2021,ACE-2-interacting Domain of SARS-CoV-2 (AIDS) Peptide Suppresses Inflammation to Reduce Fever and Protect Lungs and Heart in Mice: Implications for COVID-19 Therapy.,1,1,-- N/A --,1
+36028606,9417928,SARS-CoV-2,2022,Severity and Cardiac Involvement in Multisystem Inflammatory Syndrome in Children.,1,1,-- N/A --,1
+36282324,9595092,SARS-CoV-2,2023,"Treatments for multi-system inflammatory syndrome in children - discharge, fever, and second-line therapies.",1,1,-- N/A --,1
+34817811,8611247,SARS-CoV-2,2022,Pediatric Inflammatory Multisystem Syndrome Temporally Associated with SARS-CoV-2.,1,1,-- N/A --,1
+38071527,12084670,SARS-CoV-2,2024,Prevalence of invasive bacterial infection in febrile infants ≤90 days with a COVID-19 positive test: a systematic review and meta-analysis.,1,0,none,1
+32788344,7664125,SARS-CoV-2,2020,Serum Protein Profiling Reveals a Landscape of Inflammation and Immune Signaling in Early-stage COVID-19 Infection.,1,1,-- N/A --,1
+33095321,7582437,SARS-CoV-2,2021,Covid-19 screening: are forehead temperature measurements during cold outdoor temperatures really helpful?,1,0,incidental,1
+33338063,7748279,SARS-CoV-2,2020,"Clinical characteristics of COVID-19 patients hospitalized at Clinique Ngaliema, a public hospital in Kinshasa, in the Democratic Republic of Congo: A retrospective cohort study.",1,1,-- N/A --,1
+34233638,8261035,SARS-CoV-2,2021,"Demographic and clinical characteristics of severe Covid-19 infections: a cross-sectional study from Mashhad University of Medical Sciences, Iran.",1,1,-- N/A --,1
+35065269,8769937,SARS-CoV-2,2022,COVID-19 reinfection after pregnancy.,1,1,-- N/A --,1
+40908018,12414174,SARS-CoV-2,2025,Influenza and respiratory syncytial virus dynamics in Lao PDR during the COVID-19 pandemic: a hospital-based surveillance study.,1,0,incidental,1
+35648370,9159036,SARS-CoV-2,2023,The humoral immune response more than one year after SARS-CoV-2 infection: low detection rate of anti-nucleocapsid antibodies via Euroimmun ELISA.,1,1,-- N/A --,1
+40680857,12395519,SARS-CoV-2,2025,Three-year assessment of cognitive and olfactory disturbances among COVID-19 convalescent patients grouped by olfactory hallucination status in Armenia: A qualitative and quantitative study.,0,0,none,1
+41666312,12892256,SARS-CoV-2,2026,Use of a Specialist Telephone Consultation Line for Long COVID in Primary Care in British Columbia: Retrospective Descriptive Quality Improvement Study.,1,1,-- N/A --,1
+37796084,13073152,SARS-CoV-2,2023,Differential diagnosis of fever and rash cases negative for measles and rubella to complement surveillance activities.,1,1,-- N/A --,1
+37872349,12084670,SARS-CoV-2,2024,Bacterial coinfection in young febrile infants with SARS-CoV-2 infection.,1,1,-- N/A --,1
+35429789,8941860,SARS-CoV-2,2022,Predictors of COVID-19 perceived susceptibility: insights from population-based self-reported survey during lockdown in the United States.,1,1,-- N/A --,1
+33367960,7765701,SARS-CoV-2,2021,Meningoencephalitis associated with COVID-19: a systematic review.,1,1,-- N/A --,1
+33253633,7695547,SARS-CoV-2,2021,Thermal inactivation scaling applied for SARS-CoV-2.,1,1,-- N/A --,1
+41136524,12552462,SARS-CoV-2,2025,HLA and pathogens in myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS) and other post-infection conditions.,1,0,incidental,1
+40642241,12240947,SARS-CoV-2,2025,Deep learning analysis of long COVID and vaccine impact in low- and middle-income countries (LMICs): development of a risk calculator in a multicentric study.,0,0,none,1
+38031008,10687777,SARS-CoV-2,2023,The safety of patient management in family medicine in Slovenia during Covid-19: a cross-sectional study.,1,0,negation,1
+40823566,12354507,SARS-CoV-2,2025,Polyinfection secondary to exogenous lipoid pneumonia caused by aspiration of paraffin oil: a Case Report.,1,0,incidental,1
+33568097,7875161,SARS-CoV-2,2021,Incidence and risk factors of COVID-19-like symptoms in the French general population during the lockdown period: a multi-cohort study.,1,1,-- N/A --,1
+40555533,12198484,SARS-CoV-2,2025,Post-COVID-19 dizziness associated with a patulous eustachian tube.,1,1,-- N/A --,1
+41685877,13140548,SARS-CoV-2,2026,Long COVID following SARS-CoV-2 infection during pregnancy: An observational study in a large Italian hospital during the COVID-19 pandemic.,0,0,none,1
+33352569,10585898,SARS-CoV-2,2021,"SARS-CoV-2 Infection in a Spanish Cohort of CKD-5D Patients: Prevalence, Clinical Presentation, Outcomes, and De-Isolation Results.",0,1,-- N/A --,1
+41516301,12786942,SARS-CoV-2,2025,Vascular Complications of Long COVID-From Endothelial Dysfunction to Systemic Thrombosis: A Systematic Review.,1,0,incidental,1
+40684361,12949092,SARS-CoV-2,2026,Persistence of fatigue in the absence of pathophysiological mechanisms in some patients more than 2 years after the original SARS-CoV-2 infection.,0,0,none,1
+32762783,7438622,SARS-CoV-2,2020,Emergency management in fever clinic during the outbreak of COVID-19: an experience from Zhuhai.,1,1,-- N/A --,1
+40484427,12161341,SARS-CoV-2,2025,"A community-based cross-sectional survey of young children with SARS-CoV-2 infection during the Omicron wave in Beijing, China.",1,1,-- N/A --,1
+33936026,8082543,SARS-CoV-2,2021,Impact of Treatment Regimens on Antibody Response to the SARS-CoV-2 Coronavirus.,1,1,-- N/A --,1
+40573256,12196206,SARS-CoV-2,2025,"Validation of a Traditional Medicine, Achyrocline satureioides Infusion, for the Improvement of Mild Respiratory Infection Symptoms: A Randomized, Placebo-Controlled and Open-Label Clinical Trial.",1,1,-- N/A --,1
+32354369,7191555,SARS-CoV-2,2020,The novel coronavirus (COVID-19) pneumonia with negative detection of viral ribonucleic acid from nasopharyngeal swabs: a case report.,1,1,-- N/A --,1
+40636591,12240539,SARS-CoV-2,2025,Clinical Characteristics and Long-Term Effects of COVID-19 in a Secondary Care Hospital in South India: A Study of Post-acute Sequelae and Pulmonary Outcomes.,1,1,-- N/A --,1
+33947345,8093914,SARS-CoV-2,2021,Comparative study of hospitalized children with acute respiratory distress syndrome caused by SARS-CoV-2 and influenza virus.,1,1,-- N/A --,1
+33410174,9480760,SARS-CoV-2,2021,Clinical characteristic and epidemiological features of SARS CoV-2 disease patients from a COVID-19 designated hospital in New Delhi.,1,1,-- N/A --,1
+32381073,7205374,SARS-CoV-2,2020,A child with household transmitted COVID-19.,1,1,-- N/A --,1
+40551795,12183744,SARS-CoV-2,2025,Respiratory burden in post-acute COVID-19 sequelae: a longitudinal study of airway and systemic inflammation and clinical outcomes.,0,0,none,1
+35462298,8986541,SARS-CoV-2,2022,Characteristics and outcomes of ambulatory patients with suspected COVID-19 at a respiratory referral center.,1,0,incidental,1
+41938491,13047749,SARS-CoV-2,2025,"Risk of SARS-CoV-2 Infection Among Hospital-Based Healthcare Workers in Thailand at Myanmar Border, 2022.",1,1,-- N/A --,1
+35271694,8992302,SARS-CoV-2,2022,Predictive Value of Isolated Symptoms for Diagnosis of Severe Acute Respiratory Syndrome Coronavirus 2 Infection in Children Tested During Peak Circulation of the Delta Variant.,1,1,-- N/A --,1
+32242348,7131901,SARS-CoV-2,2020,Clinical Course and Outcomes of Patients with Severe Acute Respiratory Syndrome Coronavirus 2 Infection: a Preliminary Report of the First 28 Patients from the Korean Cohort Study on COVID-19.,1,1,-- N/A --,1
+32329971,7200056,SARS-CoV-2,2020,Presymptomatic SARS-CoV-2 Infections and Transmission in a Skilled Nursing Facility.,1,1,-- N/A --,1
+32926439,9911160,SARS-CoV-2,2021,"Clinical characteristics of 132 healthcare worker cases with COVID-19: A retrospective study from a single center in Wuhan, China.",1,1,-- N/A --,1
+37201409,10183626,SARS-CoV-2,2023,"Vaccination increased host antiviral gene expression and reduced COVID-19 severity during the Omicron variant outbreak in Fuyang City, China.",1,1,-- N/A --,1
+41463013,12730569,SARS-CoV-2,2025,Comparable Immune Alterations and Inflammatory Signatures in ME/CFS and Long COVID.,1,0,incidental,1
+40964918,12529437,SARS-CoV-2,2025,Factors associated with persistence or recovery from long COVID 6 months post-SARS-CoV-2 infection.,0,1,-- N/A --,1
+34452464,8402740,SARS-CoV-2,2021,The Alpha Variant (B.1.1.7) of SARS-CoV-2 in Children: First Experience from 3544 Nucleic Acid Amplification Tests in a Cohort of Children in Germany.,1,1,-- N/A --,1
+41947474,13058238,SARS-CoV-2,2026,"Evaluating COVID-19 Transmission in a Series of Cases and Contacts in Three Municipalities of Colombia: Insights From the WHO First Few X Protocol, August 2020-January 2021.",1,1,-- N/A --,1
+35871994,9262642,SARS-CoV-2,2022,Cardiovascular injury and clinical features of multisystem inflammatory syndrome in children (MIS-C) related to Covid-19 in Vietnam.,1,1,-- N/A --,1
+40884088,12397718,SARS-CoV-2,2025,Seasonal Coronavirus-Induced Immunological Imprinting and Previous Herpesvirus Infections in Patients With Long COVID.,1,0,incidental,1
+32671007,7326095,SARS-CoV-2,2020,"Epidemiologic Characteristics, Transmission Chain, and Risk Factors of Severe Infection of COVID-19 in Tianjin, a Representative Municipality City of China.",1,1,-- N/A --,1
+32223012,7228236,SARS-CoV-2,2020,Sixty-eight consecutive patients assessed for COVID-19 infection: Experience from a UK Regional infectious diseases Unit.,1,1,-- N/A --,1
+40729341,12306791,SARS-CoV-2,2025,"Viral etiology of severe acute respiratory infections in hospitalized patients, Shandong, China.",1,1,-- N/A --,1
+33612712,7912932,SARS-CoV-2,2021,The Clinical Course of COVID-19 Pneumonia in a 19-Year-Old Man on Intravenous Immunoglobulin Replacement Therapy for X-Linked Agammaglobulinemia.,1,1,-- N/A --,1
+36215069,9552893,SARS-CoV-2,2022,"COVID-19 Symptoms and Duration of Rapid Antigen Test Positivity at a Community Testing and Surveillance Site During Pre-Delta, Delta, and Omicron BA.1 Periods.",1,1,-- N/A --,1
+37158771,10166700,SARS-CoV-2,2023,Concurrent Subacute Thyroiditis and Graves' Disease After COVID-19: A Case Report.,1,1,-- N/A --,1
+33315336,11232957,SARS-CoV-2,2020,Clinical and laboratory characteristics of the COVID-19 disease in adult patients.,0,0,none,1
+32696241,7372542,SARS-CoV-2,2020,"Maternal and infant outcomes of full-term pregnancy combined with COVID-2019 in Wuhan, China: retrospective case series.",1,1,-- N/A --,1
+35861880,9302213,SARS-CoV-2,2022,COVID-19 in children and adolescents: MIS(-C)-taken diagnoses.,1,1,-- N/A --,1
+40584711,12203607,SARS-CoV-2,2025,Use of speleotherapy in patients with post-COVID-19 syndrome.,0,0,none,1
+35077038,12656999,SARS-CoV-2,2022,Coincidental Onset of Ocular Myasthenia Gravis Following ChAdOx1 n-CoV-19 Vaccine against Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2).,1,0,none,1
+40666235,12258080,SARS-CoV-2,2025,"Risk Factors and Clinical Features of Deterioration in 739 COVID-19 Affected Children Aged Under 14 Years in Zhuhai, China: A Multicenter, Retrospective Study.",1,1,-- N/A --,1
+40648935,12250244,SARS-CoV-2,2025,"COVID-19 and Myocarditis: Trends, Clinical Characteristics, and Future Directions.",1,1,-- N/A --,1
+41480054,12754556,SARS-CoV-2,2025,First use of nitazoxanide in Kelleni's protocol for managing severe bronchiolitis in a 9-month-old infant: A case report and review of literature.,1,1,-- N/A --,1
+32179140,7270709,SARS-CoV-2,2020,Clinical features and dynamics of viral load in imported and non-imported patients with COVID-19.,1,1,-- N/A --,1
+33865252,9624422,SARS-CoV-2,2021,The Demographic Analysis of the Probable COVID-19 Cases in Terms of RT-PCR Results and Age.,0,0,none,1
+32109443,7102535,SARS-CoV-2,2020,Clinical and computed tomographic imaging features of novel coronavirus pneumonia caused by SARS-CoV-2.,1,1,-- N/A --,1
+32251842,7195539,SARS-CoV-2,2020,Clinical characteristics of non-critically ill patients with novel coronavirus infection (COVID-19) in a Fangcang Hospital.,1,1,-- N/A --,1
+33462033,7813402,SARS-CoV-2,2021,Development of a large spontaneous pneumothorax after recovery from mild COVID-19 infection.,1,0,incidental,1
+32879082,9599062,SARS-CoV-2,2020,Clinical characteristics of 71 patients with coronavirus disease 2019.,0,0,none,1
+36199156,9675379,SARS-CoV-2,2022,"Omicron variant of SARS-CoV-2, an epidemiologic assessment of pediatric oncology patients in the Bronx.",1,0,negation,1
+33789854,8015792,SARS-CoV-2,2021,Which parameters support disposition decision in suspected COVID-19 cases in the emergency department (ED): a German clinical cohort study.,1,1,-- N/A --,1
+40975587,12893981,SARS-CoV-2,2025,Neuropsychiatric manifestations of long COVID.,1,0,none,1
+40535522,12174655,SARS-CoV-2,2025,Viral Etiologies and Histopathological Features of Olfactory Dysfunction: A Systematic Review.,0,0,none,1
+33863570,7871887,SARS-CoV-2,2021,Large Cerebellar Stroke in a Young COVID-19-Positive Patient: Case Report.,1,0,negation,1
+41455796,12827252,SARS-CoV-2,2025,Coupling between neural oscillations and white matter integrity reveals cognitive computational profiles following COVID-19.,0,0,none,1
+41940188,13049549,SARS-CoV-2,2026,Association of structural brain changes with cognitive deficits and fatigue in patients with post-COVID-19 condition.,0,0,none,1
+32844958,7426591,SARS-CoV-2,2020,Severe clinical spectrum with high mortality in pediatric patients with COVID-19 and multisystem inflammatory syndrome.,1,1,-- N/A --,1
+33359063,7751378,SARS-CoV-2,2021,Looking for fever in nursing home residents with COVID-19: A false friend?,1,1,-- N/A --,1
+32433453,12683557,SARS-CoV-2,2020,Clinical Findings and Disease Severity in Hospitalized Pregnant Women With Coronavirus Disease 2019 (COVID-19).,1,0,none,1
+36583471,9880749,SARS-CoV-2,2023,Weekly symptom profiles of nonhospitalized individuals infected with SARS-CoV-2 during the Omicron outbreak in Hong Kong: A retrospective observational study from a telemedicine center.,1,1,-- N/A --,1
+33301417,7746395,SARS-CoV-2,2020,"Computing SARS-CoV-2 Infection Risk From Symptoms, Imaging, and Test Data: Diagnostic Model Development.",1,1,-- N/A --,1
+40573884,12197785,SARS-CoV-2,2025,Safety and Immunogenicity of a Modified Self-Amplifying Ribonucleic Acid (saRNA) Vaccine Encoding SARS-CoV-2 Spike Glycoprotein in SARS-CoV-2 Seronegative and Seropositive Ugandan Individuals.,0,0,none,1
+32501440,7255260,SARS-CoV-2,2020,"Assessing risk factors for SARS-CoV-2 infection in patients presenting with symptoms in Shanghai, China: a multicentre, observational cohort study.",1,1,-- N/A --,1
+41809293,12971067,SARS-CoV-2,2026,Depressive Symptoms in Patients With SARS-CoV-2 and Acute Coronary Syndrome.,0,0,none,1
+32876320,7451496,SARS-CoV-2,2020,Family COVID-19 cluster analysis of an infant without respiratory symptoms.,1,0,negation,1
+36298812,9612333,SARS-CoV-2,2022,COVID-19 in Infants Less than 3 Months: Severe or Not Severe Disease?,1,1,-- N/A --,1
+33447913,7808928,SARS-CoV-2,2021,Clinical characteristics of re-hospitalized COVID-19 patients with recurrent positive SARS-CoV-2 RNA: a retrospective study.,1,1,-- N/A --,1
+32504146,7273129,SARS-CoV-2,2020,Gross and histopathological pulmonary findings in a COVID-19 associated death during self-isolation.,1,1,-- N/A --,1
+33436471,7805372,SARS-CoV-2,2021,Clinical features and natural history of the first 2073 suspected COVID-19 cases in the Corona São Caetano primary care programme: a prospective cohort study.,1,1,-- N/A --,1
+41169699,12571238,SARS-CoV-2,2025,Complete genome analysis of human influenza C virus co-infection with WU polyomavirus in a Sri Lankan child: A brief report.,1,1,-- N/A --,1
+41840045,12992436,SARS-CoV-2,2026,Microcirculatory impairment and increased arterial stiffness in pediatric Long COVID patients.,0,0,none,1
+41466608,12744722,SARS-CoV-2,2025,Post-COVID-19 condition in individuals infected with SARS-CoV-2 in autumn 2023 in the Netherlands: a prospective cohort study with pre- and post-infection data.,1,1,-- N/A --,1
+34145007,8214986,SARS-CoV-2,2021,Development and validation of the OUTCoV score to predict the risk of hospitalisation among patients with SARS-CoV-2 infection in ambulatory settings: a prospective cohort study.,1,1,-- N/A --,1
+32907540,7479294,SARS-CoV-2,2020,The coronavirus diseases 2019 (COVID-19) pneumonia with spontaneous pneumothorax: a case report.,1,1,-- N/A --,1
+40550086,12187311,SARS-CoV-2,2025,Clinical characteristics of 909 cases infected by Omicron BF.7 variant in Hohhot of China: A retrospective study.,1,1,-- N/A --,1
+33082059,7553133,SARS-CoV-2,2021,Reversible splenial lesion syndrome associated with SARS-CoV-2 infection in two children.,1,1,-- N/A --,1
+32932176,7448740,SARS-CoV-2,2020,Pediatric chest x-ray in covid-19 infection.,1,1,-- N/A --,1
+41625963,12853356,SARS-CoV-2,2026,"REGENECYTE cord blood cell therapy in post-COVID syndrome: a phase IIa randomized, placebo-controlled trial.",0,0,none,1
+41816007,12975004,SARS-CoV-2,2026,Advancing understanding of long COVID pathophysiology through quantum walk-based network analysis.,0,0,none,1
+40726775,12302357,SARS-CoV-2,2025,Blood parameters differentiate post COVID-19 condition from Myalgic Encephalomyelitis/Chronic Fatigue Syndrome and Fibromyalgia.,0,0,none,1
+40879268,12644443,SARS-CoV-2,2025,Platelet-Rich Plasma for Posttraumatic Olfactory Dysfunction: Preliminary Report of 33 Patients.,0,0,none,1
+34253173,8273567,SARS-CoV-2,2021,Clinical relevance of SARS-CoV-2 infection in late pregnancy.,1,1,-- N/A --,1
+41120717,12540664,SARS-CoV-2,2025,An objective method to detect sighs during cardio-pulmonary exercise testing.,0,0,none,1
+41244103,12615381,SARS-CoV-2,2025,The effect of pulmonary rehabilitation for post-acute sequelae of SARS-CoV-2 infection in patients: a systematic review and meta-analysis.,0,1,-- N/A --,1
+35510652,9083050,SARS-CoV-2,2022,Testing for anosmia and ageusia in patients presenting to the emergency department with suspected coronavirus disease 2019 in Saudi Arabia.,1,1,-- N/A --,1
+36926784,10231730,SARS-CoV-2,2022,Post-COVID multisystem inflammatory syndrome in adults: a study from a tertiary care hospital in south India.,1,1,-- N/A --,1
+34878431,8667184,SARS-CoV-2,2022,SARS-CoV-2 Infection Among People Living With HIV Compared With People Without HIV: Survey Results From the MACS-WIHS Combined Cohort Study.,0,1,-- N/A --,1
+33980565,8118037,SARS-CoV-2,2021,Rare presentation of multisystem inflammatory syndrome in an adult associated with SARS-CoV-2 infection: unilateral neck swelling.,1,1,-- N/A --,1
+40591023,12213847,SARS-CoV-2,2025,Insight into NeuroCOVID: neurofilament light chain (NfL) as a biomarker in post-COVID-19 patients with olfactory dysfunctions.,1,0,incidental,1
+40645616,12248209,SARS-CoV-2,2025,Basel Long COVID Cohort Study (BALCoS): protocol of a prospective cohort study.,0,0,none,1
+36397388,9665888,SARS-CoV-2,2022,Paxlovid administration in elderly patient with COVID-19 caused by Omicron BA.2.0: A case report.,0,0,contradiction,1
+41880292,13016359,SARS-CoV-2,2026,Assessment of long COVID symptom burden in patients testing positive for SARS-CoV-2 at a nationwide retail pharmacy.,0,0,none,1
+41906594,13033956,SARS-CoV-2,2026,"Post-Acute Sequelae Patients with Severe COVID-19 History Show a Prolonged Inflammatory, Vascular Injury Pattern.",0,0,none,1
+41404264,12702629,SARS-CoV-2,2025,Post-COVID Myoclonus-Ataxia Syndrome: A Case Report of Successful Recovery With Intravenous Immunoglobulin (IVIG) Treatment.,0,0,none,1
+33069265,7695062,SARS-CoV-2,2020,The Identification of First COVID-19 Cluster in Indonesia.,1,1,-- N/A --,1
+39357988,12870452,SARS-CoV-2,2024,Respiratory viral testing for young febrile infants presenting to emergency care: a planned secondary analysis of the Febrile Infants Diagnostic assessment and Outcome (FIDO) prospective observational cohort study.,1,0,none,1
+34775582,9155182,SARS-CoV-2,2023,Cesarean Birth Morbidity among Women with SARS-CoV-2.,1,0,none,1
+40814731,12858088,SARS-CoV-2,2026,The Prevalence of Olfactory Dysfunction and Its Recovery in Chinese Young and Middle-Aged Group COVID-19 Patients.,0,0,none,1
+40647649,12248690,SARS-CoV-2,2025,Periodontal Disease Elevates IL-6 Levels During Initial Symptoms of COVID-19.,1,1,-- N/A --,1
+40524559,12260451,SARS-CoV-2,2025,First Report of the Immunogenicity of an Inactivated SARS-CoV-2 (COVID-19) Vaccine in Iranian Patients with Autoimmune Diseases.,0,0,none,1
+40724879,12294161,SARS-CoV-2,2025,Comparing DNA Methylation Landscapes in Peripheral Blood from Myalgic Encephalomyelitis/Chronic Fatigue Syndrome and Long COVID Patients.,0,0,none,1
+41595620,12839268,SARS-CoV-2,2025,Persistent Low-Grade Inflammation and Post-COVID Condition: Evidence from the ORCHESTRA Cohort.,0,0,none,1
+33938937,8094007,SARS-CoV-2,2021,Factors Associated With Access to and Timing of Coronavirus Testing Among US Adults After Onset of Febrile Illness.,1,1,-- N/A --,1
+40792393,12344680,SARS-CoV-2,2025,Mitochondrial function is impaired in long COVID patients.,1,0,incidental,1
+41314663,12666178,SARS-CoV-2,2025,Timing of surgery after fever resolution in children with SARS-CoV-2: a prospective cohort study.,1,1,-- N/A --,1
+40968506,12456088,SARS-CoV-2,2025,Severe Left Ventricular Thrombus in the Context of Heart Failure and COVID-19: A Case Report.,0,0,none,1
+41157643,12568310,SARS-CoV-2,2025,An Intranasal Challenge Model in African Green Monkeys (Chlorocebus aethiops) for Mild-to-Moderate COVID-19 Disease Caused by Subvariant XBB.1.5.,1,1,-- N/A --,1
+33722204,7957465,SARS-CoV-2,2021,Genetic testing and serological screening for SARS-CoV-2 infection in a COVID-19 outbreak in a nursing facility in Japan.,1,0,none,1
+34942428,8673942,SARS-CoV-2,2022,MIS-C among return visits for fever in a pediatric emergency department during the COVID-19 pandemic.,1,1,-- N/A --,1
+32629147,7309902,SARS-CoV-2,2020,Ear nose throat-related symptoms with a focus on loss of smell and/or taste in COVID-19 patients.,1,1,-- N/A --,1
+40611858,12220858,SARS-CoV-2,2025,Outcomes of the Unvaccinated Geriatric Population with Coronavirus Disease.,1,1,-- N/A --,1
+41029956,12554388,SARS-CoV-2,2025,Encephalopathy and central nervous system symptoms of coronavirus disease 2019: a case series from northern India.,1,1,-- N/A --,1
+42017188,13094581,SARS-CoV-2,2026,"Sex Differences in Long COVID Prevalence Over One year After the Acute Phase, and Related Risk Factors. The GINA-COVID Cohort Study.",1,0,incidental,1
+33902483,8072086,SARS-CoV-2,2021,SARS-COV-2 infection in pregnant women and newborns in a Spanish cohort (GESNEO-COVID) during the first wave.,1,1,-- N/A --,1
+40876395,12668935,SARS-CoV-2,2025,Prevalence of symptoms and quality of life 3 years after COVID-19: Long term follow-up using the C19-YRS questionnaire in a Spanish hospital.,0,0,none,1
+41350827,12679723,SARS-CoV-2,2025,"Examining the severity of illness in pregnant women infected with COVID-19 during three waves of the disease in Ahvaz, Iran.",1,1,-- N/A --,1
+41875425,13058537,SARS-CoV-2,2026,Differential Factors Associated With the Presence of Persistent Symptoms in Individuals Diagnosed With Long COVID: Protocol for a Longitudinal Matched Case-Control Study.,0,0,none,1
+41458851,12740497,SARS-CoV-2,2025,Trisulfated Heparin Disaccharide (TS-HDS) Antibody-Positive Small Fiber Neuropathy Involving Sweat Gland Nerve Fibers After the Second Moderna Vaccination: A Case Report.,1,1,-- N/A --,1
+40945668,12690486,SARS-CoV-2,2026,Does Home COVID-19 Testing Bias COVID-19 Vaccine Effectiveness Estimates?,1,1,-- N/A --,1
+40696590,12282834,SARS-CoV-2,2025,The assessment of pulmonary impairment and clinical correlations in patients survived from SARS-CoV-2 infection: A 3-month follow-up study.,0,0,none,1
+41954756,13094840,SARS-CoV-2,2026,"Acute Febrile Illness Surveillance for Estimating Population Immunity, Dominican Republic, 2021.",0,0,none,1
+32612971,7308592,SARS-CoV-2,2020,"Clinical Features of 33 Cases in Children Infected With SARS-CoV-2 in Anhui Province, China-A Multi-Center Retrospective Cohort Study.",1,1,-- N/A --,1
+40919112,12413844,SARS-CoV-2,2025,Associations Between Inflammatory and Catecholamine Markers and Clinical Outcomes in People with Post-Acute SARS-CoV-2 Infection.,0,0,none,1
+40837677,12361124,SARS-CoV-2,2025,Early symptoms and 12-week follow-up of pediatric omicron infections during the Beijing outbreak.,1,1,-- N/A --,1
+39871525,11772718,SARS-CoV-2,2025,"Clinical Characteristics During and After COVID-19 Infection Among Healthcare Workers During the First Wave of Omicron in Chongqing, China.",1,1,-- N/A --,1
+40722688,12292682,SARS-CoV-2,2025,Long COVID and Its Impacts: A Case-Control Study in Brazil.,0,0,none,1
+41441042,12734907,SARS-CoV-2,2025,Metabolomics-Based Machine Learning Diagnostics of Post-Acute Sequelae of SARS-CoV-2 Infection.,1,0,incidental,1
+33692072,7949446,SARS-CoV-2,2021,Prolonged fever and hyperferritinaemia: a puzzling diagnosis of neonatal herpes simplex virus infection during COVID-19 pandemic.,1,1,-- N/A --,1
+41570181,12829483,SARS-CoV-2,2025,"Long-Term Illness in Adults Hospitalized for Respiratory Syncytial Virus Disease, United States, February 2022-September 2023.",1,0,incidental,1
+41716886,12914477,SARS-CoV-2,2026,The Nutritional Impact of COVID-19-Induced Olfactory Dysfunction.,0,0,none,1
+32681968,7361116,SARS-CoV-2,2020,"Clinical characteristics, laboratory findings, radiographic signs and outcomes of 61,742 patients with confirmed COVID-19 infection: A systematic review and meta-analysis.",1,1,-- N/A --,1
+36404396,9870727,SARS-CoV-2,2023,"Safety of anti-SARS-CoV-2 messenger RNA vaccine in lung cancer patients undergoing anticancer chemotherapy: A multicenter, prospective, observational, patient-reported outcome study.",1,1,-- N/A --,1
+40270969,12015939,SARS-CoV-2,2025,"Long COVID in pediatric age: an observational, prospective, longitudinal, multicenter study in Italy.",1,0,incidental,1
+40519915,12162955,SARS-CoV-2,2025,Comprehensive transcriptome assessment in PBMCs of post-COVID patients at a median follow-up of 28 months after a mild COVID infection reveals upregulation of JAK/STAT signaling and a prolonged immune response.,1,0,incidental,1
+40810755,12354443,SARS-CoV-2,2025,Tolerance of Inactivated SARS-CoV-2 Vaccine for People Living with HIV: A Real-World Evidence Analysis from a Retrospective Cohort Study.,1,0,incidental,1
+32247926,7129170,SARS-CoV-2,2020,Clinical features of the first cases and a cluster of Coronavirus Disease 2019 (COVID-19) in Bolivia imported from Italy and Spain.,1,1,-- N/A --,1
+32891590,7358157,SARS-CoV-2,2020,Concomitant infection with COVID-19 and Mycoplasma pneumoniae.,1,1,-- N/A --,1
+38843198,11156415,SARS-CoV-2,2024,Assessing the association between antibody status and symptoms of long COVID: A multisite study.,0,0,none,1
+33318491,7736571,SARS-CoV-2,2020,Treatment of COVID-19 with remdesivir in the absence of humoral immunity: a case report.,1,1,-- N/A --,1
+38610918,11012649,SARS-CoV-2,2024,Impaired Hand Grip Strength Correlates with Greater Disability and Symptom Severity in Post-COVID Myalgic Encephalomyelitis/Chronic Fatigue Syndrome.,0,0,none,1
+39382470,11463850,SARS-CoV-2,2024,Long COVID syndrome: An unfolding enigma.,1,0,incidental,1
+35818654,11049034,SARS-CoV-2,2022,Extrapulmonary Manifestations COVID-19.,0,1,-- N/A --,1
+36002251,12207140,SARS-CoV-2,2022,COVID-19-Related Symptoms during the SARS-CoV-2 Omicron (B.1.1.529) Variant Surge in Japan.,0,0,none,1
+33118485,7711346,SARS-CoV-2,2021,SARS-CoV-2 infection in an infant with severe dilated cardiomyopathy.,1,1,-- N/A --,1
+40895684,12392046,SARS-CoV-2,2025,COVID-19 Infection Induces Rhabdomyolysis and Acute Kidney Injury.,1,0,incidental,1
+40690852,12656889,SARS-CoV-2,2025,COVID-19 vaccine hesitancy and perceived post-vaccination adverse event: Findings from a cross-sectional survey.,1,1,-- N/A --,1
+39035180,11258674,SARS-CoV-2,2024,Omicron variant and pulmonary involvements: a chest imaging analysis in asymptomatic and mild COVID-19.,1,1,-- N/A --,1
+38571295,12789828,SARS-CoV-2,2024,"Reactivation of herpesvirus type 6 and IgA/IgM-mediated responses to activin-A underpin long COVID, including affective symptoms and chronic fatigue syndrome.",1,0,incidental,1
+36283026,12262108,SARS-CoV-2,2022,Epidemiological and clinical characteristics of survivors of SARS-COV-2 infection: A descriptive study.,1,1,-- N/A --,1
+38747018,12938500,SARS-CoV-2,2024,Presence of SARS-CoV-2 RNA in COVID-19 survivors with post-COVID symptoms 2 years after hospitalization: The VIPER study.,0,1,-- N/A --,1
+41194817,12584922,SARS-CoV-2,2025,Long COVID-Related Fatigue During Pregnancy: A Systematic Review.,0,0,none,1
+39407116,11481362,SARS-CoV-2,2024,"Longitudinal investigation of a single variant SARS-CoV-2-outbreak in the immunologically naïve population of Ulvik, Norway.",1,0,incidental,1
+40868961,12387570,SARS-CoV-2,2025,Multiorgan Involvement and Particularly Liver Injury in Long COVID: A Narrative Review.,0,0,none,1
+39274232,11396328,SARS-CoV-2,2024,"Symptoms, Course, and Factors Related to Long-Term Morbidity, Including Differences between Infection Strains, in Patients with Long COVID in a Primary Care Clinic in Japan: An Observational Study.",0,1,-- N/A --,1
+38617937,11015416,SARS-CoV-2,2024,Lower prevalence of post-Covid-19 Condition following Omicron SARS-CoV-2 infection.,0,0,none,1
+40243943,11989964,SARS-CoV-2,2025,Neurological Impact of SARS-CoV-2 Changing Variants: A 4-Year DW-MRI Study on Olfactory and Taste-Related Brain Regions.,0,0,none,1
+38345166,12467591,SARS-CoV-2,2024,Comparative analysis of symptom profile and risk of death associated with infection by SARS-CoV-2 and its variants in Hong Kong.,1,1,-- N/A --,1
+41782730,12956025,SARS-CoV-2,2026,Diversity and clinical correlations of SARS-CoV-2 variant during the introduction of the Delta variant in Guatemala.,1,1,-- N/A --,1
+39379918,11463035,SARS-CoV-2,2024,Sex-specific differences of cardiopulmonary fitness and pulmonary function in exercise-based rehabilitation of patients with long-term post-COVID-19 syndrome.,0,0,none,1
+39856094,11760342,SARS-CoV-2,2025,Utilizing machine learning to predict hospital admissions for pediatric COVID-19 patients (PrepCOVID-Machine).,1,1,-- N/A --,1
+41850429,13116590,SARS-CoV-2,2026,Impact of COVID-19 vaccination on post-COVID syndrome across clinical definitions and phenotypes: a prospective multicenter cohort study.,0,1,-- N/A --,1
+40943825,12429670,SARS-CoV-2,2025,"Acute Effects of Osteopathic Treatment in Long COVID-19 Patients with Fatigue Symptoms: A Randomized, Controlled Trial.",0,0,contradiction,1
+39860512,11765628,SARS-CoV-2,2025,Post COVID-19 and Long COVID Symptoms in Otorhinolaryngology-A Narrative Review.,1,0,incidental,1
+33121328,7605515,SARS-CoV-2,2020,"Global scenario, public health concerns and mitigation strategies to counter current ongoing SARS-CoV-2 / COVID-19 pandemic.",1,1,-- N/A --,1
+39599820,11598861,SARS-CoV-2,2024,Severity Patterns in COVID-19 Hospitalised Patients in Spain: I-MOVE-COVID-19 Study.,1,1,-- N/A --,1
+33065115,7553071,SARS-CoV-2,2021,Discriminating Multisystem Inflammatory Syndrome in Children Requiring Treatment from Common Febrile Conditions in Outpatient Settings.,1,1,-- N/A --,1
+39747631,11696313,SARS-CoV-2,2025,Prevalence and risk factors of long COVID-19 persisting for 2 years in Hainan Province: a population-based prospective study.,1,0,incidental,1
+39835145,11743264,SARS-CoV-2,2024,Neuropsychological outcome of indoor rehabilitation in post-COVID-19 condition-results of the PoCoRe study.,0,0,none,1
+38558899,10979377,SARS-CoV-2,2024,Symptom intensity of post-COVID and long COVID syndromes in patients entering rehabilitation treatment.,1,1,-- N/A --,1
+40348041,13102615,SARS-CoV-2,2025,Autoimmune hemolytic anemia in COVID-19 patients: A systematic review of 105 cases on clinical characteristics and outcomes.,1,1,-- N/A --,1
+34748629,8767848,SARS-CoV-2,2022,Symptoms and Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) Positivity in the General Population in the United Kingdom.,1,1,-- N/A --,1
+39215662,12566607,SARS-CoV-2,2024,Exploring the relationship between genetic instability and health outcomes in acute and chronic post-COVID syndrome.,1,1,incidental,1
+38888744,11610112,SARS-CoV-2,2024,Mathematical Assessment of the Role of Human Behavior Changes on SARS-CoV-2 Transmission Dynamics in the United States.,0,0,none,1
+32448770,7241995,SARS-CoV-2,2020,"Off-label use of tocilizumab for the treatment of SARS-CoV-2 pneumonia in Milan, Italy.",1,1,-- N/A --,1
+39609037,11853411,SARS-CoV-2,2025,Sarcoidosis and COVID-19 Vaccines: A Systematic Review of Case Reports and Case Series.,0,1,-- N/A --,1
+33535989,7856599,SARS-CoV-2,2021,Clinical characteristics of hospitalized mild/moderate COVID-19 patients with a prolonged negative conversion time of SARS-CoV-2 nucleic acid detection.,1,1,-- N/A --,1
+38813071,11134480,SARS-CoV-2,2024,The Post-COVID-19 Haul on Pulmonary Function: A Prospective Cross-Sectional Study.,0,0,incidental,1
+40161118,11954430,SARS-CoV-2,2025,Platypnea-Orthodeoxia Syndrome in Relation to Severe SARS-CoV-2 Infection.,0,0,none,1
+38438399,10912726,SARS-CoV-2,2024,A register and questionnaire study of long-term general health symptoms following SARS-CoV-2 vaccination in Denmark.,1,1,-- N/A --,1
+38501054,10946403,SARS-CoV-2,2024,Characteristics and Outcomes of Coronavirus Disease- 2019 Among Pregnant Women in Saudi Arabia; a Retrospective Study.,1,1,-- N/A --,1
+41662728,12874899,SARS-CoV-2,2026,"Infectious Causes of Acute Febrile Illness in Belize, 2020-2022.",1,1,-- N/A --,1
+41471239,12735915,SARS-CoV-2,2025,The Use of Point-of-Care Tests and Multiplex PCR Tests in the Pediatric Emergency Department Reduces Antibiotic Prescription in Patients with Febrile Acute Respiratory Infections.,1,1,-- N/A --,1
+40903751,12406458,SARS-CoV-2,2025,Post-COVID syndrome in symptomatic COVID-19 patients: a retrospective cohort study.,1,1,-- N/A --,1
+40832026,12358411,SARS-CoV-2,2025,Correction: Clinical and epidemiological characteristics of influenza and SARS-CoV-2 virus among patients with acute febrile illness in selected sites of Ethiopia 2021-2022.,0,0,none,1
+40280145,13093710,SARS-CoV-2,2025,"Aetiologies, neuroradiological features, and risk factors for mortality and long-term neurosequelae of febrile coma in Malawian children: a prospective cohort study.",1,1,-- N/A --,1
+40244099,11989460,SARS-CoV-2,2025,Molecular Basis of High-Blood-Pressure-Enhanced and High-Fever-Temperature-Weakened Receptor-Binding Domain/Peptidase Domain Binding: A Molecular Dynamics Simulation Study.,1,1,-- N/A --,1
+39696002,11657879,SARS-CoV-2,2024,The frequency of serious bacterial infection in febrile infants less than 90 days infected with SARS-CoV-2 and other respiratory viral pathogens.,1,1,-- N/A --,1
+39204255,11357141,SARS-CoV-2,2024,Prevalence of Respiratory Pathogens in Nasopharyngeal Swabs of Febrile Patients with or without Respiratory Symptoms in the Niakhar Area of Rural Senegal.,1,0,contradiction,1
+39143644,11325733,SARS-CoV-2,2024,Severe and invasive bacterial infections in infants aged less than 90 days with and without SARS-CoV-2 infection.,1,1,-- N/A --,1
+38816697,11138063,SARS-CoV-2,2024,"Assessment of fever screening at airports in detecting domestic passengers infected with SARS-CoV-2, 2020-2022, Okinawa prefecture, Japan.",1,1,-- N/A --,1
+38713366,11502579,SARS-CoV-2,2024,Specific convulsions and brain damage in children hospitalized for Omicron BA.5 infection: an observational study using two cohorts.,1,1,-- N/A --,1
+38538722,10973463,SARS-CoV-2,2024,"Factors impacting antibody kinetics, including fever and vaccination intervals, in SARS-CoV-2-naïve adults receiving the first four mRNA COVID-19 vaccine doses.",1,1,-- N/A --,1
+38528535,10962131,SARS-CoV-2,2024,Predicting factors for acute encephalopathy in febrile seizure children with SARS-CoV-2 omicron variant: a retrospective study.,1,1,-- N/A --,1
+38257763,10819890,SARS-CoV-2,2023,Clinical Differences between SARS-CoV-2 and RSV Infections in Infants: Findings from a Case-Control Study.,1,1,-- N/A --,1
+38233605,11001696,SARS-CoV-2,2024,Differences in clinical characteristics of early-onset and late-onset severe acute respiratory syndrome coronavirus 2 infections in neonates.,1,1,-- N/A --,1
+38226582,12486501,SARS-CoV-2,2024,Practical approach to a patient with fever who travelled to the tropics.,0,1,-- N/A --,1
+38141746,12937947,SARS-CoV-2,2024,Comparing the immune abnormalities in MIS-C to healthy children and those with inflammatory disease reveals distinct inflammatory cytokine production and a monofunctional T cell response.,0,1,-- N/A --,1
+38122840,11535081,SARS-CoV-2,2024,The spectrum of side effects associated with COVID-19 vaccines in patients with inborn errors of immunity.,0,1,-- N/A --,1
+38102898,12506688,SARS-CoV-2,2024,The changing clinical presentation of COVID-19 in children during the course of the pandemic.,0,1,-- N/A --,1
+38070540,10826168,SARS-CoV-2,2024,"Rickettsia rickettsii and Rickettsia typhi in hospitalized children diagnosed with Pediatric Multisystemic Inflammatory Syndrome in Merida, Yucatan.",1,1,-- N/A --,1
+37996856,10666339,SARS-CoV-2,2023,Impact of anakinra use on clinical outcomes in children with moderate or severe multisystem inflammatory syndrome in children: a propensity score matched retrospective cohort study.,1,1,-- N/A --,1
+37950434,10647936,SARS-CoV-2,2023,"Comparative Analysis of Symptomatology in Hospitalized Children with RSV, COVID-19, and Influenza Infections.",1,1,-- N/A --,1
+37802303,12301040,SARS-CoV-2,2024,BF.7: a new Omicron subvariant characterized by rapid transmission.,1,1,-- N/A --,1
+37730452,12928216,SARS-CoV-2,2024,The first case of hemorrhagic shock and encephalopathy syndrome with fulminant hypercytokinemia associated with pediatric COVID-19.,1,1,-- N/A --,1
+37635385,12756410,SARS-CoV-2,2023,Clinical characteristics and factors for serious outcomes among outpatients infected with the Omicron subvariant BF.7.,1,1,-- N/A --,1
+37537950,13100206,SARS-CoV-2,2023,"Incidence and severity of SARS-CoV-2 reinfection, a multicenter cohort study in Shanghai, China.",1,1,-- N/A --,1
+37470390,10361131,SARS-CoV-2,2023,Self-reported side effects following COVID-19 vaccination in athletes: A retrospective study.,1,1,-- N/A --,1
+37391427,10313692,SARS-CoV-2,2023,High body temperature increases gut microbiota-dependent host resistance to influenza A virus and SARS-CoV-2 infection.,1,1,-- N/A --,1
+37385831,10273769,SARS-CoV-2,2023,Clinical characteristics and factors associated with severe COVID-19 in hospitalized children during the SARS-CoV-2 Omicron pandemic in Taiwan.,1,1,-- N/A --,1
+37383008,12969174,SARS-CoV-2,2023,Development of a Model to Identify Febrile Children at Low Risk for Multisystem Inflammatory Syndrome.,0,0,none,1
+37353853,10290405,SARS-CoV-2,2023,Hyperpyrexia in a previously healthy pregnant female with COVID pneumonia: a case report and review of the literature.,1,1,-- N/A --,1
+37349740,10288671,SARS-CoV-2,2023,Evaluation of patients presenting with febrile seizures in an Iranian referral hospital: emphasis on the frequency of meningitis and co-infections.,1,1,-- N/A --,1
+37316279,10332964,SARS-CoV-2,2023,Combined REGN-COV2 Antibody Therapy Immediately Prevented a Patient with Refractory Type 1 Autoimmune Pancreatitis from Contracting SARS-CoV-2 during the Sixth Wave in Japan.,1,0,contradiction,1
+37241048,10223802,SARS-CoV-2,2023,Spontaneous Improvement of Aortitis Associated with Severe COVID-19 Infection-A Case Report.,1,1,-- N/A --,1
+37185328,13035204,SARS-CoV-2,2023,Extracorporeal Membrane Oxygenation in an Adolescent with Multisystem Inflammatory Syndrome in Children.,0,0,none,1
+37023430,12870127,SARS-CoV-2,2023,Haemophagocytic lymphohistiocytosis following a COVID-19 infection: case report.,1,0,none,1
+36892839,9999248,SARS-CoV-2,2023,Comparison of Symptoms Associated With SARS-CoV-2 Variants Among Children in Canada.,1,1,-- N/A --,1
+36877274,9986661,SARS-CoV-2,2023,Multisystem inflammatory syndrome in neonates (MIS-N): a systematic review.,1,1,-- N/A --,1
+36851660,9961727,SARS-CoV-2,2023,Association between SARS-CoV-2 Viral Load and Patient Symptoms and Clinical Outcomes Using Droplet Digital PCR.,1,1,-- N/A --,1
+36834297,9967496,SARS-CoV-2,2023,"Epidemiological Predictors of Positive SARS-CoV-2 Polymerase Chain Reaction Test in Three Cohorts: Hospitalized Patients, Healthcare Workers, and Military Population, Serbia, 2020.",1,1,-- N/A --,1
+36795583,10097473,SARS-CoV-2,2023,"Distinct Clinical and Laboratory Features of COVID-19 in Children During the Pre-Delta, Delta and Omicron Wave.",1,1,-- N/A --,1
+36647218,9842486,SARS-CoV-2,2023,The Impact of Omicron Wave on Pediatric Febrile Seizure.,1,1,-- N/A --,1
+36642211,9837218,SARS-CoV-2,2023,Differential clinical characteristics and performance of home antigen tests between parents and children after household transmission of SARS-CoV-2 during the Omicron variant pandemic.,1,1,-- N/A --,1
+36597285,9947047,SARS-CoV-2,2024,Neurological involvement in hospitalized children with SARS-CoV-2 infection: a multinational study.,1,1,-- N/A --,1
+36564299,9750882,SARS-CoV-2,2023,Correlation of adverse effects and antibody responses following homologous and heterologous COVID19 prime-boost vaccinations.,1,1,-- N/A --,1
+36554391,9779216,SARS-CoV-2,2022,Determination of Internal Temperature by Measuring the Temperature of the Body Surface Due to Environmental Physical Factors-First Study of Fever Screening in the COVID Pandemic.,1,1,-- N/A --,1
+36497665,9737727,SARS-CoV-2,2022,Factors Associated with the Antibiotic Treatment of Children Hospitalized for COVID-19 during the Lockdown in Serbia.,1,1,-- N/A --,1
+36461006,9719203,SARS-CoV-2,2022,Sotrovimab use in Japanese inpatients with COVID-19: post-infusion adverse events.,1,1,-- N/A --,1
+36446133,9822566,SARS-CoV-2,2022,"Natural Language Processing for Improved Characterization of COVID-19 Symptoms: Observational Study of 350,000 Patients in a Large Integrated Health Care System.",1,1,-- N/A --,1
+36414349,9685266,SARS-CoV-2,2022,Kikuchi-Fujimoto disease following SARS-CoV-2 vaccination.,1,1,-- N/A --,1
+36366895,10938697,SARS-CoV-2,2022,Clinical features of infants with SARS-CoV-2 infection: a systematic review and meta-analysis.,1,1,-- N/A --,1
+36291083,9600635,SARS-CoV-2,2022,Clinical Implications of COVID-19 Presence in CSF: Systematic Review of Case Reports.,1,1,-- N/A --,1
+36273121,9587668,SARS-CoV-2,2022,A systematic review and meta-analysis of the epidemiological characteristics of COVID-19 in children.,1,1,-- N/A --,1
+36205666,9541991,SARS-CoV-2,2022,COVID-19 and Serious Bacterial Infection in Febrile Infants Less Than 60 Days Old.,1,0,incidental,1
+36197238,9509195,SARS-CoV-2,2022,Management of dermatomyositis patients amidst the COVID-19 pandemic: Two case reports.,1,1,-- N/A --,1
+36187044,9482247,SARS-CoV-2,2022,COVID-19 and Burkholderia cepacia co-infection in pregnancy associated with fetal demise: a case report.,1,1,-- N/A --,1
+36109739,9476415,SARS-CoV-2,2022,How Covid-19 changed the epidemiology of febrile urinary tract infections in children in the emergency department during the first outbreak.,1,1,-- N/A --,1
+36082886,12840642,SARS-CoV-2,2022,COVID-19 Antibodies as Predictor of Severe Dengue among Hospitalized Children with Dengue Illness in the Post-third-wave Period of COVID-19 Infection in India.,1,0,none,1
+35975466,9509793,SARS-CoV-2,2022,Comparative symptomatology of infection with SARS-CoV-2 variants Omicron (B.1.1.529) and Delta (B.1.617.2) from routine contact tracing data in England.,1,1,-- N/A --,1
+35854433,9545617,SARS-CoV-2,2022,Early predictors of clinical deterioration in a cohort of outpatients with COVID-19 in southern Italy: A multicenter observational study.,1,1,-- N/A --,1
+35849960,9181308,SARS-CoV-2,2022,COVID-19 Disease in Presenting to the Pediatric Emergency Department: A Multicenter Study of 8886 Cases.,1,1,-- N/A --,1
+35798004,9328912,SARS-CoV-2,2022,"COVID-19 Symptoms and Deaths among Healthcare Workers, United States.",1,1,-- N/A --,1
+35739554,9219364,SARS-CoV-2,2022,Prolonged fever and exaggerated hypercoagulopathy in malaria vivax relapse and COVID-19 co-infection: a case report.,1,1,-- N/A --,1
+35725821,9197823,SARS-CoV-2,2022,COVID-19 clinical features in primary care: COVIDPAP study.,1,1,-- N/A --,1
+35696057,9189619,SARS-CoV-2,2023,Does pre-existing immunity determine the course of SARS-CoV-2 infection in health-care workers? Single-center experience.,1,1,-- N/A --,1
+35598973,10410233,SARS-CoV-2,2022,Clinical and Laboratory Differences between Delta and UK Variants of SARS-CoV-2: B.1.617.2 and B.1.1.7.,1,1,-- N/A --,1
+35593186,9121352,SARS-CoV-2,2022,Signs and symptoms to determine if a patient presenting in primary care or hospital outpatient settings has COVID-19.,1,1,-- N/A --,1
+35544908,9095058,SARS-CoV-2,2022,SARS-CoV-2 infection in children and adolescents: a Brazilian experience.,1,1,-- N/A --,1
+35418598,9006205,SARS-CoV-2,2023,Difference in clinical features of SARS-CoV-2 in pediatric patients before and after emergence of P.1.,1,1,-- N/A --,1
+35397276,8917650,SARS-CoV-2,2022,Severe tick-borne encephalitis in a patient recovered from COVID 19.,1,1,-- N/A --,1
+35395015,8993000,SARS-CoV-2,2022,Detection of SARS-CoV-2 antibodies in febrile patients from an endemic region of dengue and chikungunya in Peru.,1,0,contradiction,1
+35135466,10876545,SARS-CoV-2,2022,SARS-CoV-2 Transmission Among Healthcare Workers in Iran: An Urgent Need for Early Identification and Management.,1,0,none,1
+35107302,8925896,SARS-CoV-2,2022,"Flu@home: the Comparative Accuracy of an At-Home Influenza Rapid Diagnostic Test Using a Prepositioned Test Kit, Mobile App, Mail-in Reference Sample, and Symptom-Based Testing Trigger.",1,0,contradiction,1
+35078982,8789854,SARS-CoV-2,2022,Immunoglobulin signature predicts risk of post-acute COVID-19 syndrome.,1,1,-- N/A --,1
+35031848,8759431,SARS-CoV-2,2022,Multisystem inflammatory syndrome in neonates (MIS-N) associated with SARS-CoV2 infection: a case series.,1,1,-- N/A --,1
+35025096,8757396,SARS-CoV-2,2022,The effect of age on fever response among nursing home residents with SARS-COV-2 infection.,1,0,negation,1
+34994318,11881597,SARS-CoV-2,2022,Therapeutic Status of Famotidine in COVID-19 Patients: A Review.,1,0,none,1
+34914688,8675677,SARS-CoV-2,2021,Modeling the onset of symptoms of COVID-19: Effects of SARS-CoV-2 variant.,1,1,-- N/A --,1
+34908206,12755338,SARS-CoV-2,2022,Clinical accuracy and agreement between tympanic and forehead body temperature measurements for screening of patients with COVID-19.,1,1,-- N/A --,1
+34900226,8630549,SARS-CoV-2,2021,Case Report: SARS-CoV-2 as an unexpected causal agent of predominant febrile hepatitis.,1,1,-- N/A --,1
+34871520,10758947,SARS-CoV-2,2021,Haematological profile of COVID-19 patients from a centre in Singapore.,1,0,contradiction,1
+34813820,8604800,SARS-CoV-2,2022,Persistent symptoms following SARS-CoV-2 infection amongst children and young people: A meta-analysis of controlled and uncontrolled studies.,1,1,-- N/A --,1
+34809725,8607963,SARS-CoV-2,2021,Bilateral basal ganglia ischemia associated with COVID-19: a case report and review of the literature.,1,1,-- N/A --,1
+34710058,8580340,SARS-CoV-2,2021,COVID-19: risk factors for severe cases of the Delta variant.,1,1,-- N/A --,1
+34596628,8575092,SARS-CoV-2,2021,SARS-CoV-2 Infection in an Adolescent With X-linked Agammaglobulinemia.,1,1,-- N/A --,1
+34584534,8458993,SARS-CoV-2,2021,"Discovery and Full Genome Characterization of SARS-CoV-2 in Stool Specimen from a Recovered Patient, China.",1,1,-- N/A --,1
+34577814,8466241,SARS-CoV-2,2021,COVID-19 Pneumonia in Vaccinated Population: A Six Clinical and Radiological Case Series.,1,1,-- N/A --,1
+34525232,8653082,SARS-CoV-2,2021,COVID-19 among children seeking primary paediatric care with signs of an acute infection.,1,1,-- N/A --,1
+34521745,8442052,SARS-CoV-2,2021,Shock and dyselectrolytemia in a neonate with late-onset COVID-19 infection.,1,1,-- N/A --,1
+34488191,8407948,SARS-CoV-2,2022,SARS-CoV-2 (Covid-19) workplace temperature screening: Seasonal concerns for thermal detection in northern regions.,1,0,contradiction,1
+34472762,11641774,SARS-CoV-2,2021,Is body temperature mass screening a reliable and safe option for preventing COVID-19 spread?,1,1,-- N/A --,1
+34444014,8394392,SARS-CoV-2,2021,A Systematic Review of Characteristics Associated with COVID-19 in Children with Typical Presentation and with Multisystem Inflammatory Syndrome.,1,1,-- N/A --,1
+34437579,8389372,SARS-CoV-2,2021,"Persisting symptoms three to eight months after non-hospitalized COVID-19, a prospective cohort study.",1,1,-- N/A --,1
+34406504,8371417,SARS-CoV-2,2022,COVID-19 in children: clinical and epidemiological spectrum in the community.,1,1,-- N/A --,1
+34406301,9663142,SARS-CoV-2,2021,Pediatric multisystem inflammatory syndrome associated with COVID-19: urgent attention required.,1,0,contradiction,1
+34405240,8371410,SARS-CoV-2,2021,A Child Infected with COVID-19 in China-A Case Report.,1,0,none,1
+34393023,8266521,SARS-CoV-2,2021,SARS-CoV-2-associated Henoch-Schönlein purpura in a 13-year-old girl.,1,0,negation,1
+34381155,8357809,SARS-CoV-2,2021,Therapeutic efficacy of macrolides in management of patients with mild COVID-19.,1,1,-- N/A --,1
+34301704,8728379,SARS-CoV-2,2021,Neuropathic pain post-COVID-19: a case report.,1,0,contradiction,1
+34301692,8311323,SARS-CoV-2,2021,Kawasaki-like multisystem inflammatory syndrome associated with SARS-CoV-2 infection in an adult.,1,0,contradiction,1
+34298578,12422849,SARS-CoV-2,2022,Determination of Factors to Distinguish MIS-C from Acute Appendicitis in Children with Acute Abdominal Pain.,1,0,none,1
+34297774,8301631,SARS-CoV-2,2021,Clinical characteristics of COVID-19 in older adults. A retrospective study in long-term nursing homes in Catalonia.,1,1,-- N/A --,1
+34288955,8294531,SARS-CoV-2,2021,Predictors of COVID-19 in an outpatient fever clinic.,1,1,-- N/A --,1
+34260781,12657652,SARS-CoV-2,2021,The effectiveness of non-contact thermal screening as a means of identifying cases of Covid-19: a rapid review of the evidence.,0,0,contradiction,1
+34193619,12929823,SARS-CoV-2,2021,SARS-CoV-2 Among Infants <90 Days of Age Admitted for Serious Bacterial Infection Evaluation.,1,1,-- N/A --,1
+34163159,8215847,SARS-CoV-2,2021,"Clinical, Biochemical and Molecular Evaluations of Ivermectin Mucoadhesive Nanosuspension Nasal Spray in Reducing Upper Respiratory Symptoms of Mild COVID-19.",1,1,-- N/A --,1
+34158856,8210595,SARS-CoV-2,2021,TRPV2-spike protein interaction mediates the entry of SARS-CoV-2 into macrophages in febrile conditions.,1,1,-- N/A --,1
+34138915,8211176,SARS-CoV-2,2021,Predictors of incident viral symptoms ascertained in the era of COVID-19.,1,1,-- N/A --,1
+34128896,8213280,SARS-CoV-2,2021,"Mild to moderate COVID-19 illness in adult outpatients: Characteristics, symptoms, and outcomes in the first 4 weeks of illness.",1,1,-- N/A --,1
+34127693,8203628,SARS-CoV-2,2021,Cross sectional study of the clinical characteristics of French primary care patients with COVID-19.,1,1,-- N/A --,1
+34117360,8193603,SARS-CoV-2,2022,Diagnosis of COVID-19 in children guided by lack of fever and exposure to SARS-CoV-2.,1,1,-- N/A --,1
+34098893,8184052,SARS-CoV-2,2021,"The African Network for Improved Diagnostics, Epidemiology and Management of common infectious Agents.",1,0,contradiction,1
+34032692,8154399,SARS-CoV-2,2021,"Clinical characteristics, treatment, and prognosis of 74 2019 novel coronavirus disease patients in Hefei: A single-center retrospective study.",1,1,-- N/A --,1
+34015893,8342867,SARS-CoV-2,2021,Clinical outcomes of COVID-19 amongst HIV patients: a systematic literature review.,1,1,-- N/A --,1
+34002553,8129616,SARS-CoV-2,2021,Clinical Characteristics of COVID-19: Risk Factors for Early Oxygen Requirement after Hospitalization.,1,1,-- N/A --,1
+34000458,8120811,SARS-CoV-2,2021,Broad-based SARS-CoV-2 testing program for healthcare workers in a primary care hospital in France.,1,1,-- N/A --,1
+33975399,8111043,SARS-CoV-2,2021,Risk Factors of Outcomes of COVID-19 Patients in Korea: Focus on Early Symptoms.,1,1,-- N/A --,1
+33950107,8103775,SARS-CoV-2,2021,Should COVID-19 be branded to viral thrombotic fever?,1,0,contradiction,1
+33941096,8090926,SARS-CoV-2,2021,Epidemiological and clinical characteristics of imported cases of COVID-19: a multicenter study.,1,1,-- N/A --,1
+33936104,8087171,SARS-CoV-2,2021,Case Report: Complete and Fast Recovery From Severe COVID-19 in a Pemphigus Patient Treated With Rituximab.,1,1,incidental,1
+33931425,8098937,SARS-CoV-2,2021,Aberrated supraventricular tachycardia associated with neonatal fever and COVID-19 infection.,1,1,-- N/A --,1
+33846187,8048003,SARS-CoV-2,2021,Favourable outcome after a delayed complication secondary to COVID-19.,1,0,contradiction,1
+33842901,8020863,SARS-CoV-2,2021,Rapid decline of neutralizing antibodies is associated with decay of IgM in adults recovered from mild COVID-19.,1,1,-- N/A --,1
+33842415,8026856,SARS-CoV-2,2021,Analysis of Epidemiological and Clinical Characteristics of COVID-19 in Northwest Mexico and the Relationship Between the Influenza Vaccine and the Survival of Infected Patients.,1,1,-- N/A --,1
+33822361,8250701,SARS-CoV-2,2021,"Non-life-threatening adverse effects with COVID-19 mRNA-1273 vaccine: A randomized, cross-sectional study on healthcare workers with detailed self-reported symptoms.",1,1,-- N/A --,1
+33810086,8004954,SARS-CoV-2,2021,An Overview of Thermal Infrared Imaging-Based Screenings during Pandemic Emergencies.,1,1,-- N/A --,1
+33797605,8017514,SARS-CoV-2,2021,A systematic review of pregnant women with COVID-19 and their neonates.,1,1,-- N/A --,1
+33795494,8128626,SARS-CoV-2,2021,Clinical characteristics and outcomes of children with COVID-19 in Saudi Arabia.,1,1,-- N/A --,1
+33765050,7993758,SARS-CoV-2,2021,App-based symptom tracking to optimize SARS-CoV-2 testing strategy using machine learning.,1,1,-- N/A --,1
+33760821,7990210,SARS-CoV-2,2021,Symptoms and symptom clusters associated with SARS-CoV-2 infection in community-based populations: Results from a statewide epidemiological study.,1,1,-- N/A --,1
+33748807,7968171,SARS-CoV-2,2021,Outcomes of newborns to mothers with COVID-19.,1,1,-- N/A --,1
+33746092,7970795,SARS-CoV-2,2021,A case of COVID-19 diagnosed with favipiravir-induced drug fever based on a positive drug-induced lymphocyte stimulation test.,1,0,negation,1
+33731238,8027551,SARS-CoV-2,2021,COVID-19 infection in infant with severe CHD.,1,0,contradiction,1
+33724987,7963051,SARS-CoV-2,2021,"Predictors of infection, symptoms development, and mortality in people with SARS-CoV-2 living in retirement nursing homes.",1,1,-- N/A --,1
+33715317,7955777,SARS-CoV-2,2021,Globally deployed COVID-19 fever screening devices using infrared thermographs consistently normalize high readings to afebrile range.,1,0,incidental,1
+33706707,7947944,SARS-CoV-2,2021,"Diagnostic accuracy of symptoms as a diagnostic tool for SARS-CoV 2 infection: a cross-sectional study in a cohort of 2,173 patients.",1,1,-- N/A --,1
+33690722,7946184,SARS-CoV-2,2021,Clinical prediction rule for SARS-CoV-2 infection from 116 U.S. emergency departments 2-22-2021.,0,1,-- N/A --,1
+33690203,12868379,SARS-CoV-2,2021,Analysis of the primary presenting symptoms and hematological findings of COVID-19 patients in Bangladesh.,0,0,none,1
+33688964,7948061,SARS-CoV-2,2021,Association of Age With Likelihood of Developing Symptoms and Critical Disease Among Close Contacts Exposed to Patients With Confirmed SARS-CoV-2 Infection in Italy.,1,1,-- N/A --,1
+33661877,12094674,SARS-CoV-2,2021,SARS-CoV-2 infection in a pediatric patient with cystic fibrosis.,1,1,-- N/A --,1
+33661874,10835548,SARS-CoV-2,2021,Clinical and epidemiological characteristics of children with SARS-CoV-2 infection: a case series in Sinaloa.,1,1,-- N/A --,1
+33650071,7919615,SARS-CoV-2,2021,Prevalence of COVID-19-related symptoms by age group.,1,0,negation,1
+33639881,7912967,SARS-CoV-2,2021,Age and multimorbidities as poor prognostic factors for COVID-19 in hemodialysis: a Lebanese national study.,1,1,-- N/A --,1
+33628107,7893575,SARS-CoV-2,2021,"Epidemiological, Clinical, Radiological Characteristics and Outcomes of Medical Staff with COVID-19 in Wuhan, China: Analysis of 101 Cases.",1,1,-- N/A --,1
+33627147,7903373,SARS-CoV-2,2021,Distinguishing active pediatric COVID-19 pneumonia from MIS-C.,1,1,-- N/A --,1
+33620086,8407425,SARS-CoV-2,2021,Signs and symptoms to determine if a patient presenting in primary care or hospital outpatient settings has COVID-19.,1,1,-- N/A --,1
+33608053,7894235,SARS-CoV-2,2021,Anti-BCMA CAR T administration in a relapsed and refractory multiple myeloma patient after COVID-19 infection: a case report.,1,1,-- N/A --,1
+33606120,7893843,SARS-CoV-2,2021,Fever without source as the first manifestation of SARS-CoV-2 infection in infants less than 90 days old.,1,1,-- N/A --,1
+33592254,7881291,SARS-CoV-2,2021,"Optimal symptom combinations to aid COVID-19 case identification: Analysis from a community-based, prospective, observational cohort.",1,1,-- N/A --,1
+33584731,7878374,SARS-CoV-2,2020,"Disease Severity, Fever, Age, and Sex Correlate With SARS-CoV-2 Neutralizing Antibody Responses.",1,1,-- N/A --,1
+33576820,7881357,SARS-CoV-2,2021,Effect of High-Dose Zinc and Ascorbic Acid Supplementation vs Usual Care on Symptom Length and Reduction Among Ambulatory Patients With SARS-CoV-2 Infection: The COVID A to Z Randomized Clinical Trial.,1,1,-- N/A --,1
+33572732,7911742,SARS-CoV-2,2021,Acute Clinical Syndromes and Suspicion of SARS-CoV-2 Infection: The Experience of a Single Romanian Center in the Early Pandemic Period.,1,1,-- N/A --,1
+33557906,7870123,SARS-CoV-2,2021,Dysentery as the only presentation of COVID-19 in a child: a case report.,1,0,negation,1
+33550944,7873619,SARS-CoV-2,2021,Diagnostic bias during the COVID-19 era: COVID-19 or renal abscess?,1,0,contradiction,1
+33546881,7640947,SARS-CoV-2,2021,COVID-19-Associated Suspected Myocarditis as the Etiology for Recurrent and Protracted Fever in an Otherwise Healthy Adult.,1,1,-- N/A --,1
+33528827,7852482,SARS-CoV-2,2021,Prevalence and correlates of chronic fatigue syndrome and post-traumatic stress disorder after the outbreak of the COVID-19.,1,1,-- N/A --,1
+33507637,11471542,SARS-CoV-2,2021,Acute abdomen in COVID-19 disease: the pediatric surgeon's standpoint.,0,1,-- N/A --,1
+33505949,7831046,SARS-CoV-2,2020,Clinical Characteristics and Diagnostic Challenges of COVID-19: An Update From the Global Perspective.,1,1,-- N/A --,1
+33496225,7853576,SARS-CoV-2,2021,"Symptom Profiles and Progression in Hospitalized and Nonhospitalized Patients with Coronavirus Disease, Colorado, USA, 2020.",1,1,-- N/A --,1
+33492608,7831695,SARS-CoV-2,2021,"Opsoclonus-myoclonus syndrome, a post-infectious neurologic complication of COVID-19: case series and review of literature.",1,1,-- N/A --,1
+33463731,8014630,SARS-CoV-2,2021,Follow-up of SARS-CoV-2 positive subgroup from the Asymptomatic novel CORonavirus iNFection study.,1,1,-- N/A --,1
+33447995,12465480,SARS-CoV-2,2020,COVID-19 infection in symptomatic pregnant women at the midpoint of the pandemic in Spain: a retrospective analysis.,0,0,none,1
+33429473,7801149,SARS-CoV-2,2021,Symptoms and Characteristics Which Require Attention During COVID-19 Screening at a Port of Entry.,1,1,-- N/A --,1
+33417193,7792552,SARS-CoV-2,2021,Neurological features and outcome in COVID-19: dementia can predict severe disease.,1,1,-- N/A --,1
+33376008,7832677,SARS-CoV-2,2021,Clinical and laboratory findings of COVID-19: A systematic review and meta-analysis.,1,1,-- N/A --,1
+33369802,12051537,SARS-CoV-2,2022,Myths and methodologies: Degrees of freedom - limitations of infrared thermographic screening for Covid-19 and other infections.,1,1,-- N/A --,1
+33351801,7755207,SARS-CoV-2,2020,A spatial-temporal description of the SARS-CoV-2 infections in Indonesia during the first six months of outbreak.,1,1,-- N/A --,1
+33350319,11511282,SARS-CoV-2,2021,"Alteration of Smell and Taste in Asymptomatic and Symptomatic COVID-19 Patients in Sicily, Italy.",1,1,-- N/A --,1
+33335084,7754693,SARS-CoV-2,2020,Characteristics of Nosocomial Infections in Children Screened for SARS-CoV-2 Infection in China.,1,1,-- N/A --,1
+33320825,7790735,SARS-CoV-2,2021,Rapid COVID-19 Screening Based on Self-Reported Symptoms: Psychometric Assessment and Validation of the EPICOVID19 Short Diagnostic Scale.,1,1,-- N/A --,1
+33319246,7788291,SARS-CoV-2,2021,The first laboratory-confirmed imported infections of SARS-CoV-2 in Sudan.,1,1,-- N/A --,1
+33277494,7718370,SARS-CoV-2,2020,Longitudinal symptom dynamics of COVID-19 infection.,1,1,-- N/A --,1
+33263706,9685581,SARS-CoV-2,2020,Clinical characteristics and outcomes among Brazilian patients with severe acute respiratory syndrome coronavirus 2 infection: an observational retrospective study.,1,1,-- N/A --,1
+33258995,7706177,SARS-CoV-2,2021,Clinical characteristics and outcomes of pregnant women with COVID-19 and the risk of vertical transmission: a systematic review.,1,1,-- N/A --,1
+33230644,7682766,SARS-CoV-2,2021,Emerging challenges in the evaluation of fever in cancer patients at risk of febrile neutropenia in the era of COVID-19: a MASCC position paper.,1,1,-- N/A --,1
+33207356,11364067,SARS-CoV-2,2020,Factors Associated with a Positive Severe Acute Respiratory Syndrome Coronavirus 2 Testing in Suspected Cases Presenting with Pneumonia: A Retrospective Cohort Study in a Single Medical Center.,0,1,-- N/A --,1
+33172949,7656887,SARS-CoV-2,2020,"Characteristics, complications and outcomes among 1549 patients hospitalised with COVID-19 in a secondary hospital in Madrid, Spain: a retrospective case series study.",1,1,-- N/A --,1
+33158806,7590917,SARS-CoV-2,2020,Case report of a neonate with high viral SARSCoV-2 loads and long-term virus shedding.,1,1,-- N/A --,1
+33152187,7676838,SARS-CoV-2,2020,Neonatal late-onset infection with SARS CoV-2.,0,0,none,1
+33147850,7662214,SARS-CoV-2,2020,Application of Humanized Zebrafish Model in the Suppression of SARS-CoV-2 Spike Protein Induced Pathology by Tri-Herbal Medicine Coronil via Cytokine Modulation.,1,1,-- N/A --,1
+33124020,9121352,SARS-CoV-2,2021,A Snapshot of Pediatric Patients with COVID-19 in a Pandemic Hospital.,1,0,incidental,1
+33118666,7645967,SARS-CoV-2,2021,Expression of eosinophil in peripheral blood of patients with COVID-19 and its clinical significance.,1,1,-- N/A --,1
+33108255,7595588,SARS-CoV-2,2020,Shorter incubation period is associated with severe disease progression in patients with COVID-19.,1,1,-- N/A --,1
+33092539,7578439,SARS-CoV-2,2020,"Clinical characteristics of 116 hospitalized patients with COVID-19 in Wuhan, China: a single-centered, retrospective, observational study.",1,1,-- N/A --,1
+33076874,7570420,SARS-CoV-2,2020,Confirmed or unconfirmed cases of 2019 novel coronavirus pneumonia in Italian patients: a retrospective analysis of clinical features.,1,1,-- N/A --,1
+33075219,9197823,SARS-CoV-2,2020,Presence and Duration of Symptoms in Febrile Infants With and Without SARS-CoV-2 Infection.,1,0,none,1
+33075043,10141187,SARS-CoV-2,2020,Development of Simple and Sensitive Score to Assess the Risk of Pneumonia in COVID-19 Patients.,0,1,-- N/A --,1
+33070911,7340073,SARS-CoV-2,2020,Mild encephalopathy with reversible splenium lesion (MERS) in a patient with COVID-19.,1,0,contradiction,1
+33049388,7547599,SARS-CoV-2,2020,"COVID-19: comparative clinical features and outcome in 114 patients with or without pneumonia (Nord Franche-Comte Hospital, France).",1,1,-- N/A --,1
+33045235,7546714,SARS-CoV-2,2021,Comparison of Clinical and Epidemiologic Characteristics of Young Febrile Infants with and without Severe Acute Respiratory Syndrome Coronavirus-2 Infection.,1,1,-- N/A --,1
+32998840,7501847,SARS-CoV-2,2021,Typical CT findings of COVID-19 pneumonia in patients presenting with repetitive negative RT-PCR.,1,1,-- N/A --,1
+32980852,7526942,SARS-CoV-2,2020,Delayed Diagnosis and Treatment of a Critically Ill Patient with Infective Endocarditis Due to a False-Positive Molecular Diagnostic Test for SARS-CoV-2.,1,0,negation,1
+32978364,7526941,SARS-CoV-2,2020,SARS-CoV-2 Infection and COVID-19 in 5 Patients in Ecuador After Prior Treatment with Hydroxychloroquine for Systemic Lupus Erythematosus.,1,0,contradiction,1
+32975066,7515786,SARS-CoV-2,2020,A Case of COVID-19 in a 45-Day-Old Infant with Persistent Fecal Virus Shedding for More Than 12 Weeks.,1,0,contradiction,1
+32965502,7512055,SARS-CoV-2,2020,"Risk Factors for Hospitalization, Mechanical Ventilation, or Death Among 10 131 US Veterans With SARS-CoV-2 Infection.",1,1,-- N/A --,1
+32959547,7505732,SARS-CoV-2,2020,Real Asymptomatic SARS-CoV-2 Infection Might Be Rare: Importance of Careful Interviews and Follow-up.,1,1,-- N/A --,1
+32938604,7496569,SARS-CoV-2,2020,Identifying common baseline clinical features of COVID-19: a scoping review.,1,1,-- N/A --,1
+32936770,7537723,SARS-CoV-2,2020,Identification of Risk Factors and Symptoms of COVID-19: Analysis of Biomedical Literature and Social Media Data.,1,0,incidental,1
+32851061,7436291,SARS-CoV-2,2020,The Novel Coronavirus Disease (COVID-19): A PRISMA Systematic Review and Meta-Analysis of Clinical and Paraclinical Characteristics.,1,1,-- N/A --,1
+32820715,7441604,SARS-CoV-2,2020,"Three infection clusters related with potential pre-symptomatic transmission of coronavirus disease (COVID-19), Shanghai, China, January to February 2020.",1,1,-- N/A --,1
+32814650,7406416,SARS-CoV-2,2021,Novel coronavirus disease 2019 (COVID-19) outbreak in children in Iran: Atypical CT manifestations and mortality risk of severe COVID-19 infection.,1,1,-- N/A --,1
+32798094,7371575,SARS-CoV-2,2020,Outcomes and epidemiology of COVID-19 infection in the obstetric population.,1,0,incidental,1
+32790652,7447294,SARS-CoV-2,2020,Three Cases of Pediatric Multisystem Inflammatory Syndrome Associated with COVID-19 Due to SARS-CoV-2.,1,1,-- N/A --,1
+32784241,7418682,SARS-CoV-2,2020,Miller Fisher syndrome and COVID-19: is there a link?,1,1,-- N/A --,1
+32777861,9607217,SARS-CoV-2,2020,A cross-sectional study of immune seroconversion to SARS-CoV-2 in frontline maternity health professionals.,1,1,-- N/A --,1
+32748582,7237343,SARS-CoV-2,2020,Initial chest CT findings in COVID-19: correlation with clinical features.,1,1,-- N/A --,1
+32746801,7396931,SARS-CoV-2,2020,Clinical features and outcomes of pregnant women with COVID-19: a systematic review and meta-analysis.,1,1,-- N/A --,1
+32735163,11329108,SARS-CoV-2,2020,In-flight transmission cluster of COVID-19: a retrospective case series.,1,0,none,1
+32732694,9691445,SARS-CoV-2,2021,A survey on the frequency of COVID-19-like symptoms on students and staff of the University of Milan.,0,0,none,1
+32729288,7528411,SARS-CoV-2,2020,The first 100 cases of COVID-19 in a Hospital in Madrid with a 2-month follow-up.,1,1,-- N/A --,1
+32727456,7388483,SARS-CoV-2,2020,"Clinical characteristics of 276 hospitalized patients with coronavirus disease 2019 in Zengdu District, Hubei Province: a single-center descriptive study.",1,1,-- N/A --,1
+32725596,7386381,SARS-CoV-2,2021,Absent immune response to SARS-CoV-2 in a 3-month recurrence of coronavirus disease 2019 (COVID-19) case.,1,0,negation,1
+32710937,7833875,SARS-CoV-2,2020,Micronutrients as immunomodulatory tools for COVID-19 management.,1,0,incidental,1
+32706417,7405228,SARS-CoV-2,2020,Characteristics and roles of severe acute respiratory syndrome coronavirus 2-specific antibodies in patients with different severities of coronavirus 19.,1,1,-- N/A --,1
+32703286,7376323,SARS-CoV-2,2020,Case report: one case of coronavirus disease 2019 (COVID-19) in a patient co-infected by HIV with a normal CD4+ T cell count.,1,1,-- N/A --,1
+32702930,7373607,SARS-CoV-2,2020,"Coronavirus disease 2019 (COVID-19) in pregnancy: 2 case reports on maternal and neonatal outcomes in Yichang city, Hubei Province, China.",1,0,contradiction,1
+32677909,7364136,SARS-CoV-2,2020,"A COVID-19 patient with multiple negative results for PCR assays outside Wuhan, China: a case report.",1,1,-- N/A --,1
+32677858,11373188,SARS-CoV-2,2021,COVID-19 Preliminary Case Series: Characteristics of EMS Encounters with Linked Hospital Diagnoses.,0,1,-- N/A --,1
+32646234,7430102,SARS-CoV-2,2020,COVID-19 Epidemic: Clinical Characteristics of Patients in Pediatric Isolation Ward.,1,1,-- N/A --,1
+32645300,7336954,SARS-CoV-2,2022,Cold Agglutinin Disease and Autoimmune Hemolytic Anemia with Pulmonary Embolism as a Presentation of COVID-19 Infection.,1,1,-- N/A --,1
+32636075,7328583,SARS-CoV-2,2020,An unusual case of coronavirus disease 2019: Delayed chest CT evidence.,1,0,incidental,1
+32633856,7386785,SARS-CoV-2,2020,Signs and symptoms to determine if a patient presenting in primary care or hospital outpatient settings has COVID-19 disease.,1,1,-- N/A --,1
+32605097,7370045,SARS-CoV-2,2020,Achieving a Covid-19 Free Country: Citizens Preventive Measures and Communication Pathways.,1,1,-- N/A --,1
+32603572,9628103,SARS-CoV-2,2020,The Presentation and Diagnosis of the First Known Community-Transmitted Case of SARS-CoV-2 in the Republic of Ireland.,0,0,none,1
+32593648,7833924,SARS-CoV-2,2020,Covid-19 in children: A brief overview after three months experience.,1,0,contradiction,1
+32589687,7319316,SARS-CoV-2,2020,COVID-19 symptoms predictive of healthcare workers' SARS-CoV-2 PCR results.,1,1,-- N/A --,1
+32586739,7294298,SARS-CoV-2,2020,ENT manifestation in COVID-19 patients.,1,1,-- N/A --,1
+32581016,9817491,SARS-CoV-2,2020,Clinical Characteristics and Blood Test Results in COVID-19 Patients.,0,0,none,1
+32574296,7248242,SARS-CoV-2,2020,COVID19: A Systematic Approach to Early Identification and Healthcare Worker Protection.,1,1,-- N/A --,1
+32574264,7270352,SARS-CoV-2,2020,"Severe COVID-19, Another Piece in the Puzzle of the Hyperferritinemic Syndrome. An Immunomodulatory Perspective to Alleviate the Storm.",1,1,-- N/A --,1
+32574165,7310678,SARS-CoV-2,2020,"The prevalence of symptoms in 24,410 adults infected by the novel coronavirus (SARS-CoV-2; COVID-19): A systematic review and meta-analysis of 148 studies from 9 countries.",1,1,-- N/A --,1
+32571773,7311109,SARS-CoV-2,2020,"Oseltamivir for coronavirus illness: post-hoc exploratory analysis of an open-label, pragmatic, randomised controlled trial in European primary care from 2016 to 2018.",1,0,negation,1
+32569835,7305713,SARS-CoV-2,2020,"Characteristics of 1573 healthcare workers who underwent nasopharyngeal swab testing for SARS-CoV-2 in Milan, Lombardy, Italy.",1,1,-- N/A --,1
+32565095,7301101,SARS-CoV-2,2020,SARS-CoV-2 Infection in Infants Less than 90 Days Old.,1,1,-- N/A --,1
+32544155,7297312,SARS-CoV-2,2020,Clinical and epidemiological characteristics of pediatric SARS-CoV-2 infections in China: A multicenter case series.,1,1,-- N/A --,1
+32542549,7295325,SARS-CoV-2,2020,Kawasaki Disease Features and Myocarditis in a Patient with COVID-19.,1,0,contradiction,1
+32532619,7274960,SARS-CoV-2,2020,Toxic shock-like syndrome and COVID-19: Multisystem inflammatory syndrome in children (MIS-C).,1,1,-- N/A --,1
+32485335,7250080,SARS-CoV-2,2020,Diagnostic impact of bedside chest X-ray features of 2019 novel coronavirus in the routine admission at the emergency department: case series from Lombardy region.,1,1,-- N/A --,1
+32471794,7241366,SARS-CoV-2,2020,Imported and locally transmitted mild SARS-CoV-2 pneumonia cases in Japan.,1,1,-- N/A --,1
+32467457,11306682,SARS-CoV-2,2020,Severe SARS-CoV-2 Infection in Children With Suspected Acute Abdomen: A Case Series From a Tertiary Hospital in Spain.,1,0,none,1
+32464579,7214302,SARS-CoV-2,2020,Preliminary CT findings of coronavirus disease 2019 (COVID-19).,1,1,-- N/A --,1
+32458125,7249986,SARS-CoV-2,2020,"A retrospective study of the initial 25 COVID-19 patients in Luoyang, China.",1,1,-- N/A --,1
+32446795,7242190,SARS-CoV-2,2020,Association of diabetes mellitus with disease severity and prognosis in COVID-19: A retrospective cohort study.,1,1,-- N/A --,1
+32441574,7250319,SARS-CoV-2,2020,A case series describing the epidemiology and clinical characteristics of COVID-19 infection in Jilin Province.,1,1,-- N/A --,1
+32421494,7392466,SARS-CoV-2,2020,Infectious SARS-CoV-2 in Feces of Patient with Severe COVID-19.,1,0,incidental,1
+32420948,7569611,SARS-CoV-2,2020,SARS-CoV-2 infection in children in Parma.,1,0,none,1
+32419694,7356458,SARS-CoV-2,2020,Case Report: COVID-19 Presenting as Acute Undifferentiated Febrile Illness-A Tropical World Threat.,1,1,-- N/A --,1
+32417675,7207144,SARS-CoV-2,2020,Characterisation of COVID-19 Pandemic in Paediatric Age Group: A Systematic Review and Meta-Analysis.,1,1,-- N/A --,1
+32411652,7201103,SARS-CoV-2,2020,Gender Differences in Patients With COVID-19: Focus on Severity and Mortality.,1,1,-- N/A --,1
+32405091,7217783,SARS-CoV-2,2020,"Severe Coronavirus Disease-2019 in Children and Young Adults in the Washington, DC, Metropolitan Region.",1,1,-- N/A --,1

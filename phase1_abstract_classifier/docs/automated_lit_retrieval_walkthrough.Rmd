@@ -1,0 +1,1079 @@
+---
+title: "Automated Literature Retrieval Pipeline"
+subtitle: "Code Walkthrough — SARS-CoV-2 Fever Abstract Dataset"
+author: "Master Thesis 2026"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    theme: flatly
+    highlight: tango
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo    = TRUE,
+  eval    = FALSE,   # API calls are not run on knit — code is shown for reference
+  message = FALSE,
+  warning = FALSE
+)
+```
+
+---
+
+# Overview
+
+This document explains the full `automated_lit_retrieval.R` pipeline — what it does,
+why each function exists, what every R function means, and how the pieces connect.
+
+## What the pipeline produces
+
+The pipeline builds a **labelled dataset of PubMed abstracts** for training a binary
+text classifier. The classifier will predict whether the word *fever* appears in a
+SARS-CoV-2 paper — both at the abstract level and the full-text level.
+
+| Label | Definition | How assigned |
+|-------|-----------|--------------|
+| `Fever_Abstract` | Does the word *fever* appear in the abstract? | Automatically, by regex |
+| `Fever_MainText` | Does the word *fever* appear in the full text? | Manually, via annotation app |
+
+**Label definition note:** Both labels capture *word presence only*, not clinical
+relevance. A paper reporting "fever was absent" and one reporting "fever was
+present" are both labelled `1` for that column. This is intentional — the binary
+classifier task is purely lexical.
+
+## Pipeline at a glance
+
+```
+PubMed API
+    │
+    ├── Query 1: "SARS-CoV-2" + "fever" (MeSH) + English[Language]   — up to 1,000 papers
+    └── Query 2: "SARS-CoV-2" + other symptoms (T/A) + English[Language] — up to 500 papers
+                        │
+                  Combine + Deduplicate
+                        │
+          Re-fetch XML → extract language + MeSH terms
+                        │
+          Filter non-English papers (cleanup for existing corpus)
+                        │
+              Auto-label Fever_Abstract
+           (regex: does "fever" appear in abstract?)
+                        │
+           Check overlap with v1 dataset
+           Import existing labels forward
+                        │
+              Shiny Annotation App
+         (manual Fever_MainText labelling — ALL papers)
+                        │
+                  annotations.csv
+                        │
+    build_training_dataset() — join + column recovery + v2/v3 export
+```
+
+---
+
+# Libraries
+
+```{r libraries}
+library(rentrez)   # communicates with NCBI / PubMed API
+library(xml2)      # parses XML responses from PubMed
+library(dplyr)     # data manipulation: filter, mutate, join, etc.
+library(stringr)   # text operations: pattern matching, case conversion
+library(shiny)     # builds the interactive annotation web app
+library(readxl)    # reads the existing .xlsx labelled dataset
+library(here)      # resolves file paths relative to project root
+```
+
+### Why each library?
+
+**`rentrez`** is a purpose-built R package for NCBI's E-utilities API (Entrez).
+It handles authentication, query formatting, and batch fetching — without it you
+would need to write raw HTTP requests manually.
+
+**`xml2`** parses the XML format that PubMed uses in its responses. XML is a
+tree-structured format, and `xml2` gives you tools to navigate that tree and
+extract text from specific tags.
+
+**`dplyr`** provides a grammar for transforming data frames — all operations
+read as plain English steps (filter this, join that, remove duplicates).
+
+**`stringr`** wraps R's regex engine in consistent, readable functions. All
+`stringr` functions start with `str_`, making them easy to identify.
+
+**`shiny`** builds interactive web apps from R. Here it powers the manual
+annotation tool — no web development knowledge needed.
+
+**`here`** solves a common R problem: relative file paths break depending on
+where R is launched from. `here::here("data/file.xlsx")` always resolves from
+the project's `.Rproj` root.
+
+---
+
+# API Key Setup
+
+```{r api_key}
+rentrez::set_entrez_key(Sys.getenv("NCBI_API_KEY"))
+```
+
+### What this does
+
+`Sys.getenv("NCBI_API_KEY")` reads a variable named `NCBI_API_KEY` from your
+system environment. It is set in the file `~/.Renviron`:
+
+```
+NCBI_API_KEY=your_key_here
+```
+
+### Why not hardcode the key?
+
+Hardcoded keys end up in shared files, version control history, and email
+attachments. The `.Renviron` file lives only on your machine and is never part
+of the project folder.
+
+### Why have a key at all?
+
+NCBI's API allows **3 requests/second** without a key and **10 requests/second**
+with one. With hundreds of papers to fetch and per-paper PMC checks, the key
+prevents your requests from being rate-limited or blocked. Keys are free at
+ncbi.nlm.nih.gov/account.
+
+---
+
+# Function 1 — `parse_pubmed_xml()`
+
+```{r parse_pubmed_xml}
+parse_pubmed_xml <- function(xml_raw) {
+
+  doc      <- read_xml(xml_raw)
+  articles <- xml_find_all(doc, "//PubmedArticle")
+
+  records <- lapply(articles, function(article) {
+
+    pmid  <- xml_text(xml_find_first(article, ".//PMID"))
+    title <- xml_text(xml_find_first(article, ".//ArticleTitle"))
+
+    abstract_nodes <- xml_find_all(article, ".//AbstractText")
+    abstract       <- paste(xml_text(abstract_nodes), collapse = " ")
+
+    year <- xml_text(xml_find_first(article, ".//PubDate/Year"))
+    if (is.na(year) || year == "") {
+      year <- xml_text(xml_find_first(article, ".//MedlineDate"))
+      year <- substr(year, 1, 4)
+    }
+
+    # Language of publication (e.g. "eng", "chi", "fre")
+    language <- xml_text(xml_find_first(article, ".//Language"))
+
+    # MeSH terms — pipe-separated string of all assigned descriptors
+    mesh_nodes <- xml_find_all(article, ".//MeshHeading/DescriptorName")
+    mesh_terms <- if (length(mesh_nodes) > 0) {
+      paste(xml_text(mesh_nodes), collapse = "|")
+    } else {
+      NA_character_
+    }
+
+    data.frame(pmid, title, abstract, year, language, mesh_terms,
+               stringsAsFactors = FALSE)
+  })
+
+  bind_rows(records)
+}
+```
+
+### Role
+
+This is an internal helper. It is never called directly — only called inside
+`fetch_symptom_papers()`. Its job is to convert the raw XML string from the
+PubMed API into a clean R data frame.
+
+### What XML looks like
+
+PubMed returns data as nested XML tags. A simplified version:
+
+```xml
+<PubmedArticle>
+  <PMID>33450688</PMID>
+  <ArticleTitle>Fever in SARS-CoV-2 patients...</ArticleTitle>
+  <Abstract>
+    <AbstractText Label="BACKGROUND">...</AbstractText>
+    <AbstractText Label="RESULTS">...</AbstractText>
+  </Abstract>
+  <PubDate><Year>2021</Year></PubDate>
+  <Language>eng</Language>
+  <MeshHeadingList>
+    <MeshHeading>
+      <DescriptorName MajorTopicYN="Y">Fever</DescriptorName>
+    </MeshHeading>
+    <MeshHeading>
+      <DescriptorName MajorTopicYN="N">SARS-CoV-2</DescriptorName>
+    </MeshHeading>
+  </MeshHeadingList>
+</PubmedArticle>
+```
+
+### Line-by-line explanation
+
+| Code | What it does |
+|------|-------------|
+| `read_xml(xml_raw)` | Parses the raw XML string into a tree object R can navigate |
+| `xml_find_all(doc, "//PubmedArticle")` | Finds every `<PubmedArticle>` tag anywhere in the document. `//` means "anywhere in the tree" |
+| `lapply(articles, function(article) {...})` | Loops over each article node and extracts fields — returns a list of one-row data frames |
+| `xml_find_first(article, ".//PMID")` | Finds the first `<PMID>` tag below the current article node. `.` means "start from here" |
+| `xml_text(node)` | Extracts the plain text content between the tags — strips all XML markup |
+| `xml_find_all(article, ".//AbstractText")` | Gets **all** `<AbstractText>` nodes — needed because structured abstracts have multiple sections |
+| `paste(..., collapse = " ")` | Joins a vector of strings into one single string with a space between each |
+| `substr(year, 1, 4)` | Extracts characters 1 to 4 from a string — used to pull just the year from `"2020 Jan-Feb"` |
+| `xml_find_first(article, ".//Language")` | Extracts the publication language code (e.g. `"eng"`, `"chi"`) |
+| `xml_find_all(article, ".//MeshHeading/DescriptorName")` | Gets all MeSH descriptor name nodes — one per assigned concept |
+| `NA_character_` | A typed `NA` for character columns — safer than plain `NA` when binding rows |
+| `bind_rows(records)` | Stacks the list of one-row data frames into one big data frame |
+
+### Why `language` and `mesh_terms` were added
+
+**`language`** — Some PubMed papers in English-language searches slip through
+with abstracts in other languages. Extracting the language code allows a
+post-hoc filter to remove them. New fetches now also include
+`AND English[Language]` in the query, but the field is retained for verification.
+
+**`mesh_terms`** — MeSH terms are human-assigned concept tags. They give the
+classifier a structured vocabulary feature beyond raw abstract text, and they
+improve dataset interpretability for the thesis. Terms are stored as a single
+pipe-separated string (e.g. `"Fever|SARS-CoV-2|COVID-19|Humans"`).
+
+### Why handle structured abstracts separately?
+
+Many biomedical papers divide their abstract into labelled sections:
+Background, Methods, Results, Conclusion. Each section is a separate
+`<AbstractText>` tag in the XML. Using `xml_find_first()` would silently
+discard everything after the first section. `xml_find_all()` + `paste()`
+collapses them all into one continuous text block.
+
+### Why the year fallback?
+
+Older papers and some journal types store the date as `<MedlineDate>2020 Jan-Feb</MedlineDate>`
+instead of a clean `<Year>2020</Year>`. The `if` block checks for this and
+extracts the 4-digit year with `substr()`.
+
+---
+
+# Function 2 — `fetch_symptom_papers()`
+
+This is the core function. It performs the full data collection for one query —
+searching PubMed, fetching abstracts, extracting all fields, and checking PMC
+availability.
+
+```{r fetch_symptom_papers}
+fetch_symptom_papers <- function(virus,
+                                 symptoms,
+                                 max_results = 500,
+                                 use_mesh    = TRUE) {
+  # ...
+}
+```
+
+## Part A — Building the search query
+
+```{r query_building}
+if (use_mesh) {
+  symptom_terms <- paste0('"', tools::toTitleCase(symptoms), '"[MeSH Terms]',
+                          collapse = " OR ")
+} else {
+  symptom_terms <- paste0('"', symptoms, '"[Title/Abstract]',
+                          collapse = " OR ")
+}
+
+query <- paste0(
+  '"', virus, '"[Title/Abstract]',
+  " AND (", symptom_terms, ")",
+  " AND hasabstract[text]",
+  " AND English[Language]"
+)
+```
+
+### MeSH Terms vs Title/Abstract — the key difference
+
+PubMed has two ways to search for a concept:
+
+**`[MeSH Terms]`** — Medical Subject Headings is PubMed's controlled vocabulary.
+Human indexers (or algorithms) read each paper and assign standardised tags
+regardless of the exact words used. A paper using *pyrexia* still gets tagged
+`Fever[MeSH]`.
+
+**`[Title/Abstract]`** — literal word search. Only matches papers where that
+exact string appears in the title or abstract text.
+
+| Query | Fetch | Why |
+|-------|-------|-----|
+| Fever cohort | `use_mesh = TRUE` | Broader — catches all fever-related papers even if different wording |
+| Non-fever cohort | `use_mesh = FALSE` | Literal — ensures the symptom word actually appears in the abstract, which the auto-labeling step will also search |
+
+### `hasabstract[text]`
+
+This PubMed filter excludes papers with no abstract text. Essential here because
+the entire pipeline is built around classifying abstract text — papers without
+one are useless for training.
+
+### `AND English[Language]`
+
+This filter restricts all new fetches to English-language papers. Without it, a
+small number of papers with non-English full text pass through — particularly
+Chinese papers — and the regex auto-labeling (`\\bfever\\b`) will never match
+their abstract text correctly. Non-English papers in the existing corpus are
+cleaned up in the run block with a post-hoc filter.
+
+### What a full query looks like
+
+For the fever cohort:
+```
+"SARS-CoV-2"[Title/Abstract] AND ("Fever"[MeSH Terms]) AND hasabstract[text] AND English[Language]
+```
+
+For the non-fever cohort:
+```
+"SARS-CoV-2"[Title/Abstract] AND ("cough"[Title/Abstract] OR "dyspnea"[Title/Abstract]
+OR "anosmia"[Title/Abstract] OR "fatigue"[Title/Abstract]) AND hasabstract[text] AND English[Language]
+```
+
+## Part B — Searching and fetching
+
+```{r searching}
+search_result <- entrez_search(
+  db          = "pubmed",
+  term        = query,
+  retmax      = max_results,
+  use_history = TRUE
+)
+```
+
+### Two-step process: search first, fetch second
+
+NCBI separates *finding* papers from *downloading* them:
+
+1. `entrez_search()` — sends the query, gets back a list of PMIDs only (fast, lightweight)
+2. `entrez_fetch()` — downloads the actual content for those PMIDs (slower, done in batches)
+
+This design means you can check how many results there are (`search_result$count`)
+before committing to downloading everything.
+
+`use_history = TRUE` stores your search result on NCBI's server temporarily,
+which is more efficient for large batch downloads.
+
+```{r batching}
+ids     <- search_result$ids
+batches <- split(ids, ceiling(seq_along(ids) / 200))
+
+records_list <- lapply(batches, function(batch) {
+  Sys.sleep(0.4)
+  entrez_fetch(db = "pubmed", id = batch, rettype = "abstract", retmode = "xml")
+})
+```
+
+### Why batches of 200?
+
+NCBI hard-limits each `entrez_fetch()` call to 200 records. Requesting more
+silently truncates the result. The batching logic works like this:
+
+```
+seq_along(ids)          →  1, 2, 3, ..., 600
+/ 200                   →  0.005, 0.010, ..., 3.0
+ceiling(...)            →  1, 1, ...(×200)..., 2, 2, ...(×200)..., 3
+split(ids, labels)      →  list of 3 vectors, each with 200 PMIDs
+```
+
+### Why `Sys.sleep(0.4)`?
+
+NCBI allows 10 requests/second with an API key. The sleep adds a 0.4-second
+pause between batch calls, keeping the rate at 2.5 calls/second — comfortably
+within limits. Without it, rapid requests can result in HTTP 429 errors
+(Too Many Requests).
+
+## Part C — PMC availability check
+
+```{r pmc_check}
+pmc_results <- lapply(seq_along(df$pmid), function(i) {
+
+  Sys.sleep(0.15)
+  pmid <- df$pmid[i]
+
+  links <- tryCatch({
+    entrez_link(dbfrom = "pubmed", db = "pmc", id = pmid)
+  }, error = function(e) NULL)
+
+  pmc_available <- !is.null(links) && length(links$links$pubmed_pmc) > 0
+
+  if (i %% 50 == 0) message("  Checked ", i, "/", nrow(df), " papers")
+
+  data.frame(pmid, pmc_available, stringsAsFactors = FALSE)
+})
+
+pmc_df <- bind_rows(pmc_results)
+df     <- left_join(df, pmc_df, by = "pmid")
+
+df$pmc_available <- ifelse(is.na(df$pmc_available), FALSE, df$pmc_available)
+```
+
+### What `entrez_link()` does
+
+`entrez_link(dbfrom = "pubmed", db = "pmc", id = pmid)` asks NCBI:
+*"Does this PubMed article have a linked record in PubMed Central?"*
+
+PubMed Central (PMC) is NCBI's free full-text archive. If
+`links$links$pubmed_pmc` contains any IDs, the full text is freely available.
+This flag is carried into the annotation app as an informational hint — green
+for PMC available, amber for publisher-only access. It does **not** gate which
+papers appear in the annotation queue.
+
+### Why `tryCatch()`?
+
+This loop makes one API call **per paper**. Over 600+ papers that is 600+
+network calls. Any one of them can fail — timeout, server hiccup, malformed
+response. Without `tryCatch()`, a single failure crashes the entire loop and
+loses all progress. With it, failures return `NULL`, which the next line treats
+as `pmc_available = FALSE`, and the loop continues.
+
+Occasional `Read failed: EOF` warnings in the console are transient NCBI
+server drops — they are caught by `tryCatch()` and do not cause data loss.
+
+### Why `ifelse(is.na(...), FALSE, ...)`?
+
+`left_join()` produces `NA` in the `pmc_available` column for any PMID that
+had no match in `pmc_df` (which happens when `tryCatch()` returned `NULL`).
+This line converts all `NA` values to `FALSE`, giving a clean logical column
+with no missing values.
+
+### Why `i %% 50 == 0`?
+
+`%%` is the modulo operator — it gives the remainder of division.
+`i %% 50 == 0` is TRUE only when `i` is exactly divisible by 50 (i.e., at
+i = 50, 100, 150, ...). This prints a progress message every 50 papers
+without flooding the console with a message for every single one.
+
+---
+
+# Function 3 — `import_existing_labels()`
+
+```{r import_labels}
+import_existing_labels <- function(new_df,
+                                   existing_path = here::here("data/CoV_Fever_TrainingData_v1.xlsx"),
+                                   save_path     = here::here("output/pilot_results/annotations.csv")) {
+
+  existing <- read_excel(existing_path, sheet = 1)
+
+  existing$pmid <- gsub("https://pubmed.ncbi.nlm.nih.gov/([0-9]+).*",
+                        "\\1",
+                        existing$PubMed_URL)
+
+  overlap    <- new_df |> filter(pmid %in% existing$pmid)
+  not_in_new <- existing$pmid[!existing$pmid %in% new_df$pmid]
+
+  if (nrow(overlap) > 0) {
+    imported_labels <- existing |>
+      filter(pmid %in% overlap$pmid) |>
+      transmute(
+        pmid           = pmid,
+        Fever_Abstract = Fever_Abstract,
+        Fever_MainText = Fever_MainText,
+        annotated_at   = as.character(Sys.time()),
+        skipped        = FALSE
+      )
+    write.csv(imported_labels, save_path, row.names = FALSE)
+  }
+
+  return(list(overlap = overlap, not_in_new = not_in_new))
+}
+```
+
+### Role
+
+Bridges the original hand-labelled v1 dataset (~60 papers) with the new
+expanded corpus. Prevents re-annotating papers you have already labelled.
+
+### The PMID extraction regex
+
+```r
+existing$pmid <- gsub("https://pubmed.ncbi.nlm.nih.gov/([0-9]+).*", "\\1", existing$PubMed_URL)
+```
+
+The v1 Excel file stores full URLs: `https://pubmed.ncbi.nlm.nih.gov/33450688/`
+
+The new fetch stores bare PMIDs: `33450688`
+
+Both columns must use the same format before a join is possible.
+
+`gsub(pattern, replacement, string)` replaces regex matches. Here:
+
+| Part | Meaning |
+|------|---------|
+| `([0-9]+)` | Capture group: one or more digits |
+| `.*` | Anything after (the trailing slash) |
+| `"\\1"` | Replace the whole match with just the captured group (the digits) |
+
+### `filter(pmid %in% existing$pmid)`
+
+`%in%` is R's membership test. `x %in% y` returns `TRUE` for each element
+of `x` that appears anywhere in `y`. Applied to a data frame column via
+`filter()`, it keeps only the rows where there is a match.
+
+### `transmute()` vs `mutate()`
+
+Both create or modify columns. The difference:
+
+- `mutate()` — keeps all existing columns AND adds/modifies the ones you specify
+- `transmute()` — keeps **only** the columns you name, drops everything else
+
+`transmute()` is used here to build a clean output with only the columns
+`annotations.csv` needs.
+
+### Why write to `annotations.csv` here?
+
+The Shiny annotation app reads `annotations.csv` at startup and skips any PMID
+already in it. By writing v1 labels here before launching the app, those papers
+are automatically excluded from the annotation queue. You never see a paper
+you have already labelled.
+
+### Important: column structure of `annotations.csv`
+
+`import_existing_labels()` writes **5 columns**: `pmid`, `Fever_Abstract`,
+`Fever_MainText`, `annotated_at`, `skipped`.
+
+The Shiny app (`annotate_papers()`) appends **4 columns** per row: `pmid`,
+`Fever_MainText`, `fevers_only`, `annotated_at`, `skipped`. This is a different
+column set — the `build_training_dataset()` function handles the misalignment
+between import rows and Shiny rows (see Section 6).
+
+---
+
+# Function 4 — `annotate_papers()` (Shiny App)
+
+```{r annotate_papers_signature}
+annotate_papers <- function(df,
+                            save_path = here::here("output/pilot_results/annotations.csv")) {
+```
+
+### Role
+
+Opens an interactive web app in your browser for manually assigning
+`Fever_MainText` labels. One paper at a time: read the abstract, open
+the full text, decide if the word *fever* appears, click Save.
+
+**All papers are shown** — not filtered to PMC-only. You can access full text
+via the free PMC link (green note) or via the publisher link from PubMed (amber
+note). Papers where full text is inaccessible can be skipped.
+
+## Entry filter and resume logic
+
+```{r resume_logic}
+if (file.exists(save_path)) {
+  existing     <- read.csv(save_path, stringsAsFactors = FALSE)
+  already_done <- as.character(existing$pmid)
+  message("Resuming — ", length(already_done), " papers already annotated.")
+} else {
+  already_done <- character(0)
+}
+
+to_annotate <- df |> filter(!pmid %in% already_done)
+```
+
+Every time the app starts it reads `annotations.csv` and subtracts
+already-annotated PMIDs from the queue. You can quit mid-session and
+restart — it continues exactly where you left off. This is essential
+when annotating hundreds of papers across multiple days.
+
+## Shiny — UI and Server model
+
+Every Shiny app has two parts that work together:
+
+```
+UI  (layout)          SERVER (behaviour)
+────────────          ──────────────────
+Defines what the      Defines what happens when
+user sees.            things change or are clicked.
+Static structure.     Reactive — updates automatically.
+```
+
+```{r shiny_structure}
+ui     <- fluidPage( ... )
+server <- function(input, output, session) { ... }
+shinyApp(ui = ui, server = server)
+```
+
+## Reactive values
+
+```{r reactive}
+current_idx <- reactiveVal(1)
+```
+
+`reactiveVal()` creates a **reactive variable** — when its value changes,
+every UI element that reads it automatically re-renders. When you click
+"Save & Next" and `current_idx` changes from 3 to 4, Shiny automatically
+redraws the paper display, progress bar, and auto-label box with the new
+paper's data — without you writing any update code.
+
+## Dynamic UI rendering
+
+```{r render_ui}
+output$paper_ui <- renderUI({
+  i     <- current_idx()
+  paper <- to_annotate[i, ]
+  # ... build HTML for this paper
+})
+```
+
+`renderUI()` generates HTML dynamically. It re-runs every time `current_idx()`
+changes. The `output$paper_ui` object is linked to `uiOutput("paper_ui")` in
+the UI — Shiny handles the connection automatically.
+
+## PMC access note (informational only)
+
+```{r access_note}
+access_note <- if (isTRUE(paper$pmc_available)) {
+  tags$span(" (PMC full text available — click Free PMC Article on PubMed page)",
+            style = "color:#2a7a2a; font-size:12px")
+} else {
+  tags$span(" (no PMC — follow publisher link from PubMed page)",
+            style = "color:#b36b00; font-size:12px")
+}
+```
+
+All papers are shown regardless of PMC status. The `pmc_available` flag only
+changes the colour and wording of the access hint:
+
+- **Green** — full text is freely available in PMC
+- **Amber** — no PMC; follow the publisher link from the PubMed page
+
+## Three radio options for Fever_MainText
+
+```{r radio_buttons}
+radioButtons("fever_maintext", label = NULL,
+             choices  = list(
+               "1        — Yes, 'fever' found in full text"       = 1,
+               "1_fevers — Yes, ONLY 'fevers' found (no 'fever')" = "1_fevers",
+               "0        — No, neither found"                      = 0),
+             selected = character(0),
+             inline   = FALSE)
+```
+
+| Choice | Saved value | Use case |
+|--------|------------|----------|
+| `1` | `Fever_MainText = 1`, `fevers_only = FALSE` | The word "fever" (singular) appears in the full text |
+| `1_fevers` | `Fever_MainText = 1`, `fevers_only = TRUE` | Only "fevers" (plural) appears — no singular "fever" |
+| `0` | `Fever_MainText = 0`, `fevers_only = FALSE` | Neither word found |
+
+The `1_fevers` option was added to track the plural form separately pending
+supervisor confirmation about whether it should count as a positive label.
+Both `1` and `1_fevers` set `Fever_MainText = 1` in the saved row, but the
+`fevers_only` flag allows the decision to be revisited later.
+
+## The save mechanism
+
+```{r save_mechanism}
+new_row <- data.frame(
+  pmid           = paper$pmid,
+  Fever_MainText = as.integer(input$fever_maintext == "1" | input$fever_maintext == "1_fevers"),
+  fevers_only    = input$fever_maintext == "1_fevers",
+  annotated_at   = as.character(Sys.time()),
+  skipped        = FALSE,
+  stringsAsFactors = FALSE
+)
+
+write.table(new_row, save_path,
+            sep       = ",",
+            append    = file.exists(save_path),
+            col.names = !file.exists(save_path),
+            row.names = FALSE,
+            quote     = TRUE)
+```
+
+### Why `write.table` with `append = TRUE` instead of saving at the end?
+
+Each label is written to disk **immediately** when you click Save. Nothing
+is held in memory. If R crashes, your browser closes, or your computer
+restarts, every label you clicked before that moment is already saved.
+
+`col.names = !file.exists(save_path)` — writes the column header only when
+creating the file for the first time. Appended rows do not repeat the header.
+
+## The three buttons
+
+| Button | What it saves | Use case |
+|--------|--------------|----------|
+| **Save & Next →** | `Fever_MainText = 0` or `1`, `skipped = FALSE` | You opened the full text and are certain |
+| **Skip (uncertain)** | `Fever_MainText = NA, skipped = TRUE` | Full text inaccessible or you are unsure |
+| **Save & Quit** | Nothing extra | Pauses session — safe to close R |
+
+---
+
+# The Run Block
+
+The run block executes all pipeline steps in order. It goes beyond just calling
+the functions — it also includes post-processing steps that must happen between
+them.
+
+## Step 1 — Fetch both cohorts
+
+```{r fetch_both}
+dir.create(here::here("output/pilot_results"), recursive = TRUE, showWarnings = FALSE)
+
+# Fever cohort — uses MeSH (broad, concept-based)
+sars_fever <- fetch_symptom_papers(
+  virus       = "SARS-CoV-2",
+  symptoms    = "fever",
+  max_results = 1000,
+  use_mesh    = TRUE
+)
+
+# Non-fever cohort — uses Title/Abstract (literal word match, negative class)
+sars_nonfever <- fetch_symptom_papers(
+  virus       = "SARS-CoV-2",
+  symptoms    = c("cough", "dyspnea", "anosmia", "fatigue"),
+  max_results = 500,
+  use_mesh    = FALSE
+)
+
+# Combine and remove duplicates
+sars_all <- bind_rows(sars_fever, sars_nonfever) |>
+  distinct(pmid, .keep_all = TRUE)
+```
+
+### Why two separate fetches?
+
+The pilot dataset was ~90% positive because it was built from a single
+fever-focused query. Two fetches with different symptom targets produces
+a more balanced class distribution — essential for the classifier to learn
+what *no fever* looks like.
+
+| Fetch | Query strategy | Expected labels |
+|-------|---------------|-----------------|
+| `sars_fever` | `"Fever"[MeSH]` | Mostly `Fever_Abstract = 1` |
+| `sars_nonfever` | other symptoms `[Title/Abstract]` | Mostly `Fever_Abstract = 0` |
+
+### `distinct(pmid, .keep_all = TRUE)`
+
+After `bind_rows()`, a paper retrieved by both queries would appear twice.
+`distinct()` removes duplicate rows based on `pmid`, keeping only the first
+occurrence. `.keep_all = TRUE` retains all other columns — without this flag,
+only the `pmid` column would be returned.
+
+## Step 2 — Auto-label `Fever_Abstract`
+
+```{r auto_label}
+sars_all <- sars_all |>
+  mutate(
+    Fever_Abstract = as.integer(
+      str_detect(str_to_lower(abstract), "\\bfever\\b")
+    )
+  )
+```
+
+### Auto-labeling logic
+
+| Function | What it does |
+|----------|-------------|
+| `str_to_lower()` | Converts to lowercase so "Fever", "FEVER", "fever" all match |
+| `str_detect()` | Returns `TRUE` if the pattern is found, `FALSE` otherwise |
+| `\\bfever\\b` | Regex: `\\b` is a word boundary — matches the complete word "fever" only |
+| `as.integer()` | Converts `TRUE/FALSE` to `1/0` for the label column |
+
+**Word boundary (`\\b`) matters:** Without it, a hypothetical term like
+*feverfew* (a medicinal plant) would incorrectly match. `\\b` ensures only
+the standalone word *fever* is matched.
+
+**"fevers" note:** The plural form *fevers* is intentionally excluded from
+the current regex. This is pending supervisor confirmation. If confirmed, the
+pattern will change from `"\\bfever\\b"` to `"\\bfevers?\\b"` — the `?`
+makes the trailing `s` optional, matching both forms.
+
+## Step 3 — Re-fetch MeSH terms and language
+
+```{r mesh_refetch}
+mesh_batches <- split(sars_all$pmid,
+                      ceiling(seq_along(sars_all$pmid) / 200))
+
+mesh_enriched <- lapply(mesh_batches, function(batch) {
+  Sys.sleep(0.4)
+  raw <- entrez_fetch(db      = "pubmed",
+                      id      = batch,
+                      rettype = "abstract",
+                      retmode = "xml")
+  parse_pubmed_xml(raw) |>
+    select(pmid, language, mesh_terms)
+}) |> bind_rows()
+
+sars_all <- sars_all |>
+  select(-any_of(c("language", "mesh_terms"))) |>
+  left_join(mesh_enriched, by = "pmid")
+```
+
+### Why re-fetch?
+
+The `language` and `mesh_terms` fields were added to `parse_pubmed_xml()` after
+the corpus was first assembled. Rather than re-running the entire fetch (which
+would hit the API for PMC checks again), this block fetches only the XML for the
+same PMIDs and extracts just the two new fields. No new search is performed —
+the same papers are enriched with metadata that was previously skipped.
+
+`select(-any_of(...))` safely drops the columns if they already exist (from a
+previous partial run) before the join replaces them.
+
+## Step 4 — Filter non-English papers
+
+```{r language_filter}
+n_before  <- nrow(sars_all)
+sars_all  <- sars_all |> filter(is.na(language) | language == "eng")
+n_removed <- n_before - nrow(sars_all)
+```
+
+The query now includes `AND English[Language]`, so future fetches are already
+filtered at the source. This step cleans any non-English papers that were
+already in the corpus before that filter was added (primarily a small number
+of Chinese-language papers).
+
+`is.na(language) | language == "eng"` — papers with no language tag are kept
+(they are usually English-only conference abstracts that predate the field).
+
+## Step 5 — Save corpus, import labels, annotate
+
+```{r save_and_annotate}
+saveRDS(sars_all, here::here("output/sars_all.rds"))
+
+overlap_check <- import_existing_labels(sars_all)
+
+annotate_papers(sars_all)
+```
+
+`saveRDS()` saves the enriched corpus as a compressed R binary file. This is
+essential — if R is restarted, you can reload the corpus in seconds with
+`readRDS()` instead of re-running all API calls.
+
+---
+
+# Function 5 — `build_training_dataset()`
+
+This function is run **after annotation is complete**. It joins the corpus with
+the annotations, handles a column misalignment issue in the saved CSV, and
+exports two versions of the final dataset.
+
+```{r build_training_dataset}
+build_training_dataset <- function(
+    corpus_path      = here::here("output/sars_all.rds"),
+    annotations_path = here::here("output/pilot_results/annotations.csv"),
+    out_v2_rds       = here::here("output/CoV_Fever_TrainingData_v2.rds"),
+    out_v2_csv       = here::here("output/CoV_Fever_TrainingData_v2.csv"),
+    out_v3_rds       = here::here("output/CoV_Fever_TrainingData_v3.rds"),
+    out_v3_csv       = here::here("output/CoV_Fever_TrainingData_v3.csv")
+) { ... }
+```
+
+## Part A — Column misalignment recovery
+
+```{r column_recovery}
+ann_raw <- read.csv(annotations_path, stringsAsFactors = FALSE)
+
+# Rows written by import_existing_labels() — 5 columns, correctly aligned
+ann_import <- ann_raw |>
+  filter(!is.na(skipped)) |>
+  transmute(pmid = as.character(pmid),
+            Fever_MainText = as.integer(Fever_MainText), skipped)
+
+# Rows written by the Shiny app — shifted one column left
+ann_shiny <- ann_raw |>
+  filter(is.na(skipped)) |>
+  transmute(
+    pmid           = as.character(pmid),
+    Fever_MainText = as.integer(Fever_Abstract),  # real label is in Fever_Abstract column
+    skipped        = as.logical(annotated_at)      # real flag is in annotated_at column
+  )
+
+ann_fixed <- bind_rows(ann_import, ann_shiny) |>
+  filter(skipped == FALSE, !is.na(Fever_MainText))
+```
+
+### What happened and why this fix is needed
+
+`import_existing_labels()` writes a 5-column CSV:
+`pmid | Fever_Abstract | Fever_MainText | annotated_at | skipped`
+
+The Shiny app was annotating when an older 4-column version of `annotate_papers()`
+was cached in R's memory. That version wrote only:
+`pmid | Fever_MainText | annotated_at | skipped`
+
+When these 4-column Shiny rows were appended to the 5-column CSV, each Shiny row
+shifted one column to the left under the file's 5-column header:
+
+| Column in file | Intended content | Actual content in Shiny rows |
+|---------------|-----------------|------------------------------|
+| `Fever_Abstract` | abstract auto-label | real `Fever_MainText` (0/1) |
+| `Fever_MainText` | main text label | timestamp string |
+| `annotated_at` | timestamp | `"FALSE"` / `"TRUE"` (skipped flag) |
+| `skipped` | skip flag | `NA` (no 5th field was written) |
+
+The fix reads `Fever_Abstract` as the true label for Shiny rows, and reads
+`annotated_at` as the true `skipped` flag. Import rows are identified by having
+a non-`NA` value in `skipped` (since they were written correctly).
+
+This recovered **1,010 annotations** that would otherwise appear missing.
+
+## Part B — Join and export
+
+```{r join_export}
+training_data <- corpus |>
+  left_join(ann_fixed |> select(pmid, Fever_MainText), by = "pmid")
+
+# v2: full intermediate format — all columns preserved
+saveRDS(training_data, out_v2_rds)
+write.csv(training_data, out_v2_csv, row.names = FALSE)
+
+# v3: clean final format — only columns needed for the classifier
+training_data_v3 <- training_data |>
+  transmute(
+    Row_ID           = row_number(),
+    Coronavirus_Type = virus,
+    Study_Year       = year,
+    Fever_Abstract   = Fever_Abstract,
+    Fever_MainText   = Fever_MainText,
+    PubMed_URL       = paste0("https://pubmed.ncbi.nlm.nih.gov/", pmid, "/"),
+    MeSH_Terms       = mesh_terms,
+    PMC_Available    = pmc_available
+  )
+
+saveRDS(training_data_v3, out_v3_rds)
+write.csv(training_data_v3, out_v3_csv, row.names = FALSE)
+```
+
+### Why two output versions?
+
+| Version | Purpose | Contents |
+|---------|---------|----------|
+| **v2** | Full backup — all original columns | `pmid`, `title`, `abstract`, `year`, `language`, `mesh_terms`, `virus`, `pmc_available`, `Fever_Abstract`, `Fever_MainText`, ... |
+| **v3** | Clean final format — ready for the classifier | `Row_ID`, `Coronavirus_Type`, `Study_Year`, `Fever_Abstract`, `Fever_MainText`, `PubMed_URL`, `MeSH_Terms`, `PMC_Available` |
+
+v2 allows you to go back to the raw text or re-derive anything. v3 is the file
+fed into `abstract_tokenizer.R` — it has no raw text or internal IDs, just
+what the model needs.
+
+### `left_join()`
+
+`left_join(x, y, by = "pmid")` keeps all rows from `x` (the corpus) and
+attaches matching rows from `y` (annotations). Papers that were not annotated
+get `NA` in `Fever_MainText`. This is correct — the full dataset is preserved;
+the classifier simply trains only on the annotated subset for that label.
+
+### PMID type mismatch
+
+XML parsing returns PMIDs as `character`. `read.csv()` imports them as
+`integer`. The function coerces both sides with `as.character(pmid)` before
+joining to prevent a type-mismatch error.
+
+---
+
+# What You Have After Running This
+
+After all pipeline steps complete, you have:
+
+```
+sars_all.rds                    — output/
+                                  Enriched corpus: 1,070 papers
+                                  columns: pmid, title, abstract, year, language,
+                                           mesh_terms, virus, pmc_available,
+                                           Fever_Abstract, symptoms_queried, query_date
+
+annotations.csv                 — output/pilot_results/
+                                  columns: pmid, Fever_MainText, fevers_only,
+                                           annotated_at, skipped
+                                  (+ import rows also have Fever_Abstract)
+
+CoV_Fever_TrainingData_v2.*     — output/  (rds + csv)
+                                  Full join of corpus + annotations — all columns
+
+CoV_Fever_TrainingData_v3.*     — output/  (rds + csv)
+                                  Clean final format — ready for classifier
+```
+
+## Dataset statistics (current run)
+
+| Metric | Value |
+|--------|-------|
+| Total papers | 1,070 |
+| `Fever_Abstract = 1` | ~567 (53%) |
+| `Fever_Abstract = 0` | ~503 (47%) |
+| Papers annotated for `Fever_MainText` | 1,010 |
+| `Fever_MainText = 1` | ~772 (76%) |
+| `Fever_MainText = 0` | ~238 (24%) |
+
+The `Fever_Abstract` balance (53/47) is much improved from the pilot (90/10),
+which was caused by using only a fever-focused MeSH query.
+
+---
+
+# What to Do Next
+
+## Immediate — after this script completes
+
+**1. Verify class balance:**
+
+```{r check_balance}
+table(sars_all$Fever_Abstract)
+prop.table(table(sars_all$Fever_Abstract))
+```
+
+**2. Confirm with supervisor — "fevers" (plural):**
+
+A small number of papers contain the word *fevers* but not *fever*. These are
+currently labelled `Fever_Abstract = 0` (regex: `\\bfever\\b`). Pending
+supervisor confirmation:
+
+- **If YES (fevers counts):** Change the auto-label regex to `"\\bfevers?\\b"`
+  in the two `mutate()` calls in the run block, then reload `sars_all.rds` and
+  re-run `build_training_dataset()`.
+- **If NO:** Use the query below to find affected `Fever_MainText` annotations
+  and correct them manually:
+  ```r
+  suspects <- training_data |> filter(Fever_Abstract == 0, Fever_MainText == 1)
+  ```
+
+## After annotation — feed into classifier
+
+**3. Feed `CoV_Fever_TrainingData_v3` into `abstract_tokenizer.R`** — replace
+the original 60-paper `abs_df` with your expanded `training_data_v3`. The
+tokenizer, padding, and model architecture are already built. Key parameters
+to reconsider:
+
+| Parameter | Pilot value | Suggestion for expanded data |
+|-----------|------------|------------------------------|
+| `num_words` | 5000 | Keep — still appropriate |
+| `vocab_size` | 1749 + 1 | Recalculate from new corpus |
+| `max_len` | 250 | Re-run the coverage table to confirm |
+| `embedding_dim` | 50 | Can try 64 or 128 with more data |
+
+**4. Re-evaluate class balance** — with a larger, more balanced dataset,
+the class-weighting rescue experiment from the pilot may now show genuine
+improvement. Run both the unweighted and weighted model and compare the
+probability spread and F1 scores.
+
+## Future direction — relevance filtering
+
+After binary fever classification, a potential next step is a **relevance
+filtering** model: a second classifier that distinguishes papers that are
+*primarily about* SARS-CoV-2 fever from papers that merely *mention* fever
+in passing. This would address the limitation that some papers in the corpus
+reference SARS-CoV-2 only as a comparison cohort.
+
+---
+
+# Known Limitations
+
+| Limitation | Impact | Status |
+|-----------|--------|--------|
+| SARS-CoV-2 mentioned only as comparison | Some papers are not primarily about SARS-CoV-2 | Document as thesis limitation; future relevance filter step planned |
+| `Fever_MainText` only for annotated subset | `Fever_MainText` training set is smaller than `Fever_Abstract` | By design — manual annotation does not scale to the full corpus |
+| `Fever_MainText` imbalance (76% positive) | Classifier may over-predict positive | Address with class weights in `abstract_tokenizer.R` |
+| "fevers" plural excluded from auto-label | Small number of papers may be mislabelled | Pending supervisor confirmation — fix path ready in both directions |
+| Regex labels word presence, not clinical meaning | "fever was absent" and "fever was present" both labelled 1 | By design — label definition is word presence, not clinical relevance |
+| Non-English papers (historical corpus) | Previously collected non-English papers removed post-hoc | Fixed: new fetches include `AND English[Language]`; existing corpus filtered by `language == "eng"` |
+
+---
+
+*Document generated from `automated_lit_retrieval.R` — Master Thesis 2026*

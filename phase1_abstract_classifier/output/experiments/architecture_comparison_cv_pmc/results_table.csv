@@ -1,0 +1,4 @@
+"Architecture","Selected_Threshold","CV_F1_mean","CV_F1_sd","CV_AUC_mean","CV_AUC_sd","CV_Prec_mean","CV_Rec_mean","CV_Spec_mean"
+"GlobalAvgPool",0.45,0.811,0.0194,0.8291,0.0118,0.8137,0.8114,0.6923
+"Conv1D",0.39,0.8153,0.0169,0.8305,0.0179,0.8118,0.8203,0.6882
+"BiLSTM",0.34,0.7997,0.0094,0.804,0.0194,0.7851,0.8215,0.6199

@@ -1,0 +1,911 @@
+---
+title: "Model Training Pipeline"
+subtitle: "Code Walkthrough — Text Preprocessing, Architecture Selection, Training & Evaluation"
+author: "Master Thesis 2026"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    theme: flatly
+    highlight: tango
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, eval = FALSE, message = FALSE, warning = FALSE)
+```
+
+---
+
+# Overview
+
+This document explains the full model training pipeline — from raw text to a trained binary classifier.
+It covers three scripts:
+
+| Script | Purpose |
+|--------|---------|
+| `R/text_preprocessing.R` | Clean text, build vocabulary, convert to integer sequences, pad to fixed length |
+| `R/experiments/architecture_comparison.R` | Trial script — compare three architectures, pick the best |
+| `R/model_train_evaluate.R` | Final training run with the winning architecture |
+
+## What the model learns
+
+The classifier reads the integer-encoded abstract of a SARS-CoV-2 paper and predicts:
+
+| Label | Question | How labelled |
+|-------|---------|--------------|
+| `Fever_Abstract` | Does the word *fever* appear in the abstract? | Automatically by regex |
+| `Fever_MainText` | Does the word *fever* appear in the full text? | Manually via annotation app |
+
+Both are binary: `1 = yes` / `0 = no`. The model is a supervised classifier — it learns from examples where the true answer is known, then generalises to new papers.
+
+## Pipeline at a glance
+
+```
+Raw abstract text  (string)
+        ↓
+  Text cleaning    (lowercase, remove punctuation, keep hyphens)
+        ↓
+  Tokenisation     (word → integer index, ranked by frequency)
+        ↓
+  Padding          (all sequences padded/truncated to MAX_LEN)
+        ↓
+  Matrix: 1010 × 350  (input to neural network)
+        ↓
+  Stratified 80 / 20 split
+  ├── 20% → test set  (locked away, never touched during training)
+  └── 80% → trainval
+              ↓
+        5-fold stratified CV  (each fold: 4/5 train, 1/5 val)
+        → reports mean ± SD F1 and AUC across folds
+              ↓
+        Final model trained on full 80%
+        (early stopping on a small 10% inner holdout)
+              ↓
+  One-time evaluation on the 20% test set
+        ↓
+  Report: CV metrics + test F1, AUC, confusion matrix
+```
+
+---
+
+# Libraries
+
+```{r libraries}
+library(keras)        # neural network layers, training, evaluation
+library(tensorflow)   # backend that keras runs on
+library(dplyr)        # data manipulation
+library(stringr)      # text cleaning functions
+library(here)         # project-root-relative file paths
+```
+
+### Why keras and tensorflow together?
+
+`keras` is the high-level API — it gives you readable functions like `layer_dense()`, `fit()`, `compile()`. `tensorflow` is the low-level engine that actually executes the maths (matrix multiplications, gradient calculations) on your CPU or GPU. You write keras; tensorflow runs it. You rarely interact with tensorflow directly.
+
+---
+
+# Part 1 — Text Preprocessing (`text_preprocessing.R`)
+
+## Section 1 — Loading the dataset
+
+```{r load_data}
+abs_df <- readRDS(here::here("output/CoV_Fever_TrainingData_v3.rds"))
+
+# v3 stores URLs, not bare PMIDs — extract PMID for joining
+abs_df$pmid <- sub(".*pubmed\\.ncbi\\.nlm\\.nih\\.gov/([0-9]+).*", "\\1",
+                   abs_df$PubMed_URL)
+
+# v3 has no abstract text — join it from the enriched corpus
+corpus      <- readRDS(here::here("output/sars_all.rds"))
+corpus$pmid <- as.character(corpus$pmid)
+
+abs_df <- abs_df |>
+  left_join(corpus |> select(pmid, abstract), by = "pmid")
+```
+
+### Why two files?
+
+`CoV_Fever_TrainingData_v3.rds` is the clean final dataset — it has labels, URLs, and MeSH terms but **no abstract text** (abstract text was removed to keep the training file lean).
+`sars_all.rds` is the enriched corpus that does contain the abstract text.
+`left_join()` merges them on the shared `pmid` column so every row in v3 gains its abstract.
+
+### `sub()` regex — extracting PMIDs from URLs
+
+```r
+sub(".*pubmed\\.ncbi\\.nlm\\.nih\\.gov/([0-9]+).*", "\\1", url)
+```
+
+| Part | Meaning |
+|------|---------|
+| `.*` | Match anything before the URL |
+| `\\.` | Literal dot (`.` alone means "any character" in regex, `\\.` means the actual dot) |
+| `([0-9]+)` | Capture group: one or more digits — the PMID |
+| `.*` | Match anything after (the trailing slash) |
+| `"\\1"` | Replace the whole match with just what was captured |
+
+Result: `"https://pubmed.ncbi.nlm.nih.gov/33450688/"` → `"33450688"`
+
+---
+
+## Section 2 — Text cleaning
+
+```{r cleaning}
+clean_abstract <- function(text) {
+  if (is.na(text)) return(NA)
+  text |>
+    str_remove_all("-\\n")             |>   # fix hyphenated line breaks
+    str_to_lower()                     |>   # lowercase everything
+    str_remove_all("[^a-z0-9\\-\\s]")  |>   # keep only letters, digits, hyphens, spaces
+    str_squish()                            # collapse multiple spaces into one
+}
+```
+
+### Why each step?
+
+| Step | Example | Reason |
+|------|---------|--------|
+| `str_to_lower()` | `Fever` → `fever` | Tokenizer is case-sensitive. Without this, "Fever" and "fever" would get different indices |
+| Remove `"-\n"` | `SARS-\nCoV-2` → `SARS-CoV-2` | Some PDFs insert a newline mid-hyphen when a word wraps. Fix this before the hyphen rule below |
+| `[^a-z0-9\\-\\s]` | `(p < 0.05)` → `p 005` | Keeps letters, digits, hyphens, spaces. Removes brackets, commas, periods — these carry no meaning for a bag-of-words model |
+| Keep hyphens | `SARS-CoV-2` stays intact | Without this, `SARS-CoV-2` splits into `SARS`, `CoV`, `2` — three different tokens, losing the compound identity |
+| `str_squish()` | `"fever  was"` → `"fever was"` | Cleaning removes characters and can leave double spaces. Squish normalises them |
+
+### Why NOT remove stop words here?
+
+Stop words (`the`, `and`, `of`, `in`) are very frequent and carry little meaning. They occupy the top vocabulary slots but contribute nothing to predicting whether "fever" appears. Removing them is a valid improvement — it would push more meaningful biomedical words into the top 5,000 — but it is not critical for this task and was deliberately left out to keep the pipeline simple.
+
+---
+
+## Section 3 — Tokenisation
+
+```{r tokenisation}
+tokenizer <- text_tokenizer(
+  num_words = 5000,
+  oov_token = "<OOV>",
+  filters   = '!"#$%&()*+,./;<=>?@[\\]^_`{|}~\t\n'
+)
+
+tokenizer |> fit_text_tokenizer(abs_df$Abstract_Clean)
+
+sequences <- texts_to_sequences(tokenizer, abs_df$Abstract_Clean)
+```
+
+### What tokenisation does — step by step
+
+**Step 1: `fit_text_tokenizer()`** reads all 1,070 cleaned abstracts and builds a frequency-ranked dictionary:
+
+```
+Word       Frequency    Assigned index
+<OOV>      —            1   (reserved)
+"and"      28,415       2   (most frequent)
+"the"      27,902       3
+"of"       25,100       4
+...
+"fever"    ~3,000       27
+...
+"pyrexia"  12           ~4800
+"someword" 1            NOT assigned (above 5000 cap)
+```
+
+Index 0 is reserved for padding (explained in Section 4). Index 1 is `<OOV>`. Actual words start at index 2.
+
+**Step 2: `texts_to_sequences()`** replaces every word in every abstract with its index:
+
+```
+"covid-19 patients with fever were studied"
+       ↓
+[11, 10, 7, 27, 9, 482]
+```
+
+The result is a **list** of 1,070 integer vectors, one per abstract. Each vector has a different length.
+
+### `num_words = 5000`
+
+The corpus contains 18,140 unique words. Most of the rare ones (words appearing once or twice) are typos, very specific gene names, or author-specific jargon — they add noise without helping the classifier. Keeping only the top 5,000 most frequent words:
+- Reduces model size (smaller embedding lookup table)
+- Reduces noise from rare words
+- Forces rare words to become `<OOV>` (index 1) — the model learns a generic "unknown word" representation
+
+### `filters` — why the hyphen is missing
+
+The default `filters` in Keras includes hyphens (`-`) as a character to remove. That would split `SARS-CoV-2` into three tokens. By removing `-` from the filters list, hyphens are kept — consistent with the cleaning step in Section 2.
+
+### `oov_token = "<OOV>"`
+
+When the trained model encounters a word at inference time that was not in the top 5,000 (e.g. a very rare gene name), it maps it to index 1 (`<OOV>`) rather than crashing. This makes the model robust to out-of-vocabulary words.
+
+---
+
+## Section 4 — Sequence length analysis and padding
+
+### Why abstracts have different lengths
+
+Each abstract becomes a vector of different length because different papers use different numbers of words:
+
+```
+Abstract 1 (198 tokens):  [11, 27, 9, 3, 10, ...]
+Abstract 2 (420 tokens):  [27, 4, 6, 10, 55, ...]
+Abstract 3 (244 tokens):  [4, 6, 9, ...]
+```
+
+A neural network processes inputs in **batches** — it stacks multiple abstracts into a matrix. A matrix requires all rows to be the same length. You cannot stack vectors of different lengths.
+
+### The sequence length summary
+
+```
+Min=2   Median=244   Mean=249   75th=288   90th=347   Max=1315
+```
+
+| Statistic | Meaning |
+|-----------|---------|
+| `Min = 2` | One paper has an almost-empty abstract (2 tokens after cleaning) |
+| `Median = 244` | Half the papers have ≤ 244 tokens — typical structured biomedical abstract |
+| `Mean = 249` | Average length — close to median, so distribution is not extremely skewed |
+| `75th = 288` | 75% of papers fit in 288 tokens |
+| `90th = 347` | 90% of papers fit in 347 tokens — this is the key number |
+| `Max = 1,315` | One outlier (likely a review paper with an unusually long abstract) |
+
+### The coverage table
+
+```{r coverage_table}
+padding_options <- c(150, 200, 250, 300, 350)
+coverage_table <- data.frame(
+  Padding_Length    = padding_options,
+  Abstracts_Covered = sapply(padding_options, function(p) sum(seq_lengths <= p)),
+  Coverage_Percent  = sapply(padding_options, function(p)
+    round(mean(seq_lengths <= p) * 100, 1))
+)
+```
+
+For each candidate `MAX_LEN`, it counts how many of the 1,070 abstracts have length ≤ that value. Those papers are **fully preserved** — nothing is cut. Papers longer than `MAX_LEN` lose their tail.
+
+```
+MAX_LEN = 250 → 56.4% covered → 43.6% of papers truncated  ← too aggressive
+MAX_LEN = 300 → 80.3% covered → 19.7% truncated
+MAX_LEN = 350 → 90.6% covered →  9.4% truncated             ← chosen
+MAX_LEN = 400 → ~94% covered  →  ~6% truncated              ← marginal gain
+```
+
+**Why 350 was chosen:** Standard practice is to cover ≥ 90% of samples without truncation. `350 ≈ 90th percentile (347)` — meaning all but the top 10% longest papers are fully preserved. Going higher gives diminishing returns while increasing the model's input dimension.
+
+**Why truncation matters for this task specifically:** `Fever_Abstract = 1` means the word *fever* appears somewhere in the abstract. If a paper uses *fever* only in its final sentence but the abstract is 500 tokens, cutting at 250 means the model never sees the word — but the label still says `1`. That is a direct contradiction in the training data. Reducing truncation reduces these contradictions.
+
+### Padding
+
+```{r padding}
+padded_sequences <- pad_sequences(
+  sequences,
+  maxlen     = MAX_LEN,   # 350
+  padding    = "post",    # zeros added at the END
+  truncating = "post"     # long sequences cut from the END
+)
+```
+
+After padding and truncating, every abstract is exactly 350 integers:
+
+```
+Abstract 1 (198 tokens): [11, 27, 9, ..., 10,  0,  0, ...,  0]  → 350 numbers
+Abstract 2 (420 tokens): [27,  4, 6, ..., 55]  ← cut at position 350
+Abstract 3 (244 tokens): [ 4,  6, 9, ..., 88,  0,  0, ...,  0]  → 350 numbers
+```
+
+`padding = "post"` adds zeros at the end (not the beginning). The embedding layer treats 0 as "no word here" — it learns to ignore padding positions.
+
+### The padded matrix
+
+```
+Padded matrix shape: 1070 × 350
+```
+
+| Dimension | Meaning |
+|-----------|---------|
+| 1070 | One row per abstract (one row = one paper) |
+| 350 | One column per token position |
+
+Every cell is an integer. This rectangular matrix is `x_data` — the input to the neural network.
+
+```
+           pos 1  pos 2  pos 3  ...  pos 350
+Paper 1:     11     27      9  ...       0   (padding)
+Paper 2:     27      4      6  ...      55   (truncated here)
+Paper 3:      4      6      9  ...       0   (padding)
+...
+Paper 1070: ...
+```
+
+---
+
+# Part 2 — Architecture Comparison (`experiments/architecture_comparison.R`)
+
+This is a **trial script**, not production code. It trains three architectures with identical settings and reports val/test metrics. The winner gets used in `model_train_evaluate.R`.
+
+## Stratified 70 / 15 / 15 split
+
+```{r split}
+set.seed(42)
+pos_idx <- which(y_data == 1)
+neg_idx <- which(y_data == 0)
+
+pos_test <- sample(pos_idx, floor(0.15 * length(pos_idx)))
+neg_test <- sample(neg_idx, floor(0.15 * length(neg_idx)))
+test_idx <- c(pos_test, neg_test)
+
+rem_pos <- setdiff(pos_idx, pos_test)
+rem_neg <- setdiff(neg_idx, neg_test)
+pos_val <- sample(rem_pos, floor(0.15 * length(pos_idx)))
+neg_val <- sample(rem_neg, floor(0.15 * length(neg_idx)))
+val_idx <- c(pos_val, neg_val)
+
+train_idx <- setdiff(seq_len(nrow(x_data)), c(test_idx, val_idx))
+```
+
+### Why three sets instead of two?
+
+| Set | Size | Role |
+|-----|------|------|
+| **Train** (70%) | 750 | Gradient updates — model weights are adjusted using these papers |
+| **Val** (15%) | 160 | Monitored after every epoch — drives early stopping and LR reduction. Never used for weight updates |
+| **Test** (15%) | 160 | Evaluated exactly once at the very end — the unbiased performance estimate for the thesis |
+
+The train/test split alone has a problem: the model has no feedback signal during training about whether it is overfitting. Adding a validation set lets callbacks like early stopping detect when the model starts memorising instead of generalising.
+
+### Why stratified?
+
+Simple random sampling can accidentally put most positives in training and most negatives in the test set. Stratification samples positives and negatives separately for each split, guaranteeing the same ~53/47 ratio in all three sets.
+
+### `set.seed(42)`
+
+Random sampling produces different results each run. `set.seed()` fixes the random number generator so the exact same 750/160/160 split is produced every time the script is run. This is essential for reproducibility — two people running the same script must get the same results.
+
+### `setdiff()`
+
+`setdiff(A, B)` returns all elements in `A` that are not in `B`. Used here to build the training set: all paper indices minus the ones assigned to test and validation.
+
+## Class weights
+
+```{r class_weights}
+class_counts <- table(y_train)
+class_weights <- list()
+for (i in seq_along(class_counts)) {
+  class_weights[[as.character(i - 1)]] <-
+    sum(class_counts) / (length(class_counts) * class_counts[i])
+}
+```
+
+### The problem they solve
+
+`Fever_Abstract` is 53% positive / 47% negative — relatively balanced. `Fever_MainText` is 76% positive / 24% negative — imbalanced. Without correction, the model's loss gradient is dominated by the majority class. It learns to always predict "fever" (which gives it 76% accuracy for free) without learning to distinguish the two classes.
+
+Class weights force the model to pay more attention to the minority class by scaling the loss contribution of each example:
+
+```
+weight(class) = N_total / (N_classes × N_class)
+```
+
+For a 76/24 split:
+```
+weight(0) = 1000 / (2 × 240) = 2.08   ← no-fever examples penalised more
+weight(1) = 1000 / (2 × 760) = 0.66
+```
+
+The model now treats each no-fever paper as 2.08× more important than its raw count suggests.
+
+## The three architectures
+
+All three use:
+
+```
+Input → Embedding → [pooling strategy] → Dense(64, ReLU) → Dropout(0.3) → Dense(1, Sigmoid)
+```
+
+The only difference is the pooling layer between Embedding and Dense.
+
+### Why not Flatten (the original)?
+
+`layer_flatten()` after the Embedding layer was the original architecture. It simply unrolls the (350 × 64) embedding matrix into one vector of 22,400 numbers and feeds it directly to Dense. Problems:
+- **No positional information used** — it treats every token position equally, like a bag of words
+- **Huge parameter count** — 22,400 inputs × 64 units = 1.4M parameters in the first Dense layer alone → overfits easily on 750 training papers
+
+### Option A — GlobalAveragePooling1D
+
+```{r global_avg}
+layer_global_average_pooling_1d()
+```
+
+Takes the embedding matrix `(350 × 64)` and computes the **mean** of each of the 64 dimensions across all 350 token positions. Output: one vector of 64 numbers.
+
+```
+Token 1:  [0.2, 0.5, 0.1, ..., 0.8]   (64 numbers)
+Token 2:  [0.3, 0.1, 0.9, ..., 0.2]
+...
+Token 350:[0.7, 0.4, 0.3, ..., 0.1]
+                  ↓  average each column
+Output:   [0.4, 0.3, 0.5, ..., 0.4]   (64 numbers)
+```
+
+This is essentially a **weighted average of word meanings**. If "fever" has a distinctive embedding, its presence shifts the average noticeably. Parameters: 64 → 64 Dense = 4,160. Very efficient.
+
+### Option B — Conv1D + GlobalMaxPooling1D
+
+```{r conv1d}
+layer_conv_1d(filters = 128, kernel_size = 5, activation = "relu")
+layer_global_max_pooling_1d()
+```
+
+`Conv1D` slides a window of 5 consecutive tokens across the sequence. For each window position, 128 filters each compute a weighted sum of those 5 tokens × 64 embedding dimensions. The filter learns to fire (produce a high value) when a specific local pattern is present — for example:
+
+```
+Filter 7 might learn: "high fever reported" → high activation
+Filter 23 might learn: "no fever observed"  → high activation (negation pattern)
+```
+
+`GlobalMaxPooling1D` then takes the **maximum activation** of each filter across all 350 positions — it asks "did this pattern appear anywhere in the abstract?"
+
+This is why Conv1D works so well for word-presence tasks: it explicitly learns local token patterns and checks if any of them fire anywhere in the text.
+
+### Option C — Bidirectional LSTM
+
+```{r bilstm}
+bidirectional(layer_lstm(units = 64))
+```
+
+An LSTM (Long Short-Term Memory) reads the sequence one token at a time, maintaining a **hidden state** that summarises what has been read so far. `Bidirectional` runs two LSTMs — one left-to-right, one right-to-left — and concatenates their final states. This gives the model context from both directions.
+
+LSTMs can in principle learn that "fever was not reported" ≠ "fever was reported" by tracking the negation across tokens. However, they have the most parameters and are most prone to overfitting on small datasets (~750 training papers). They also train much slower (13 seconds/epoch vs 3 seconds for Conv1D).
+
+### Results from the comparison run
+
+```
+Architecture  Epochs  Val_AUC  Test_AUC  Test_F1
+GlobalAvgPool    20    0.971    0.937     0.878
+BiLSTM            8    0.933    0.898     0.862
+Conv1D           20    1.000    0.994     0.994
+```
+
+**Conv1D wins with F1 = 0.994.** The near-perfect result is expected and valid for `Fever_Abstract` — the model essentially learned to detect whether token index 27 (`fever`) appears anywhere in the 350-position sequence. This is a lexical presence task, not semantic reasoning, so near-perfect performance is achievable.
+
+**BiLSTM underperformed** because it stopped at epoch 3 (best epoch). With only 750 training papers, the LSTM's large parameter count causes it to overfit almost immediately.
+
+> **Reproducibility note:** the script that generated the table above (`experiments/architecture_comparison.R`) is no longer present in this repository, so this specific `Fever_Abstract` comparison cannot be re-run or independently re-verified from the current codebase. A separate, still-present output — `output/preprocessed_maintext/architecture_comparison_results.csv` — contains a comparison across the same three architectures with much closer results (Test F1: GlobalAvgPool 0.874, Conv1D 0.873, BiLSTM 0.868), consistent with the harder `Fever_MainText` task rather than the near-trivial `Fever_Abstract` task shown here. The two tables are not necessarily in conflict — one is plausibly the easy abstract task, the other the harder main-text task — but since the abstract-comparison script is gone, that link can't be confirmed, and this should not be cited as a "decisive win" without that caveat.
+
+---
+
+# Part 3 — Training the Final Model (`model_train_evaluate.R`)
+
+## Configuration
+
+```{r config}
+ARCHITECTURE <- "Conv1D"   # winner from architecture_comparison.R
+SEED         <- 42         # master random seed
+K_FOLDS      <- 5          # number of CV folds
+BATCH_SIZE   <- 16
+EPOCHS       <- 30         # max epochs per fold (early stopping cuts this short)
+
+# Actual hyperparameters used in R/model_train_evaluate.R (production script)
+EMBEDDING_DIM <- 64
+FILTERS       <- 64
+KERNEL_SIZE   <- 3
+DROPOUT_RATE  <- 0.5
+HIDDEN_UNITS  <- 64
+```
+
+> **Correction:** an earlier version of this walkthrough listed `EMBEDDING_DIM=128, KERNEL_SIZE=5`, describing them as the winning configuration from a 16-combination grid search in `experiments/augmented_hyperparam_search.R` (also no longer present in this repo). That is **not** what the production script actually uses. `R/model_train_evaluate.R` (lines 43-56) uses `EMBEDDING_DIM=64, FILTERS=64, KERNEL_SIZE=3, DROPOUT_RATE=0.5, HIDDEN_UNITS=64`, and its own comment explains why: these values are "inherited from the original (leaky-selected) search" rather than re-validated — i.e. the student's own code already flags that early search as methodologically compromised (test-set leakage in the selection process) and deliberately does not treat its output as trustworthy. The same comment notes that a corpus-dependent dropout (0.3 for the manual corpus / 0.5 for the pmc corpus) was tested directly and found to give a real improvement on the manual corpus, but was reverted in favor of one uniform dropout=0.5 across both corpora and matching the fixed dropout used in the Phase 2 golden-labels comparison — prioritizing one consistent, defensible value project-wide over a marginal, corpus-specific gain. The config block above has been corrected to match what was actually run; treat the `EMBEDDING_DIM=128` figure anywhere else in this document as historical/aspirational, not as what produced the results reported in this thesis.
+
+---
+
+## Section 2 — Stratified 80 / 20 split
+
+```{r split_80_20}
+set.seed(SEED)
+
+pos_all <- which(y_data == 1)
+neg_all <- which(y_data == 0)
+
+# Sample 20% of positives and 20% of negatives separately
+pos_test <- sample(pos_all, floor(0.20 * length(pos_all)))
+neg_test <- sample(neg_all, floor(0.20 * length(neg_all)))
+test_idx <- c(pos_test, neg_test)
+
+trainval_idx <- setdiff(seq_len(nrow(x_data)), test_idx)
+
+x_test     <- x_data[test_idx, ];   y_test     <- y_data[test_idx]
+x_trainval <- x_data[trainval_idx,]; y_trainval <- y_data[trainval_idx]
+```
+
+### Why 80 / 20?
+
+| Set | Size (approx.) | Role |
+|-----|----------------|------|
+| **Train+Val (80%)** | ~808 papers | All model development — CV folds are carved from here |
+| **Test (20%)** | ~202 papers | Locked away completely. Never seen during CV or final training. Evaluated **once** at the very end |
+
+The test set is the only honest performance number for the thesis. Using it repeatedly to tune the model would cause "test set leakage" — the model would be indirectly optimised for the test set and results would be overly optimistic.
+
+### Why stratified?
+
+Positives and negatives are sampled separately to preserve the class ratio in both sets. If you sampled randomly, a bad draw could put 90% of the positive papers in training — the test set would then have almost no positive examples and give a misleading recall score.
+
+### `set.seed(SEED)`
+
+Fixes the random number generator so the exact same 80/20 split is produced every time the script runs. Essential for reproducibility — different seeds give different splits and can change the reported test F1 by ±0.02.
+
+---
+
+## Section 3 — Stratified fold assignments
+
+```{r fold_assignments}
+set.seed(SEED)
+
+pos_tv <- which(y_trainval == 1)
+neg_tv <- which(y_trainval == 0)
+
+# Shuffle positives and negatives independently
+pos_shuffled <- sample(pos_tv)
+neg_shuffled <- sample(neg_tv)
+
+# Assign fold numbers via round-robin (paper 1 → fold 1, paper 2 → fold 2, ...)
+fold_membership <- integer(length(y_trainval))
+
+for (i in seq_along(pos_shuffled))
+  fold_membership[pos_shuffled[i]] <- ((i - 1) %% K_FOLDS) + 1
+
+for (i in seq_along(neg_shuffled))
+  fold_membership[neg_shuffled[i]] <- ((i - 1) %% K_FOLDS) + 1
+```
+
+### What is cross-validation and why do it?
+
+With a single 80/20 train-val split, your validation F1 depends on which particular 20% of papers ended up in the validation set — some splits are harder than others by chance. With 5-fold CV, every paper in the 80% is used for validation exactly once:
+
+```
+Fold 1: papers [1,6,11,16,...] → val   | remaining → train
+Fold 2: papers [2,7,12,17,...] → val   | remaining → train
+Fold 3: papers [3,8,13,18,...] → val   | remaining → train
+Fold 4: papers [4,9,14,19,...] → val   | remaining → train
+Fold 5: papers [5,10,15,20,...] → val  | remaining → train
+```
+
+You get **5 independent F1 scores** and report their mean ± SD. The SD tells you how stable the model is — a small SD means the result does not depend heavily on the random split.
+
+### Round-robin assignment
+
+The `%% K_FOLDS` modulo operation distributes papers evenly. For the first positive paper (i=1): `(1-1) %% 5 + 1 = 1` → fold 1. For the second (i=2): `(2-1) %% 5 + 1 = 2` → fold 2. After fold 5, the counter wraps back to fold 1. Because positives and negatives are shuffled separately before assignment, each fold ends up with approximately the same class ratio as the full dataset.
+
+### `set.seed(SEED + k)` inside the loop
+
+Each fold sets its own seed (`42 + k` = 43, 44, 45, 46, 47) before building the model. This controls weight initialisation and any internal randomness in training. Two runs of the script will produce identical results for all five folds.
+
+---
+
+## Section 4 — Helper functions
+
+### `build_model()`
+
+```{r build_model}
+build_model <- function() {
+  m <- keras_model_sequential(name = paste0("fever_", ARCHITECTURE)) |>
+    layer_embedding(
+      input_dim    = VOCAB_SIZE,    # 5001 (vocabulary + padding index 0)
+      output_dim   = EMBEDDING_DIM, # 64 — same value used in the architecture comparison
+      input_length = MAX_LEN,       # 350
+      name         = "embedding"
+    )
+
+  # Conv1D branch (winner from architecture_comparison.R — see reproducibility
+  # note above; that specific script no longer exists in this repo)
+  m <- m |>
+    layer_conv_1d(filters = FILTERS, kernel_size = KERNEL_SIZE,
+                  activation = "relu", name = "conv") |>
+    layer_global_max_pooling_1d(name = "pool")
+
+  m |>
+    layer_dense(units = HIDDEN_UNITS, activation = "relu", name = "hidden") |>
+    layer_dropout(rate = DROPOUT_RATE, name = "dropout") |>
+    layer_dense(units = 1, activation = "sigmoid", name = "output")
+}
+```
+
+A **fresh model is built inside every fold** — no weight leakage between folds. If the same model were reused, later folds would benefit from weight patterns learned on earlier fold data, which would give an optimistic and unreliable CV score.
+
+**Embedding layer:** a lookup table mapping each integer token to a vector of 128 numbers. These vectors are random at initialisation and learned during training. Words that co-occur with "fever" end up with similar vectors to each other.
+
+Input: `(batch, 350)` integers → Output: `(batch, 350, 128)` float32 matrix.
+
+**Conv1D + GlobalMaxPooling:** Conv1D slides a window of 5 tokens, with 64 filters each learning a different pattern. GlobalMaxPooling then asks: "did any position in the abstract fire this pattern?" — a naturally suited inductive bias for word-presence classification.
+
+**Dropout (rate=0.5):** during each training batch, 50% of the dense layer's outputs are zeroed randomly. This prevents any single neuron from memorising one specific paper, forcing the model to spread the learning redundantly. Automatically disabled during prediction.
+
+### `make_class_weights()`
+
+```{r class_weights}
+make_class_weights <- function(y) {
+  counts <- table(y)
+  wts    <- list()
+  for (i in seq_along(counts))
+    wts[[as.character(i - 1)]] <- sum(counts) / (length(counts) * counts[i])
+  wts
+}
+```
+
+For `Fever_MainText` (76% positive / 24% negative in the full dataset), without correction the model's loss gradient is dominated by the majority class — it learns to always predict "fever" for free 76% accuracy without distinguishing the classes.
+
+The formula scales each example's loss contribution:
+
+```
+weight(class) = N_total / (N_classes × N_class)
+
+Example for a 76/24 split (800 papers, 608 pos, 192 neg):
+  weight(0) = 800 / (2 × 192) = 2.08   ← no-fever papers penalised more
+  weight(1) = 800 / (2 × 608) = 0.66
+```
+
+Each no-fever paper now counts as 2.08× in the loss. The model is forced to work harder to classify no-fever papers correctly.
+
+**Computed inside the loop** (`make_class_weights(y_tr)`) so it reflects the actual class ratio of each fold's training subset — this is more precise than computing it once on the full dataset.
+
+### `eval_metrics()`
+
+```{r eval_metrics}
+eval_metrics <- function(y_true, y_prob, threshold = 0.5) {
+  y_pred <- as.integer(y_prob >= threshold)
+  conf   <- table(Actual = y_true, Predicted = y_pred)
+
+  tp <- conf["1","1"];  fp <- conf["0","1"]
+  fn <- conf["1","0"];  tn <- conf["0","0"]
+
+  prec <- if ((tp + fp) > 0) tp / (tp + fp) else NA_real_
+  rec  <- if ((tp + fn) > 0) tp / (tp + fn) else NA_real_
+  f1   <- if (!is.na(prec) && !is.na(rec) && (prec + rec) > 0)
+            2 * prec * rec / (prec + rec) else NA_real_
+  spec <- if ((tn + fp) > 0) tn / (tn + fp) else NA_real_
+
+  list(TP=tp, FP=fp, FN=fn, TN=tn,
+       precision=prec, recall=rec, F1=f1, specificity=spec)
+}
+```
+
+Converts predicted probabilities to binary labels at `threshold = 0.5`, then computes the full confusion matrix and four derived metrics.
+
+#### Confusion matrix
+
+```
+              Predicted 0   Predicted 1
+  Actual 0       TN            FP       ← no-fever papers
+  Actual 1       FN            TP       ← fever papers
+```
+
+| Metric | Formula | Meaning |
+|--------|---------|---------|
+| **Precision** | TP / (TP + FP) | Of predicted fever papers, what % truly are? |
+| **Recall** | TP / (TP + FN) | Of true fever papers, what % did the model catch? |
+| **F1** | 2·P·R / (P + R) | Harmonic mean of precision and recall. Penalises extreme imbalance |
+| **Specificity** | TN / (TN + FP) | Of true no-fever papers, what % correctly identified? |
+
+**Why not accuracy?** If 76% of papers are fever-positive, always predicting "fever" gives 76% accuracy for free without learning anything. F1 and AUC are not fooled.
+
+**AUC** (Area Under the ROC Curve) is reported separately from Keras's `evaluate()`. It is threshold-independent — it measures whether the model ranks a random positive higher than a random negative, regardless of where you set the 0.5 cutoff. AUC = 1.0 is perfect; 0.5 is random.
+
+---
+
+## Section 5 — 5-Fold Cross-Validation loop
+
+```{r cv_loop}
+cv_results <- vector("list", K_FOLDS)
+
+for (k in seq_len(K_FOLDS)) {
+
+  set.seed(SEED + k)   # reproducible, different seed per fold
+
+  val_mask   <- fold_membership == k
+  train_mask <- !val_mask
+
+  x_tr <- x_trainval[train_mask, ];  y_tr <- y_trainval[train_mask]
+  x_vl <- x_trainval[val_mask,   ];  y_vl <- y_trainval[val_mask]
+
+  model_k <- build_model()
+  model_k |> compile(
+    loss      = "binary_crossentropy",
+    optimizer = optimizer_adam(learning_rate = 1e-3),
+    metrics   = list("accuracy", metric_auc(name = "auc"))
+  )
+
+  cb_k <- list(
+    callback_early_stopping(monitor = "val_loss", patience = 5,
+                            restore_best_weights = TRUE, verbose = 0),
+    callback_reduce_lr_on_plateau(monitor = "val_loss", factor = 0.5,
+                                  patience = 3, min_lr = 1e-6, verbose = 0)
+  )
+
+  history_k <- model_k |> fit(
+    x               = x_tr,  y = y_tr,
+    batch_size      = BATCH_SIZE,  epochs = EPOCHS,
+    validation_data = list(x_vl, y_vl),
+    callbacks       = cb_k,
+    class_weight    = make_class_weights(y_tr),
+    verbose         = 0
+  )
+
+  best_ep   <- which.min(unlist(history_k$metrics$val_loss))
+  val_probs <- as.vector(model_k |> predict(x_vl, verbose = 0))
+  m_k       <- eval_metrics(y_vl, val_probs)
+  auc_k     <- unlist(history_k$metrics$val_auc)[best_ep]
+
+  cv_results[[k]] <- data.frame(fold=k, seed=SEED+k, ...)
+
+  rm(model_k, history_k)
+  k_clear_session()          # free GPU/CPU memory between folds
+}
+```
+
+### What the loop does at each fold
+
+```
+Fold 1 (set.seed(43)):
+  → val  = fold_membership == 1  (~162 papers)
+  → train = all other 80% papers (~646 papers)
+  → build fresh model, compile, fit with early stopping
+  → predict on val set → compute F1, precision, recall, AUC
+  → store in cv_results[[1]]
+  → destroy model, clear session
+
+Fold 2 (set.seed(44)):
+  → val  = fold_membership == 2  (~162 papers, different papers)
+  → train = all other 80% papers (~646 papers, different papers)
+  → ...same process...
+
+... through fold 5 ...
+```
+
+### `k_clear_session()`
+
+After each fold, `k_clear_session()` destroys all Keras objects in memory and resets TensorFlow's internal graph. Without this, TensorFlow accumulates all five models in memory simultaneously — on a standard laptop with 8 GB RAM this typically causes an out-of-memory crash around fold 3 or 4.
+
+### Reading the CV summary output
+
+```
+--- Summary across folds ---
+val_F1  : 0.912 ± 0.018   ← mean ± SD across 5 folds
+val_AUC : 0.941 ± 0.012
+val_Prec: 0.955 ± 0.021
+val_Rec : 0.873 ± 0.024
+```
+
+| What it tells you | Good sign | Warning sign |
+|-------------------|-----------|--------------|
+| **Mean F1** | ≥ 0.85 for Fever_MainText | < 0.80 → model not learning well |
+| **SD of F1** | ≤ 0.03 | > 0.07 → results depend too much on which papers land in which fold |
+| **Recall vs Precision** | Roughly equal | Recall << Precision → model misses too many fever papers; lower threshold |
+
+---
+
+## Section 6 — Final model on full 80%
+
+```{r final_model}
+set.seed(SEED)
+
+# 10% inner holdout — drives early stopping only, never reported
+inner_val_idx   <- c(inner_pos, inner_neg)   # 10% of trainval
+inner_train_idx <- setdiff(seq_len(nrow(x_trainval)), inner_val_idx)
+
+final_model <- build_model()
+final_model |> compile(...)
+
+history_final <- final_model |> fit(
+  x               = x_trainval[inner_train_idx, ],
+  y               = y_trainval[inner_train_idx],
+  validation_data = list(x_f_val, y_f_val),   # inner 10% — callbacks only
+  callbacks       = cb_final,
+  class_weight    = make_class_weights(y_f_train),
+  verbose         = 2
+)
+```
+
+### Why train a final model after CV?
+
+CV gives you a **reliable performance estimate** (mean ± SD), but the five fold-models are each trained on only 80% of the 80% = 64% of total data. For the actual production model used at inference time, you want to use as much labelled data as possible.
+
+The final model is trained on the **full 80%** (trainval). It uses a small 10% inner holdout purely to give the early stopping callback something to monitor — this is not a third reported evaluation split, it is just a stopping criterion. The true performance estimate comes from the CV you already ran.
+
+### Training progress — what to look for
+
+```
+Epoch 1/30 — loss: 0.65 — val_loss: 0.61  (model learning)
+Epoch 5/30 — loss: 0.40 — val_loss: 0.38  (gap normal)
+Epoch 10/30 — loss: 0.25 — val_loss: 0.27  (generalising well)
+Epoch 14/30 — loss: 0.20 — val_loss: 0.30  ← val_loss rising
+Epoch 15/30 — loss: 0.19 — val_loss: 0.31
+...
+Epoch 19/30 — EarlyStopping: restoring weights from epoch 10
+```
+
+`restore_best_weights = TRUE` means you get the epoch-10 model back, not epoch-19.
+
+---
+
+## Section 7 — Test set evaluation (run once)
+
+```{r test_eval}
+test_keras  <- final_model |> evaluate(x_test, y_test, verbose = 0)
+test_probs  <- as.vector(final_model |> predict(x_test, verbose = 0))
+test_preds  <- as.integer(test_probs >= 0.5)
+m_test      <- eval_metrics(y_test, test_probs)
+
+conf_test <- table(Actual = y_test, Predicted = test_preds)
+```
+
+This block runs **once**, on the 20% that has been locked away since Section 2. The confusion matrix, F1, AUC, precision, and recall printed here are the honest, unbiased performance numbers to report in the thesis.
+
+### Interpreting the misclassified papers
+
+```{r misclassified}
+pred_table <- data.frame(
+  pmid       = pmids[test_idx],
+  true_label = y_test,
+  pred_prob  = round(test_probs, 3),
+  pred_label = test_preds,
+  correct    = y_test == test_preds
+)
+
+misclass <- pred_table |> filter(!correct)
+```
+
+The `pred_prob` column shows the model's confidence. Papers misclassified with `pred_prob` near 0.5 are genuine borderline cases — the abstract gives ambiguous signals. Papers misclassified with high confidence (e.g. `true=1`, `pred_prob=0.05`) are harder errors — likely papers where "fever" only appears in a part of the abstract the model did not see (truncated at 350 tokens) or papers with unusual writing style.
+
+---
+
+# What You Have After the Full Pipeline
+
+```
+output/
+  preprocessed_maintext/
+    preprocessed_data.rds            — padded matrix (1010 × 350), labels, pmids
+    tokenizer.rds                    — fitted tokenizer (save for new-paper inference)
+    preprocessing_meta.rds           — VOCAB_SIZE=5001, MAX_LEN=350, TARGET_LABEL
+    vocab_top100.csv                 — inspect word frequency ranking
+    coverage_table.csv               — inspect padding length choice
+    architecture_comparison_results.csv  — trial run comparison table (from experiments/)
+
+  model_Fever_MainText/
+    cv_results.csv          — per-fold: F1, AUC, precision, recall, n_train, n_val, epochs
+    cv_summary.rds          — mean ± SD across all 5 folds
+    final_model/            — saved Keras model (weights + architecture)
+    history_final.rds       — final training curves (plot with plot(readRDS(...)))
+    final_predictions.csv   — per-paper test set: true label, pred prob, pred label, correct?
+    final_summary.rds       — complete record: all CV metrics + test metrics + hyperparameters
+```
+
+## Results summary
+
+| Stage | Metric | Value | Notes |
+|-------|--------|-------|-------|
+| Architecture search | Test F1 (Conv1D) | 0.887 | Baseline, default hyperparams |
+| Hyperparameter search | Best val F1 | 0.917 | embedding=128, filters=64, kernel=5, dropout=0.5 |
+| 5-fold CV | Mean val F1 ± SD | run to see | Reported per-fold + mean ± SD |
+| Final model | Test F1 | run to see | Evaluated once on locked-away 20% |
+
+The near-perfect result for `Fever_Abstract` (F1 ≈ 0.994) is expected — the model learns to detect the token index for "fever" anywhere in the 350-position sequence. `Fever_MainText` is the genuinely interesting task: the model must infer from the abstract alone whether the full paper mentions fever — a real generalisation challenge.
+
+---
+
+# Hyperparameter Reference
+
+| Parameter | Current value | What changes if you increase it |
+|-----------|--------------|----------------------------------|
+| `MAX_LEN` | 350 | Fewer truncations, larger input matrix, slower training |
+| `num_words` | 5000 | More vocabulary coverage, larger embedding lookup table |
+| `EMBEDDING_DIM` | **64** | Richer word vectors than a minimal embedding, without the data demands of a larger one |
+| `HIDDEN_UNITS` | 64 | More Dense capacity, higher overfitting risk on small datasets |
+| `DROPOUT_RATE` | **0.5** | More regularisation — reduces overfitting, may slow convergence |
+| `BATCH_SIZE` | 16 | Smaller → noisier gradients → sometimes better generalisation |
+| `learning_rate` | 0.001 | Lower → slower but more stable. ReduceLR halves it automatically |
+| Conv1D `FILTERS` | **64** | More local patterns detected; 128 not better here (from hyperparam search) |
+| Conv1D `KERNEL_SIZE` | 3 | Narrower window: detects 3-gram phrases like "high fever noted" |
+| `K_FOLDS` | 5 | More folds → more reliable estimate, proportionally longer runtime |
+| `EPOCHS` | 30 | Theoretical maximum; early stopping (patience=5) usually cuts this to 10–20 |
+
+---
+
+*Document generated from `text_preprocessing.R`, `experiments/architecture_comparison.R`, and `model_train_evaluate.R` — Master Thesis 2026*

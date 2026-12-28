@@ -1,0 +1,156 @@
+{
+  "outer_seed": 42,
+  "outer_k": 5,
+  "inner_seed_base": 1000,
+  "inner_val_frac": 0.2,
+  "date_generated": "2026-07-25 01:56:48.484929",
+  "source_files": {
+    "gold": "CoV_Fever_GoldenLabels.csv",
+    "regex": "CoV_Fever_RegexLabels_600.csv"
+  },
+  "source_row_count": 600,
+  "source_pmid_label_hash": "688e199074ea6a0802cdf145f574745cd22cb5ae710a431dab44e56de5d6d44b",
+  "outer_stratification": "Gold only",
+  "inner_stratification": "Gold only, per outer rotation's 480-paper pool",
+  "per_outer_fold_role_class_counts": [
+    {
+      "outer_fold": 1,
+      "role": "inner_train",
+      "n": 383,
+      "gold_pos": 256,
+      "gold_neg": 127,
+      "regex_pos": 302,
+      "regex_neg": 81
+    },
+    {
+      "outer_fold": 1,
+      "role": "inner_val",
+      "n": 96,
+      "gold_pos": 64,
+      "gold_neg": 32,
+      "regex_pos": 77,
+      "regex_neg": 19
+    },
+    {
+      "outer_fold": 1,
+      "role": "outer_test",
+      "n": 121,
+      "gold_pos": 81,
+      "gold_neg": 40,
+      "regex_pos": 99,
+      "regex_neg": 22
+    },
+    {
+      "outer_fold": 2,
+      "role": "inner_train",
+      "n": 384,
+      "gold_pos": 257,
+      "gold_neg": 127,
+      "regex_pos": 310,
+      "regex_neg": 74
+    },
+    {
+      "outer_fold": 2,
+      "role": "inner_val",
+      "n": 96,
+      "gold_pos": 64,
+      "gold_neg": 32,
+      "regex_pos": 77,
+      "regex_neg": 19
+    },
+    {
+      "outer_fold": 2,
+      "role": "outer_test",
+      "n": 120,
+      "gold_pos": 80,
+      "gold_neg": 40,
+      "regex_pos": 91,
+      "regex_neg": 29
+    },
+    {
+      "outer_fold": 3,
+      "role": "inner_train",
+      "n": 384,
+      "gold_pos": 257,
+      "gold_neg": 127,
+      "regex_pos": 304,
+      "regex_neg": 80
+    },
+    {
+      "outer_fold": 3,
+      "role": "inner_val",
+      "n": 96,
+      "gold_pos": 64,
+      "gold_neg": 32,
+      "regex_pos": 76,
+      "regex_neg": 20
+    },
+    {
+      "outer_fold": 3,
+      "role": "outer_test",
+      "n": 120,
+      "gold_pos": 80,
+      "gold_neg": 40,
+      "regex_pos": 98,
+      "regex_neg": 22
+    },
+    {
+      "outer_fold": 4,
+      "role": "inner_train",
+      "n": 384,
+      "gold_pos": 257,
+      "gold_neg": 127,
+      "regex_pos": 315,
+      "regex_neg": 69
+    },
+    {
+      "outer_fold": 4,
+      "role": "inner_val",
+      "n": 96,
+      "gold_pos": 64,
+      "gold_neg": 32,
+      "regex_pos": 72,
+      "regex_neg": 24
+    },
+    {
+      "outer_fold": 4,
+      "role": "outer_test",
+      "n": 120,
+      "gold_pos": 80,
+      "gold_neg": 40,
+      "regex_pos": 91,
+      "regex_neg": 29
+    },
+    {
+      "outer_fold": 5,
+      "role": "inner_train",
+      "n": 385,
+      "gold_pos": 257,
+      "gold_neg": 128,
+      "regex_pos": 304,
+      "regex_neg": 81
+    },
+    {
+      "outer_fold": 5,
+      "role": "inner_val",
+      "n": 96,
+      "gold_pos": 64,
+      "gold_neg": 32,
+      "regex_pos": 75,
+      "regex_neg": 21
+    },
+    {
+      "outer_fold": 5,
+      "role": "outer_test",
+      "n": 119,
+      "gold_pos": 80,
+      "gold_neg": 39,
+      "regex_pos": 99,
+      "regex_neg": 20
+    }
+  ],
+  "min_minority_count": {
+    "gold": 32,
+    "regex": 19
+  }
+}

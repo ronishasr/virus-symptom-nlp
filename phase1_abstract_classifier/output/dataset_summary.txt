@@ -1,0 +1,14 @@
+PMC SARS-CoV-2 Dataset — 2026-05-07 03:00:29
+
+Total papers fetched  : 2067
+PMC-available         : 1692
+Successfully labeled  : 1591
+Fever_MainText = 1    : 987 (62%)
+Fever_MainText = 0    : 604
+Lexicon matches       : 999 (+12 beyond fever/fevers)
+
+Co-occurrence (Abstract vs MainText):
+        MainText
+Abstract   0   1
+       0 560 405
+       1  44 582

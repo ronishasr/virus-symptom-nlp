@@ -1,0 +1,47 @@
+{
+  "bert_checkpoint": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract",
+  "transformers_version": "4.57.6",
+  "torch_version": "2.12.1+cu126",
+  "datasets_version": "5.0.0",
+  "seeds_selection": {
+    "gold": [
+      2100,
+      2101,
+      2102,
+      2103,
+      2104
+    ],
+    "regex": [
+      2200,
+      2201,
+      2202,
+      2203,
+      2204
+    ]
+  },
+  "seeds_refit": {
+    "gold": [
+      2300,
+      2301,
+      2302,
+      2303,
+      2304
+    ],
+    "regex": [
+      2400,
+      2401,
+      2402,
+      2403,
+      2404
+    ]
+  },
+  "max_seq_len_bert": 512,
+  "batch_size": 8,
+  "selection_max_epochs_ceiling": 10,
+  "early_stopping_patience": 3,
+  "min_epoch_floor": 3,
+  "k_outer_folds": 5,
+  "threshold_selection_rule": "argmax F1 over unique inner_val probabilities + 0.5, ties -> closest to 0.5",
+  "refit_rule": "fresh model loaded from the pretrained checkpoint, trained on the full 480-paper outer_train_pool for exactly selection_best_epoch epochs, no early stopping",
+  "run_started": "2026-08-09T01:20:38.020316"
+}

@@ -1,0 +1,35 @@
+# R session state
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+*.Rproj
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Credentials — never commit; set NCBI_API_KEY in .Renviron instead
+.Renviron
+.env
+
+# Large or regenerable artefacts
+*.h5
+*.pb
+saved_model/
+**/output/models/
+**/output/*.xml
+*.tar
+*.tgz
+*.zip
+*.rds
+
+# Article text re-fetched by R/rehydrate_abstracts.R (publishers' copyright)
+phase2_gold_vs_regex/data/CoV_Fever_GoldenLabels.csv
+phase2_gold_vs_regex/data/CoV_Fever_RegexLabels_600.csv
+
+# OS
+.DS_Store
+Thumbs.db
