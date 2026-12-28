@@ -300,4 +300,3 @@ Article text and full-text XML are not included and remain with their publishers
 First examiner Prof. Dr. rer. nat. Klaus Jung, Institute for Animal Genomics.
 Second examiner PD Dr. Verena Jung-Schroers, Department of Fish Diseases and
 Fish Farming. Both University of Veterinary Medicine Hannover, Foundation.
-Thanks to Dr. Michael Selle and Whitney Tam for discussion during the work.
