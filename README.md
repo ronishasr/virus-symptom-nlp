@@ -243,8 +243,6 @@ whose full text simply did not report fever as a finding. Papers span 2020–202
   transformer folds on a separate CUDA machine. Both arms share the same fold
   assignment file, so the comparison holds, but they were not run in one
   environment.
-- **The phases overlap.** The 600 annotated papers are drawn from the Phase 1
-  corpus, so the two phases are not independent samples.
 
 ## Where this would go next
 
